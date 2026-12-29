@@ -70,9 +70,5 @@ My project/
 
 Alle Modelle, Texturen und Sprites sind **selbst erstellt** (Maya, Pixel-Art). Sounds und Musik entstehen mit jsfxr bzw. BeepBox. Einzige fremde Ressource: die Schrift *Press Start 2P* (SIL Open Font License).
 
-## Team
-
-- **Peat**: Brett, Grid, Gegnerbewegung, Wellen, Hub
-- **\_\_\_\_\_\_\_\_**: Figuren, Projektile, Ökonomie, UI, 3D-Modelle
 
 Details stehen im Game-Design-Dokument. KI (Claude) wurde für Analyse, Design-Dokument und Code-Vorlagen genutzt; was wir übernommen und geändert haben, steht im Entscheidungslog.
