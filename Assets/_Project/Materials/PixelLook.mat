@@ -25,8 +25,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _ColorSteps: 18
-    - _PixelRows: 540
+    - _ColorSteps: 28
+    - _Dither: 0.8
+    - _Grain: 0.03
+    - _PixelRows: 360
+    - _Vignette: 0.3
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

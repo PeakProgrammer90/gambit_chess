@@ -3,7 +3,14 @@ using UnityEngine;
 
 namespace GambitDefense.Match
 {
-    /// <summary>Colours squares on the board. Marks are set again every frame, flashes fade on their own.</summary>
+    public enum MarkShape
+    {
+        Fill,
+        Frame,
+        Dot
+    }
+
+    /// <summary>Marks squares on the board. Marks are set again every frame, flashes fade on their own.</summary>
     public sealed class HighlightView : MonoBehaviour
     {
         private struct Flash
@@ -17,7 +24,9 @@ namespace GambitDefense.Match
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
         [SerializeField] private BoardView board;
-        [SerializeField] private Material material;
+        [SerializeField] private Material fill;
+        [SerializeField] private Material frame;
+        [SerializeField] private Material dot;
 
         private readonly List<MeshRenderer> pool = new List<MeshRenderer>();
         private readonly List<Flash> flashes = new List<Flash>();
@@ -29,7 +38,7 @@ namespace GambitDefense.Match
             used = 0;
         }
 
-        public void Mark(Vector2Int cell, Color color, float size = 0.94f)
+        public void Mark(Vector2Int cell, Color color, MarkShape shape = MarkShape.Fill, float size = 0.94f)
         {
             if (used == pool.Count)
             {
@@ -38,8 +47,9 @@ namespace GambitDefense.Match
 
             MeshRenderer quad = pool[used];
             quad.gameObject.SetActive(true);
+            quad.sharedMaterial = shape == MarkShape.Fill ? fill : shape == MarkShape.Frame ? frame : dot;
             // Later marks lie slightly higher, so overlapping colours never flicker.
-            quad.transform.position = board.GetPosition(cell) + Vector3.up * (0.012f + used * 0.0002f);
+            quad.transform.position = board.GetPosition(cell) + Vector3.up * (0.02f + used * 0.0003f);
             quad.transform.localScale = new Vector3(size, size, 1f);
             block ??= new MaterialPropertyBlock();
             block.SetColor(BaseColor, color);
@@ -85,7 +95,6 @@ namespace GambitDefense.Match
             quad.transform.SetParent(transform, false);
             quad.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
             MeshRenderer meshRenderer = quad.GetComponent<MeshRenderer>();
-            meshRenderer.sharedMaterial = material;
             meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             return meshRenderer;
         }

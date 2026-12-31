@@ -8,25 +8,33 @@ namespace GambitDefense.Match
     /// <summary>Connects the rules, the board on screen and the player's input.</summary>
     public sealed class MatchController : MonoBehaviour
     {
-        private static readonly Color BuildColor = new Color(0.45f, 0.85f, 0.5f, 0.12f);
+        private static readonly Color BuildColor = new Color(0.45f, 0.85f, 0.5f, 0.16f);
         private static readonly Color AttackColor = new Color(0.25f, 0.6f, 1f, 0.45f);
-        private static readonly Color OwnMoveColor = new Color(0.3f, 0.95f, 0.4f, 0.6f);
+        private static readonly Color OwnMoveColor = new Color(0.3f, 0.95f, 0.4f, 0.9f);
         private static readonly Color WaitingMoveColor = new Color(0.6f, 0.7f, 0.6f, 0.35f);
-        private static readonly Color SpawnColor = new Color(1f, 0.55f, 0.1f, 0.45f);
-        private static readonly Color NextMoveColor = new Color(1f, 0.75f, 0.1f, 0.55f);
+        private static readonly Color SpawnColor = new Color(1f, 0.35f, 0f, 1f);
+        private static readonly Color NextMoveColor = new Color(1f, 0.6f, 0f, 1f);
         private static readonly Color DangerColor = new Color(1f, 0.1f, 0.05f, 0.8f);
-        private static readonly Color StompColor = new Color(1f, 0.95f, 0.6f, 0.8f);
+        private static readonly Color StompColor = new Color(1f, 0.9f, 0.55f, 0.8f);
+        private static readonly Color EnemyChipColor = new Color(0.3f, 0.24f, 0.36f);
+        private static readonly Color OwnChipColor = new Color(0.94f, 0.88f, 0.75f);
 
         [SerializeField] private TableData table;
         [SerializeField] private BoardView board;
         [SerializeField] private BoardCamera boardCamera;
         [SerializeField] private HighlightView highlights;
         [SerializeField] private ProjectileView projectiles;
+        [SerializeField] private BurstEffects bursts;
+        [SerializeField] private CapturedPieces beatenEnemies;
+        [SerializeField] private CapturedPieces lostPieces;
+        [SerializeField] private ChessClock clock;
+        [SerializeField] private Transform opponentSeat;
         [SerializeField] private MatchHud hud;
         [SerializeField] private Material healthBarMaterial;
 
         private readonly Dictionary<Unit, UnitView> views = new Dictionary<Unit, UnitView>();
         private readonly List<Vector2Int> cells = new List<Vector2Int>();
+        private PersonView opponent;
         private Transform unitRoot;
         private TowerData shopSelection;
         private Tower selectedTower;
@@ -36,11 +44,21 @@ namespace GambitDefense.Match
 
         private void Start()
         {
+            if (SceneFlow.SelectedTable != null)
+            {
+                table = SceneFlow.SelectedTable;
+            }
+
+            opponent = Instantiate(table.opponentPrefab, opponentSeat).GetComponent<PersonView>();
             hud.Setup(table);
             hud.ShopClicked += tower => shopSelection = shopSelection == tower ? null : tower;
             hud.StartClicked += StartWave;
             hud.OverlayClicked += OnOverlayClicked;
+            hud.LeaveClicked += () => hud.FadeOut(SceneFlow.ReturnToHub);
             NewMatch();
+            boardCamera.Arrive();
+            hud.FadeIn();
+            hud.Say(table.lines.greeting);
         }
 
         private void Update()
@@ -52,7 +70,13 @@ namespace GambitDefense.Match
                 Match.Tick(Time.deltaTime);
             }
 
+            clock.IsRunning = Match.Phase == MatchPhase.Wave && !paused;
             bool hasCell = TryGetPointedCell(out Vector2Int cell);
+
+            if (!hasCell && !paused && IsClockClicked())
+            {
+                StartWave();
+            }
 
             if (hasCell && !paused)
             {
@@ -72,6 +96,8 @@ namespace GambitDefense.Match
 
             unitRoot = new GameObject("Units").transform;
             views.Clear();
+            beatenEnemies.Clear();
+            lostPieces.Clear();
             shopSelection = null;
             selectedTower = null;
             paused = false;
@@ -83,8 +109,7 @@ namespace GambitDefense.Match
             Match.EnemyMoved += enemy => MoveView(enemy, enemy.Data.type);
             Match.TowerRemoved += OnTowerRemoved;
             Match.EnemyRemoved += OnEnemyRemoved;
-            Match.EnemyDamaged += enemy =>
-                views[enemy].ShowHealth(enemy.Health / enemy.MaxHealth, healthBarMaterial, boardCamera.transform.rotation);
+            Match.EnemyDamaged += OnEnemyDamaged;
             Match.TowerFired += OnTowerFired;
             Match.PhaseChanged += OnPhaseChanged;
 
@@ -103,7 +128,15 @@ namespace GambitDefense.Match
 
             string info = table.waves[Match.WaveIndex].infoText;
 
-            if (Match.StartWave() && !string.IsNullOrEmpty(info))
+            if (!Match.StartWave())
+            {
+                return;
+            }
+
+            opponent.Reach();
+            hud.Say(table.lines.waveStart);
+
+            if (!string.IsNullOrEmpty(info))
             {
                 hud.ShowMessage(info);
             }
@@ -155,6 +188,19 @@ namespace GambitDefense.Match
             }
         }
 
+        private bool IsClockClicked()
+        {
+            if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                return false;
+            }
+
+            Vector2 point = Mouse.current.position.ReadValue();
+            return !hud.IsPointerOver(point)
+                   && Physics.Raycast(boardCamera.View.ScreenPointToRay(point), out RaycastHit hit)
+                   && hit.collider.GetComponentInParent<ChessClock>() == clock;
+        }
+
         private bool TryGetPointedCell(out Vector2Int cell)
         {
             cell = default;
@@ -165,7 +211,24 @@ namespace GambitDefense.Match
             }
 
             Vector2 point = Mouse.current.position.ReadValue();
-            return !hud.IsPointerOver(point) && board.TryGetCell(boardCamera.View, point, Match.Board, out cell);
+            return !hud.IsPointerOver(point) && board.TryGetCell(boardCamera.View, point, Match.Board, IsUsable, out cell);
+        }
+
+        /// <summary>Squares where a click does something with the current selection.</summary>
+        private bool IsUsable(Vector2Int cell)
+        {
+            if (Match.Phase == MatchPhase.Build)
+            {
+                return shopSelection != null && Match.CanBuyAt(shopSelection, cell);
+            }
+
+            if (selectedTower == null)
+            {
+                return false;
+            }
+
+            Match.Board.CollectOwnMoves(selectedTower, cells);
+            return cells.Contains(cell);
         }
 
         private void ReadClicks(Vector2Int cell)
@@ -251,7 +314,8 @@ namespace GambitDefense.Match
             if (selectedTower != null && Match.Phase == MatchPhase.Wave)
             {
                 Match.Board.CollectOwnMoves(selectedTower, cells);
-                cells.ForEach(cell => highlights.Mark(cell, Match.CanMakeOwnMove ? OwnMoveColor : WaitingMoveColor, 0.8f));
+                cells.ForEach(cell => highlights.Mark(cell, Match.CanMakeOwnMove ? OwnMoveColor : WaitingMoveColor,
+                    Match.Board[cell] is Enemy ? MarkShape.Frame : MarkShape.Dot));
             }
 
             highlights.End();
@@ -261,7 +325,7 @@ namespace GambitDefense.Match
         {
             foreach (PlannedSpawn spawn in Match.Spawns)
             {
-                highlights.Mark(new Vector2Int(spawn.Column, Match.Board.Rows - 1), SpawnColor);
+                highlights.Mark(new Vector2Int(spawn.Column, Match.Board.Rows - 1), SpawnColor, MarkShape.Frame);
             }
         }
 
@@ -296,7 +360,7 @@ namespace GambitDefense.Match
                 color.a *= 0.65f + 0.35f * Mathf.Sin(Time.time * 10f);
             }
 
-            highlights.Mark(enemy.Plan.Cell, color, enemy.Plan.IsDangerous ? 0.94f : 0.6f);
+            highlights.Mark(enemy.Plan.Cell, color, enemy.Plan.IsDangerous ? MarkShape.Fill : MarkShape.Frame);
         }
 
         private void AddView(Tower tower, TowerData data)
@@ -306,7 +370,9 @@ namespace GambitDefense.Match
 
         private void AddView(Unit unit, GameObject prefab, float scale, float turn)
         {
-            views[unit] = UnitView.Create(unit, prefab, scale, turn, board.GetPosition(unit.Cell), unitRoot);
+            UnitView view = UnitView.Create(unit, prefab, scale, turn, board.GetPosition(unit.Cell), unitRoot);
+            view.Landed += OnLanded;
+            views[unit] = view;
         }
 
         private void MoveView(Unit unit, PieceType type)
@@ -314,10 +380,30 @@ namespace GambitDefense.Match
             views[unit].MoveTo(board.GetPosition(unit.Cell), type == PieceType.Knight ? 0.9f : 0f);
         }
 
-        private void RemoveView(Unit unit)
+        private void RemoveView(Unit unit, Vector3 pushedTowards, Color chips)
         {
-            views[unit].Disappear();
+            UnitView view = views[unit];
+            bursts.Chips(view.transform.position + Vector3.up * 0.5f, chips, 14);
+            view.Topple(pushedTowards);
             views.Remove(unit);
+        }
+
+        private void OnLanded(UnitView view)
+        {
+            bool isBoss = view.Unit is Enemy enemy && enemy.Data.isBoss;
+            bursts.Dust(view.transform.position, isBoss ? 16 : 5);
+
+            if (isBoss)
+            {
+                boardCamera.Shake(0.12f);
+            }
+        }
+
+        private void OnEnemyDamaged(Enemy enemy)
+        {
+            UnitView view = views[enemy];
+            view.ShowHealth(enemy.Health / enemy.MaxHealth, healthBarMaterial, boardCamera.transform.rotation);
+            bursts.Chips(view.transform.position + Vector3.up * 0.6f, EnemyChipColor, 3);
         }
 
         private void OnTowerRemoved(Tower tower, bool captured)
@@ -331,20 +417,44 @@ namespace GambitDefense.Match
             {
                 highlights.AddFlash(tower.Cell, DangerColor);
                 hud.ShowMessage($"{tower.Data.displayName} geschlagen!");
+                lostPieces.Add(tower.Data.prefab, tower.Data.scale, tower.Data.turn);
+                opponent.Nod();
+                hud.Say(table.lines.tookPiece);
+                boardCamera.Shake(0.06f);
             }
 
-            RemoveView(tower);
+            RemoveView(tower, Vector3.back, OwnChipColor);
         }
 
         private void OnEnemyRemoved(Enemy enemy, EnemyExit exit)
         {
-            if (exit == EnemyExit.GaveCheck && Match.Lives > 0)
+            if (exit == EnemyExit.GaveCheck)
             {
                 highlights.AddFlash(Match.Board.KingCell, DangerColor);
-                hud.ShowMessage("Schach! Ein Leben verloren.");
+                boardCamera.Shake(0.2f);
+                hud.FlashDanger();
+                opponent.Nod();
+                hud.Say(table.lines.gaveCheck);
+
+                if (Match.Lives > 0)
+                {
+                    hud.ShowMessage("Schach! Ein Leben verloren.");
+                }
+            }
+            else
+            {
+                beatenEnemies.Add(enemy.Data.prefab, enemy.Data.scale, enemy.Data.turn);
+                Vector3 position = views[enemy].transform.position + Vector3.up;
+                hud.ShowFloating($"+{enemy.Data.reward}", boardCamera.View, position);
+
+                if (exit == EnemyExit.CapturedByPlayer || enemy.Data.isBoss)
+                {
+                    opponent.ShakeHead();
+                    hud.Say(table.lines.gotStomped);
+                }
             }
 
-            RemoveView(enemy);
+            RemoveView(enemy, Vector3.forward, EnemyChipColor);
         }
 
         private void OnTowerFired(Tower tower, IReadOnlyList<Enemy> targets)
@@ -374,9 +484,14 @@ namespace GambitDefense.Match
             switch (phase)
             {
                 case MatchPhase.Won:
+                    SceneFlow.RecordWin();
+                    opponent.ShakeHead();
+                    hud.Say(table.lines.lost);
                     hud.ShowOverlay("Sieg!", $"{table.opponentName} gibt auf.", "Noch einmal spielen");
                     break;
                 case MatchPhase.Lost:
+                    opponent.Nod();
+                    hud.Say(table.lines.won);
                     hud.ShowOverlay("Matt!", $"Dein König ist in Welle {Match.WaveIndex + 1} gefallen.", "Neu starten");
                     break;
             }

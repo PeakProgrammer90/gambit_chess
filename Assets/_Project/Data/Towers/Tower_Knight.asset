@@ -43,5 +43,5 @@ MonoBehaviour:
     - {x: -1, y: 2}
     range: 1
   prefab: {fileID: 3628377988905960240, guid: e295bd7f036794e3e993f5a8b659cb21, type: 3}
-  scale: 1.4
-  turn: 60
+  scale: 2.1
+  turn: 240

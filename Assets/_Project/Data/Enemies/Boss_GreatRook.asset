@@ -30,5 +30,5 @@ MonoBehaviour:
   summonCount: 2
   summonInterval: 10
   prefab: {fileID: 320067729036313028, guid: f95bbde2898e44355af2e0b08292f8c9, type: 3}
-  scale: 2
+  scale: 2.9
   turn: 0

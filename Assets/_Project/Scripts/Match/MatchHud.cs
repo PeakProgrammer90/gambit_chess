@@ -27,11 +27,16 @@ namespace GambitDefense.Match
         private Label overlayTitle;
         private Label overlayText;
         private Button overlayButton;
+        private TypedText speech;
+        private VisualElement floating;
+        private VisualElement danger;
+        private VisualElement fade;
         private float messageAge = MessageLength;
 
         public event Action<TowerData> ShopClicked;
         public event Action StartClicked;
         public event Action OverlayClicked;
+        public event Action LeaveClicked;
 
         private void OnEnable()
         {
@@ -48,6 +53,12 @@ namespace GambitDefense.Match
             overlayTitle = root.Q<Label>("overlayTitle");
             overlayText = root.Q<Label>("overlayText");
             overlayButton = root.Q<Button>("overlayButton");
+            speech = new TypedText(root.Q("speech"), root.Q<Label>("speechText"));
+            floating = root.Q("floating");
+            danger = root.Q("danger");
+            fade = root.Q("fade");
+            root.Q<Button>("leaveButton").focusable = false;
+            root.Q<Button>("leaveButton").clicked += () => LeaveClicked?.Invoke();
             startButton.clicked += () => StartClicked?.Invoke();
             overlayButton.clicked += () => OverlayClicked?.Invoke();
         }
@@ -85,7 +96,7 @@ namespace GambitDefense.Match
             bool building = match.Phase == MatchPhase.Build;
             bool inWave = match.Phase == MatchPhase.Wave;
             material.text = $"Material {match.Material}";
-            lives.text = $"Schach-Leben {match.Lives}";
+            lives.text = $"Leben <color=#E5483B>{new string('♥', match.Lives)}</color>";
             wave.text = $"Welle {match.WaveIndex + 1}/{match.Table.waves.Count}";
             startButton.SetEnabled(building);
             startButton.text = building ? "Schachuhr drücken\n(Leertaste)" : "Welle läuft";
@@ -105,8 +116,18 @@ namespace GambitDefense.Match
                 entry.Value.EnableInClassList("selected", entry.Key == selected);
             }
 
+            speech.Tick(Time.unscaledDeltaTime);
             messageAge += Time.unscaledDeltaTime;
             message.EnableInClassList("hidden", messageAge >= MessageLength);
+        }
+
+        /// <summary>Lets the opponent say one of the lines.</summary>
+        public void Say(string[] lines)
+        {
+            if (lines.Length > 0)
+            {
+                speech.Show(lines[UnityEngine.Random.Range(0, lines.Length)], 3.5f);
+            }
         }
 
         public void ShowMessage(string text)
@@ -126,6 +147,35 @@ namespace GambitDefense.Match
         public void HideOverlay()
         {
             overlay.AddToClassList("hidden");
+        }
+
+        public void FadeIn()
+        {
+            fade.schedule.Execute(() => fade.AddToClassList("clear")).ExecuteLater(50);
+        }
+
+        public void FadeOut(Action finished)
+        {
+            fade.RemoveFromClassList("clear");
+            fade.schedule.Execute(finished).ExecuteLater(450);
+        }
+
+        /// <summary>Red edges for a moment, when the king is in check.</summary>
+        public void FlashDanger()
+        {
+            danger.RemoveFromClassList("clear");
+            danger.schedule.Execute(() => danger.AddToClassList("clear")).ExecuteLater(120);
+        }
+
+        /// <summary>Text that rises from a point in the scene and fades.</summary>
+        public void ShowFloating(string text, Camera view, Vector3 position)
+        {
+            Label label = new Label(text) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList("floating-text");
+            label.PlaceAt(floating, view, position);
+            floating.Add(label);
+            label.schedule.Execute(() => label.AddToClassList("rising")).ExecuteLater(30);
+            label.schedule.Execute(label.RemoveFromHierarchy).ExecuteLater(900);
         }
 
         public bool IsPointerOver(Vector2 screenPoint)

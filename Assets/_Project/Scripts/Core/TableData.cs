@@ -21,16 +21,33 @@ namespace GambitDefense.Core
         public List<WaveGroup> groups = new List<WaveGroup>();
     }
 
+    /// <summary>Remarks of the opponent during a match.</summary>
+    [System.Serializable]
+    public sealed class OpponentLines
+    {
+        public string[] greeting = new string[0];
+        public string[] waveStart = new string[0];
+        public string[] tookPiece = new string[0];
+        public string[] gaveCheck = new string[0];
+        public string[] gotStomped = new string[0];
+        public string[] won = new string[0];
+        public string[] lost = new string[0];
+    }
+
     /// <summary>One opponent: the board, the economy and all waves.</summary>
     [CreateAssetMenu(menuName = "Gambit Defense/Table")]
     public sealed class TableData : ScriptableObject
     {
         public string opponentName;
+        [Tooltip("The person sitting on the other side of the board. Swap this prefab for a finished model later.")]
+        public GameObject opponentPrefab;
+        [Tooltip("What the opponent says during the match. One line of each group is picked at random.")]
+        public OpponentLines lines = new OpponentLines();
 
         [Header("Board")]
         [Min(3)] public int columns = 8;
-        [Min(6)] public int rows = 14;
-        [Min(1)] public int buildRows = 7;
+        [Min(6)] public int rows = 16;
+        [Min(1)] public int buildRows = 8;
         [Min(1)] public int spawnRows = 2;
         [Tooltip("Column and row counted from 0, so e1 is (4, 0).")]
         public Vector2Int kingCell = new Vector2Int(4, 0);

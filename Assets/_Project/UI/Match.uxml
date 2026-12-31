@@ -1,13 +1,16 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Common.uss" />
     <ui:Style src="Match.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:VisualElement class="top-bar">
+        <ui:VisualElement name="floating" class="cover" picking-mode="Ignore" />
+        <ui:VisualElement name="danger" class="cover danger clear" picking-mode="Ignore" />
+        <ui:VisualElement class="top-bar panel">
             <ui:Label name="opponent" class="stat opponent" />
             <ui:Label name="material" class="stat" />
             <ui:Label name="lives" class="stat" />
             <ui:Label name="wave" class="stat" />
         </ui:VisualElement>
-        <ui:VisualElement class="side-bar">
+        <ui:VisualElement class="side-bar panel">
             <ui:Label text="Figuren" class="heading" />
             <ui:VisualElement name="shop" />
             <ui:Label text="Rechtsklick auf eine Figur verkauft sie zum halben Preis." class="hint" />
@@ -17,7 +20,10 @@
                 <ui:VisualElement name="ownMoveFill" class="own-move-fill" />
             </ui:VisualElement>
             <ui:Label name="nextWave" class="next-wave" />
-            <ui:Button name="startButton" class="start-button" />
+            <ui:Button name="startButton" class="main-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="speech" class="speech quiet" picking-mode="Ignore">
+            <ui:Label name="speechText" class="speech-text" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement class="message-area" picking-mode="Ignore">
             <ui:Label name="message" class="message hidden" picking-mode="Ignore" />
@@ -25,7 +31,9 @@
         <ui:VisualElement name="overlay" class="overlay hidden">
             <ui:Label name="overlayTitle" class="overlay-title" />
             <ui:Label name="overlayText" class="overlay-text" />
-            <ui:Button name="overlayButton" class="start-button overlay-button" />
+            <ui:Button name="overlayButton" class="main-button overlay-button" />
+            <ui:Button name="leaveButton" text="Zurück in den Turniersaal" class="second-button overlay-button" />
         </ui:VisualElement>
+        <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

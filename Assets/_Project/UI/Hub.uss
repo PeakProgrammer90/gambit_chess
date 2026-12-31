@@ -1,0 +1,13 @@
+.signs { transition-property: opacity; transition-duration: 0.3s; }
+.signs.quiet { opacity: 0; }
+.sign { position: absolute; translate: -50% -100%; flex-direction: row; align-items: center; padding: 3px 10px; background-color: rgba(16, 10, 9, 0.8); border-width: 3px; border-color: rgb(178, 128, 62); font-size: 21px; -unity-font-style: bold; white-space: nowrap; }
+.sign-state { margin-left: 10px; font-size: 18px; color: rgb(206, 184, 152); }
+.sign.open { border-color: rgb(120, 220, 130); }
+.sign.open .sign-state { color: rgb(120, 220, 130); }
+.sign.beaten .sign-state { color: rgb(232, 176, 74); }
+.sign.locked { opacity: 0.75; border-color: rgb(94, 60, 44); }
+.keys { position: absolute; left: 28px; bottom: 24px; font-size: 24px; color: rgb(206, 184, 152); }
+.talk { position: absolute; left: 26%; width: 48%; bottom: 48px; min-height: 170px; padding: 18px 28px; }
+.speaker { font-size: 30px; -unity-font-style: bold; color: rgb(232, 176, 74); }
+.line { font-size: 30px; min-height: 76px; color: rgb(244, 232, 208); }
+.talk .hint { font-size: 26px; -unity-font-style: bold; color: rgb(120, 220, 130); }

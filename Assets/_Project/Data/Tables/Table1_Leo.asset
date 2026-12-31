@@ -13,9 +13,34 @@ MonoBehaviour:
   m_Name: Table1_Leo
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
   opponentName: "Leo, der Anf\xE4nger"
+  opponentPrefab: {fileID: 484730548803524333, guid: ccd44630b07754cd6840a1dcd467a327, type: 3}
+  lines:
+    greeting:
+    - Hi! Ich hab die Regeln extra gestern noch gelesen. Fast alle.
+    - Welche Farbe hab ich? Ach so. Die dunkle.
+    waveStart:
+    - Los, meine kleinen Bauern!
+    - 'Ich nenne das: den Leo-Angriff.'
+    - Einfach alle nach vorne, oder?
+    - Das hat Oma mir so gezeigt.
+    tookPiece:
+    - Ha! Die war eh im Weg.
+    - Darf ich die behalten?
+    - Uuund weg damit!
+    gaveCheck:
+    - Schach! Das sagt man doch so?
+    - "Dein K\xF6nig guckt aber nerv\xF6s."
+    gotStomped:
+    - Hey! Der hatte einen Namen!
+    - Das Pferd darf WAS?
+    - Okay, das war fies.
+    won:
+    - Ich hab gewonnen? ICH HAB GEWONNEN!
+    lost:
+    - Mist. Noch mal? Bitte?
   columns: 8
-  rows: 14
-  buildRows: 7
+  rows: 16
+  buildRows: 8
   spawnRows: 2
   kingCell: {x: 4, y: 0}
   king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}

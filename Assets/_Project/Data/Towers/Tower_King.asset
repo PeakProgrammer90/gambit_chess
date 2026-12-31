@@ -34,5 +34,5 @@ MonoBehaviour:
     directions: []
     range: 1
   prefab: {fileID: 2305591177625139436, guid: 99098aa748bab4a35b15bb94557fce16, type: 3}
-  scale: 1.4
+  scale: 2.1
   turn: 0
