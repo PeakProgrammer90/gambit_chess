@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437c4a8500c4c4db994645fce9295329, type: 3}
+  m_Name: Boss_GreatRook
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
+  type: 3
+  displayName: "Boss: Gro\xDFer Turm"
+  maxHealth: 2000
+  armor: 5
+  secondsPerMove: 2
+  reward: 0
+  move:
+    directions:
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 0, y: -1}
+    - {x: -1, y: 0}
+    range: 1
+  isBoss: 1
+  summon: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+  summonCount: 2
+  summonInterval: 10
+  prefab: {fileID: 320067729036313028, guid: f95bbde2898e44355af2e0b08292f8c9, type: 3}
+  scale: 2
+  turn: 0

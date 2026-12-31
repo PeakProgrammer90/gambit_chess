@@ -1,0 +1,6 @@
+{
+    "name": "GambitDefense.Match",
+    "rootNamespace": "GambitDefense.Match",
+    "references": ["GambitDefense.Core", "Unity.InputSystem"],
+    "autoReferenced": true
+}

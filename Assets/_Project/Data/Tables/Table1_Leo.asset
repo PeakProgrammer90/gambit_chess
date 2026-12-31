@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
+  m_Name: Table1_Leo
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
+  opponentName: "Leo, der Anf\xE4nger"
+  columns: 8
+  rows: 14
+  buildRows: 7
+  spawnRows: 2
+  kingCell: {x: 4, y: 0}
+  king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}
+  lives: 3
+  ownMoveCooldown: 8
+  pawnWaitTurns: 3
+  startMaterial: 60
+  waveBonusBase: 10
+  waveBonusPerWave: 2
+  sellRefund: 0.5
+  shop:
+  - {fileID: 11400000, guid: ab677db7b93474367a553870ece01364, type: 2}
+  - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
+  waves:
+  - infoText: Bauern laufen nur geradeaus. Stell dich ihnen in den Weg!
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 4
+      startDelay: 0
+      spawnInterval: 1.5
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 6
+      startDelay: 0
+      spawnInterval: 1.5
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 4
+      startDelay: 0
+      spawnInterval: 0
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 4
+      startDelay: 3
+      spawnInterval: 0
+  - infoText: "Neu: Springer \u2013 springt \xFCber Figuren!"
+    groups:
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 1
+      startDelay: 0
+      spawnInterval: 1.5
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 4
+      startDelay: 2
+      spawnInterval: 1.5
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 1.5
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 6
+      startDelay: 0
+      spawnInterval: 1.5
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 2
+      startDelay: 4
+      spawnInterval: 3
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 6
+      startDelay: 0
+      spawnInterval: 2
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 8
+      startDelay: 0
+      spawnInterval: 1.5
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 3
+      startDelay: 3
+      spawnInterval: 3
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 1.5
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 4
+      startDelay: 3
+      spawnInterval: 3
+  - infoText: "Boss: Der Gro\xDFe Turm! Er darf den K\xF6nig nicht erreichen."
+    groups:
+    - enemy: {fileID: 11400000, guid: b95897f50836c4eb0a68d9365a4bb7cf, type: 2}
+      count: 1
+      startDelay: 0
+      spawnInterval: 1.5
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 4
+      startDelay: 2
+      spawnInterval: 1.5

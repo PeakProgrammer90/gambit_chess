@@ -1,0 +1,100 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace GambitDefense.Core
+{
+    public interface IDamageable
+    {
+        float Health { get; }
+        float MaxHealth { get; }
+        bool IsAlive { get; }
+        void TakeDamage(float amount);
+    }
+
+    public abstract class Unit
+    {
+        public Vector2Int Cell { get; internal set; }
+    }
+
+    public sealed class Tower : Unit
+    {
+        public TowerData Data { get; }
+        public bool IsKing => Data.type == PieceType.King;
+        internal float Cooldown;
+
+        internal Tower(TowerData data)
+        {
+            Data = data;
+        }
+    }
+
+    public enum EnemyIntent
+    {
+        /// <summary>Another enemy is in the way.</summary>
+        Wait,
+        Move,
+        Capture,
+        /// <summary>A pawn stands in front of one of the player's pieces and will capture it later.</summary>
+        Blocked,
+        /// <summary>The enemy stands next to the king and costs a life on its next turn.</summary>
+        Check
+    }
+
+    public readonly struct EnemyPlan
+    {
+        public readonly EnemyIntent Intent;
+        public readonly Vector2Int Cell;
+        /// <summary>True when the move itself costs a life, because a pawn reaches the last row.</summary>
+        public readonly bool BreaksThrough;
+
+        public EnemyPlan(EnemyIntent intent, Vector2Int cell, bool breaksThrough = false)
+        {
+            Intent = intent;
+            Cell = cell;
+            BreaksThrough = breaksThrough;
+        }
+
+        public bool IsDangerous => Intent == EnemyIntent.Capture || Intent == EnemyIntent.Check || BreaksThrough;
+    }
+
+    public sealed class Enemy : Unit, IDamageable
+    {
+        public EnemyData Data { get; }
+        public float Health { get; private set; }
+        public float MaxHealth => Data.maxHealth;
+        public bool IsAlive => Health > 0f && !Removed;
+        public EnemyPlan Plan { get; internal set; }
+        public int WaitedTurns { get; internal set; }
+
+        internal bool Removed;
+        internal int BeatsUntilMove;
+        internal int BeatsUntilSummon;
+
+        internal Enemy(EnemyData data)
+        {
+            Data = data;
+            Health = data.maxHealth;
+        }
+
+        public void TakeDamage(float amount)
+        {
+            Health = Mathf.Max(0f, Health - Mathf.Max(1f, amount - Data.armor));
+        }
+    }
+
+    public readonly struct PlannedSpawn
+    {
+        public readonly int Beat;
+        public readonly EnemyData Enemy;
+        public readonly int Column;
+
+        public PlannedSpawn(int beat, EnemyData enemy, int column)
+        {
+            Beat = beat;
+            Enemy = enemy;
+            Column = column;
+        }
+
+        public static int ByBeat(PlannedSpawn a, PlannedSpawn b) => Comparer<int>.Default.Compare(a.Beat, b.Beat);
+    }
+}

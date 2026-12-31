@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fd80f3b972ee497eb9166af7fc7578b, type: 3}
+  m_Name: Tower_Knight
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TowerData
+  type: 1
+  displayName: Springer
+  description: "Stampft alle 8 Springerfelder gleichzeitig, auch \xFCber Figuren
+    hinweg."
+  cost: 30
+  attackMode: 1
+  damage: 40
+  secondsPerShot: 2
+  attack:
+    directions:
+    - {x: 1, y: 2}
+    - {x: 2, y: 1}
+    - {x: 2, y: -1}
+    - {x: 1, y: -2}
+    - {x: -1, y: -2}
+    - {x: -2, y: -1}
+    - {x: -2, y: 1}
+    - {x: -1, y: 2}
+    range: 1
+  ownMove:
+    directions:
+    - {x: 1, y: 2}
+    - {x: 2, y: 1}
+    - {x: 2, y: -1}
+    - {x: 1, y: -2}
+    - {x: -1, y: -2}
+    - {x: -2, y: -1}
+    - {x: -2, y: 1}
+    - {x: -1, y: 2}
+    range: 1
+  prefab: {fileID: 3628377988905960240, guid: e295bd7f036794e3e993f5a8b659cb21, type: 3}
+  scale: 1.4
+  turn: 60

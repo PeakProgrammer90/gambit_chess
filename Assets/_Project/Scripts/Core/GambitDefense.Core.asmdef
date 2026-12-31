@@ -1,0 +1,5 @@
+{
+    "name": "GambitDefense.Core",
+    "rootNamespace": "GambitDefense.Core",
+    "autoReferenced": true
+}

@@ -2,7 +2,7 @@
 
 > In einem Schachturnier verteidigst du deinen König gegen die Figuren von vier immer stärkeren Gegnern, und jede deiner Figuren greift nur die Felder an, auf die sie auch ziehen dürfte.
 
-Tower-Defense-Spiel mit Schach-Theme · GAD-Projekt, HTL Spengergasse · *Arbeitstitel*
+Tower-Defense-Spiel mit Schach-Theme - *Arbeitstitel*
 
 ---
 
