@@ -147,8 +147,9 @@ Shader "Gambit Defense/Woodcut"
 
                 if (_Solid > 0.5)
                 {
-                    half shine = step(0.93, tone);
-                    return half4(lerp(BLACK, ink, shine), 1.0);
+                    // Black wood stays black, only the brightest side gets a few thin cuts.
+                    float glint = tone > 0.93 ? 1.0 - Cuts(CutPlace(input.positionWS - origin, normalWS, random), 0.80, _CutSize * 0.8) : 0.0;
+                    return half4(lerp(BLACK, ink, glint * 0.8), 1.0);
                 }
 
                 half dark = 1.0 - tone;

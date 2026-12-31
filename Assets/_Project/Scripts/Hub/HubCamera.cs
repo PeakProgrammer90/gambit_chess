@@ -2,11 +2,11 @@ using UnityEngine;
 
 namespace GambitDefense.Hub
 {
-    /// <summary>Follows the player softly through the hall and glides to a chair when the player sits down.</summary>
+    /// <summary>Follows the player softly through the cabin and glides to a chair when the player sits down.</summary>
     public sealed class HubCamera : MonoBehaviour
     {
         [SerializeField] private Transform player;
-        [SerializeField] private Vector3 offset = new Vector3(0f, 3.1f, -5.6f);
+        [SerializeField] private Vector3 offset = new Vector3(0f, 2.75f, -5.7f);
         [Tooltip("How far the camera may follow to each side and into the hall.")]
         [SerializeField] private Vector2 limit = new Vector2(5.2f, 1f);
         [SerializeField] private float settleTime = 0.45f;

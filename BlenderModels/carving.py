@@ -139,7 +139,8 @@ def close(mesh):
     b = bmesh.new()
     b.from_mesh(mesh)
     bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
-    bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    # Single cards, such as a sign, already face the right way.
+    bmesh.ops.recalc_face_normals(b, faces=[f for f in b.faces if not all(e.is_boundary for e in f.edges)])
     b.to_mesh(mesh)
     b.free()
     # Round shapes stay round, knife edges stay sharp.
