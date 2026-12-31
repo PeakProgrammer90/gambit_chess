@@ -9,6 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.join(HERE, "..", "Assets", "_Project", "Art")
 TEX = os.path.join(ART, "Textures")
 WORLD = {}
+# Plain colours without a texture, only a preview of the inks in the game.
+INKS = {"ink_wood": (.73, .60, .39), "ink_plank": (.42, .34, .22), "ink_shade": (.20, .16, .11), "ink_black": (.008, .006, .005), "ink_red": (.45, .016, .007),
+        "ink_gold": (.71, .32, .03), "ink_glow": (.9, .5, .1)}
 UPRIGHT = ("plaster", "carpet")  # patterns with an up and a down
 
 
@@ -115,6 +118,9 @@ def material(name):
         return bpy.data.materials[name]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
+    if name in INKS:
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = m.diffuse_color = (*INKS[name], 1)
+        return m
     image = m.node_tree.nodes.new("ShaderNodeTexImage")
     image.image = bpy.data.images.load(os.path.join(TEX, name + ".png"))
     image.interpolation = "Closest"

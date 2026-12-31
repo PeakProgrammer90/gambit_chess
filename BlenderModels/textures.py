@@ -141,7 +141,6 @@ def surfaces():
     yield planks("wood_warm", "w", "h", "h", 2, 7)
     yield planks("wood_table", "w", "h", "h", 2, 8)
     yield specks("gold", "t", "y", 22, 3)
-    yield specks("shade_green", "e", "m", 14, 4)
     yield specks("black", "n", "k", 10, 5)
     yield specks("clay", "o", "w", 26, 6)
     yield specks("paper", "s", "t", 6, 7)
@@ -156,27 +155,6 @@ def surfaces():
         c.rect(i * 4, 0, 4, 4, color)
     yield "palette", c
 
-    # Wallpaper: a chess club that takes itself seriously.
-    c = Canvas(32, 32, PALETTE["d"], 13)
-    for x in (0, 16):
-        c.rect(x, 0, 1, 32, PALETTE["m"])
-        c.rect(x + 2, 0, 1, 32, PALETTE["m"])
-    c.art(6, 3, PAWN, {"#": PALETTE["m"]})
-    c.art(22, 19, PAWN, {"#": PALETTE["m"]})
-    yield "plaster", c
-
-    c = Canvas(32, 32, PALETTE["R"], 9)
-    for i in range(32):
-        for j in range(32):
-            if (i + j) % 16 == 0 or (i - j) % 16 == 0:
-                c.dot(i, j, PALETTE["h"])
-    for x, y in ((8, 0), (0, 8), (24, 0), (16, 8), (8, 16), (0, 24), (24, 16), (16, 24)):
-        for j, row in enumerate(("#.#.#", "#####", "#####")):
-            for i, bit in enumerate(row):
-                if bit == "#":
-                    c.dot((x - 2 + i) % 32, (y - 1 + j) % 32, PALETTE["t"])
-    yield "carpet", c
-
     c = Canvas(8, 16, PALETTE["m"], 10)
     c.rect(0, 0, 3, 16, PALETTE["e"])
     c.rect(3, 0, 1, 14, PALETTE["g"])
@@ -185,34 +163,11 @@ def surfaces():
         c.dot(5, y - 1, PALETTE["g"])
     yield "leaf", c
 
-    # Outside stands a castle, of course.
-    c = Canvas(24, 34, PALETTE["n"], 11)
-    c.rect(0, 20, 24, 14, PALETTE["l"])
-    for x, y in ((3, 3), (8, 9), (2, 13), (20, 16), (12, 4), (6, 18), (21, 3), (10, 14), (4, 22)):
-        c.dot(x, y, PALETTE["i"])
-    c.ellipse(16.5, 9.5, 4, 4, PALETTE["s"])
-    c.dot(15, 8, PALETTE["t"])
-    c.rect(17, 10, 2, 1, PALETTE["t"])
-    for x, top, w in ((1, 23, 5), (15, 20, 6)):
-        c.rect(x, top, w, 14, PALETTE["k"])
-        for i in range(0, w, 2):
-            c.rect(x + i, top - 2, 1, 2, PALETTE["k"])
-    c.rect(0, 28, 24, 6, PALETTE["k"])
-    c.dot(17, 24, PALETTE["y"])
-    c.dot(3, 26, PALETTE["y"])
-    yield "night", c
-
-    # Painted by hand for the club, so the letters dance a little.
-    c = Canvas(136, 24, PALETTE["R"], 12)
-    c.rect(0, 0, 136, 2, PALETTE["t"])
-    c.rect(0, 22, 136, 2, PALETTE["t"])
-    for n, letter in enumerate("SCHACHTURNIER 2026"):
-        x, y = 14 + n * 6, 8 + (0, 1, 0, 0, 1, 0, -1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, -1)[n]
-        c.text(x + 1, y + 1, letter, PALETTE["h"])
-        c.text(x, y, letter, PALETTE["s"])
-    for x in (5, 124):
-        c.art(x, 7, PAWN, {"#": PALETTE["y"]})
-    yield "banner", c
+    # The sign over the back wall, painted by hand, so the letters dance a little.
+    c = Canvas(112, 12, "#FFFFFF", 12)
+    for n, letter in enumerate("CHESS TOURNAMENT"):
+        c.text(8 + n * 6, 2 + (0, 1, 0, 0, 1, 0, -1, 0, 1, 0, 0, 1, 0, 0, -1, 1)[n], letter, "#000000" if n else PALETTE["R"])
+    yield "sign", c
 
     c = Canvas(26, 34, PALETTE["t"], 13)
     for i in range(0, 26, 4):  # sun rays
@@ -224,7 +179,7 @@ def surfaces():
         c.rect(13 - w // 2, y, w, 1, PALETTE["n"])
     c.rect(10, 6, 2, 2, PALETTE["y"])
     c.rect(14, 6, 2, 2, PALETTE["y"])
-    c.text(2, 25, "HOCH", PALETTE["R"])
+    c.text(5, 25, "UP!", PALETTE["R"])
     yield "poster_pawn", c
 
     c = Canvas(32, 40, PALETTE["n"], 14)
@@ -236,7 +191,7 @@ def surfaces():
     c.art(10, 8, ["kkkk....kkkk", ".kkkk..kkkk.", ".kykk..kkyk.", "..kk....kk..", "............", ".....AA.....", ".....AA.....", "..nnnnnnnn..", ".nn......nn.", "....nnnn....", ".....nn....."], {k: PALETTE[k] for k in "kyAn"})
     c.rect(5, 20, 22, 8, PALETTE["n"])
     c.art(5, 20, ["WWWkWWW........WWWkWWW", "WkWWWWkW......WkWWWWkW"], {"W": PALETTE["W"], "k": PALETTE["k"]})
-    c.text(2, 31, "KOMMT", PALETTE["y"])
+    c.text(5, 31, "SOON", PALETTE["y"])
     yield "poster_face", c
 
 

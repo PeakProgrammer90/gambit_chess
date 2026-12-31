@@ -3,7 +3,8 @@
 /Applications/Blender.app/Contents/MacOS/Blender -b -P BlenderModels/build_models.py
 
 Writes textures and FBX files into Assets/_Project/Art and all models into BlenderModels/models.blend.
-sprites.py holds the pixel art and the style rules, people.py the characters, props.py the furniture.
+people.py builds the player after the sprite in sprites.py, opponents.py the carved opponents,
+props.py the things on the tables and cabin.py the room. carving.py and shapes.py are the tools.
 Characters look along -Y.
 """
 import math
@@ -15,7 +16,9 @@ from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures
-from people import CAST, person
+from cabin import CABIN
+from opponents import OPPONENTS, opponent
+from people import person
 from props import PROPS
 from shapes import ART, HERE, TEX
 
@@ -50,10 +53,11 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     x = 0
     cast, props = [], []
-    for name in CAST:
-        for seated in ([True, False] if name == "Player" else [True]):
-            cast.append(person(name, seated))
-    for make in PROPS:
+    for name in OPPONENTS:
+        cast.append(opponent(name))
+    for seated in (True, False):
+        cast.append(person("Player", seated))
+    for make in PROPS + CABIN:
         props.append(make())
     for folder, roots in (("Characters", cast), ("Props", props)):
         os.makedirs(os.path.join(ART, folder), exist_ok=True)

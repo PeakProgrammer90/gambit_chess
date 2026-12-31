@@ -129,6 +129,10 @@ def cut(sheet, left, top, width, height, swap=None):
     return rows
 
 
+# The player is printed in inks of their own: blue clothes, red hair, clean skin and black trousers.
+PRINT = dict(PALETTE, b="#3565EE", B="#2A50CC", h="#D0260F", H="#8E1608", s="#FFF8EA", t="#E8D8BC", l="#2E2E2E", n="#0A0A0A", f="#303030", d="#101010")
+
+
 class Atlas:
     """Packs the pixel art of one character into one texture and tells where every piece lies."""
 
@@ -138,7 +142,7 @@ class Atlas:
         self.places = {}
         self.x = self.y = self.shelf = 0
         self.swatches = {}
-        for i, (key, color) in enumerate(PALETTE.items()):
+        for i, (key, color) in enumerate(PRINT.items()):
             self.canvas.rect(i * 4, SHEET - 4, 4, 4, color)
             self.swatches[key] = ((i * 4 + 2) / SHEET, 2 / SHEET)
 
@@ -155,7 +159,7 @@ class Atlas:
                 for i in range(width):
                     near = min(solid, key=lambda s: abs(s - i)) if solid else None
                     if near is not None:
-                        self.canvas.dot(self.x + i, self.y + j, PALETTE[row[near]])
+                        self.canvas.dot(self.x + i, self.y + j, PRINT[row[near]])
             self.places[key] = (self.x, self.y, width, height)
             self.x += width
             self.shelf = max(self.shelf, height)

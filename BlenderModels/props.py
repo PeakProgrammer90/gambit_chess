@@ -104,19 +104,6 @@ def chair(s):
     s.relief(CROWN, -.055, .93, .200, .022, "t", .012)
 
 
-@simple("Lamp")
-def lamp(s):
-    """The origin is at the bulb, the cord goes up."""
-    s.limb([((0, 0, .15), .012), ((.004, 0, 1.4), .012), ((0, 0, 2.6), .012)], tiled, 4, "black")
-    s.loft([(-.02, .36, .36, 0), (.05, .335, .335, 0), (.16, .17, .17, 0), (.20, .09, .09, 0), (.27, .05, .05, 0)], tiled, 8, 1, "shade_green")
-    s.loft([(-.035, .37, .37, 0), (.005, .37, .37, 0)], tiled, 8, 1, "gold")
-    s.loft([(-.040, .31, .31, 0), (-.034, .31, .31, 0)], tiled, 8, 1, "glow")
-    s.loft([(-.11, .03, .03, 0), (-.08, .06, .06, 0), (-.03, .05, .05, 0)], tiled, 6, 1, "glow")
-    s.turned(0, 0, [(.27, .055), (.29, .075), (.31, .04), (.34, .06), (.38, .05), (.41, .015)], "gold", 6)
-    s.limb([((.20, -.20, -.03), .005), ((.21, -.20, -.26), .005)], col("t"), 4, "palette")
-    s.turned(.21, -.20, [(-.33, .012), (-.30, .024), (-.27, .012)], None, 5, "R")
-
-
 @simple("Board")
 def small_board(s):
     """The 8 x 16 board on the hall's tables. Its surface is at height 0."""
@@ -163,52 +150,6 @@ def clock():
 PROPS.append(clock)
 
 
-@simple("Trophy")
-def trophy(s):
-    s.box((0, 0, .06), (.76, .74, .12), material="wood_dark", turn=(0, 0, 1))
-    s.box((0, 0, .50), (.54, .54, .78), material="wood_warm", taper=.94)
-    for x in (-.24, .24):
-        s.box((x, -.25, .50), (.07, .07, .78), material="wood_dark")
-    s.box((0, 0, .92), (.68, .68, .07), material="wood_dark", turn=(0, 0, -1))
-    s.paint((0, -.275, .56), (.32, .02, .26), "t")
-    s.relief(["#..#..#", "##.#.##", "#######", ".......", "#######"], -.105, .645, -.284, .03, "h", .008)
-    s.box((0, 0, .985), (.28, .28, .07), material="black")
-    s.turned(0, 0, [(1.02, .12), (1.06, .10), (1.09, .045), (1.16, .04), (1.18, .075), (1.21, .05), (1.27, .15), (1.38, .20), (1.50, .215), (1.52, .235), (1.55, .235)], "gold", 8)
-    s.turned(0, 0, [(1.551, .20), (1.552, .02)], None, 8, "j")
-    for side in (-1, 1):
-        s.limb([((side * .17, 0, 1.48), .022), ((side * .33, 0, 1.50), .024), ((side * .35, 0, 1.36), .024), ((side * .24, 0, 1.27), .020), ((side * .12, 0, 1.25), .018)], tiled, 5, "gold")
-    # A king's cross on top, bent since somebody dropped it.
-    s.box((.012, 0, 1.66), (.045, .045, .26), material="gold", turn=(0, 5, 0))
-    s.box((.018, 0, 1.70), (.15, .043, .045), material="gold", turn=(0, 5, 0))
-    s.relief(PAWN, -.07, 1.48, -.215, .024, "j", .012)
-
-
-@simple("Window")
-def window(s):
-    s.card([(-.55, 0, 1.1), (.55, 0, 1.1), (.55, 0, 2.7), (-.55, 0, 2.7)], "night")
-    for x, t in ((-.6, .5), (0, -.4), (.6, 0)):
-        s.box((x, -.03, 1.9), (.10 if x else .05, .08, 1.7), material="wood_warm", turn=(0, t, 0))
-    for z, h in ((1.06, .10), (1.9, .05), (2.74, .10)):
-        s.box((0, -.03, z), (1.3, .08, h), material="wood_warm")
-    s.box((0, -.10, 1.0), (1.45, .24, .06), material="wood_dark", turn=(0, .6, 0))
-    # Heavy curtains, gathered by a cord.
-    for side in (-1, 1):
-        for k, (w, top) in enumerate(((.13, .60), (.12, .72), (.13, .84), (.11, .95))):
-            y = -.09 - (k % 2) * .035
-            x0, x1 = side * top, side * (.76 + k * .045)
-            key = "R" if k % 2 else "h"
-            for a, b, za, zb, wa, wb in ((x0, x1, 2.90, 1.72, w, w * .62), (x1, side * (.68 + k * .085), 1.72, .82, w * .62, w)):
-                p = [Vector((a - wa / 2, y, za)), Vector((a + wa / 2, y, za)), Vector((b + wb / 2, y, zb)), Vector((b - wb / 2, y, zb))]
-                q = [v + Vector((0, .05, 0)) for v in p]
-                s.face([p[3], p[2], p[1], p[0]], [col(key)(0, 0)] * 4, "palette")
-                for i, j in ((1, 2), (3, 0)):
-                    s.face([p[j], q[j], q[i], p[i]][::1], [col("H")(0, 0)] * 4, "palette")
-        s.paint((side * .83, -.12, 1.72), (.26, .10, .05), "t", turn=(0, side * 8, 0))
-    s.limb([((-1.08, -.12, 2.94), .025), ((1.08, -.12, 2.93), .025)], tiled, 5, "gold")
-    for x in (-1.1, 1.1):
-        s.turned(x, -.12, [(2.88, .02), (2.92, .05), (2.97, .05), (3.0, .02)], "gold", 6)
-
-
 @simple("Door")
 def door(s):
     for side in (-1, 1):
@@ -223,61 +164,6 @@ def door(s):
     s.box((0, -.05, 2.36), (2.2, .14, .18), material="wood_dark")
     for x in (-.8, -.4, 0, .4, .8):
         s.box((x, -.05, 2.50), (.20, .14, .11), material="wood_dark")
-
-
-def book(s, x, z, w, h, d, key, band, lean=0.0, y=0.0):
-    s.paint((x, y, z + h / 2), (w, d, h), key, turn=(0, lean, 0))
-    s.paint((x + math.sin(math.radians(lean)) * h * .5 * .3, y, z + h * .72), (w + .004, d + .012, .035), band, turn=(0, lean, 0))
-    s.paint((x, y + .012, z + h - .002), (w * .7, d - .03, .014), "s", turn=(0, lean, 0))
-
-
-@simple("Shelf")
-def shelf(s):
-    for x, t in ((-.78, .4), (.78, -.3)):
-        s.box((x, 0, 1.08), (.06, .36, 2.16), material="wood_dark", turn=(0, t, 0))
-    s.box((0, .16, 1.05), (1.52, .03, 2.1), material="wood_dark")
-    for z, t in ((.06, 0), (.56, .4), (1.06, -.5), (1.56, .3), (2.12, 0)):
-        s.box((0, 0, z), (1.54, .35, .05), material="wood_warm", turn=(0, t, 0))
-    for x in (-.6, -.2, .2, .6):
-        s.box((x, 0, 2.20), (.22, .34, .11), material="wood_dark")
-    # Every book by hand: colour, width, height, band, lean.
-    rows = {
-        .085: "R7 38 t|q5 34 s|q5 34 s|q5 34 s|h9 30 t|m6 37 y|p5 33 t|H8 39 t|e6 31 s|- 5|w6 28 t 9|l7 36 i|R4 33 s|j7 37 h|- 3|n9 38 t|m5 30 s|e5 34 t|h6 33 s",
-        .585: "e6 35 t|e6 35 t|e6 35 t|H7 32 t|- 2|p8 38 y|R5 30 s|w5 34 s -7|- 7|n6 37 i|t5 29 h|q9 36 t|- 26|h7 38 t|m7 33 s|R6 36 t|l5 31 i",
-        1.085: "h8 37 t|l6 33 s|R6 38 y|R6 38 y|- 30|m9 35 t|w5 30 s|H6 38 t 6|- 6|q5 33 t|e7 37 s|j5 29 h|p6 34 s|n6 38 t",
-        1.585: "n9 36 t|n9 36 t|n9 36 t|n9 36 t|n9 36 t|n9 36 t|n9 36 t|n9 36 t|- 9|R6 31 s -10|- 6|h5 34 s|e8 37 t|w6 30 h|m5 35 y",
-    }
-    for z, row in rows.items():
-        x = -.735
-        for item in row.split("|"):
-            parts = item.split()
-            if parts[0] == "-":
-                x += int(parts[1]) / 100
-                continue
-            w = int(parts[0][1:]) / 100
-            if x + w > .74:
-                break
-            book(s, x + w / 2, z, w * .94, int(parts[1]) / 100, .22, parts[0][0], parts[2], float(parts[3]) if len(parts) > 3 else 0, -.02)
-            x += w
-    s.turned(.02, -.03, pawn_profile(.585, .34, .10), "clay", 7)
-    for i, (key, t) in enumerate((("R", 6), ("m", -4), ("t", 3))):  # a pile that nobody puts away
-        s.paint((-.33, -.03, 1.105 + i * .05), (.24, .22, .045), key, turn=(0, 0, t))
-    s.turned(-.33, -.03, [(1.235, .05), (1.245, .05), (1.25, .02), (1.30, .015), (1.32, .05), (1.40, .055), (1.41, .02)], "gold", 6)
-
-
-@simple("Banner")
-def banner(s):
-    n, width, height = 9, 5.4, .95
-    point = lambda i, top: Vector(((i / n - .5) * width, -.02 - .04 * (i % 2), (height if top else 0) - .20 * math.sin(math.pi * i / n) - .05 * i / n))
-    for i in range(n):
-        s.face([point(i, 0), point(i + 1, 0), point(i + 1, 1), point(i, 1)], [(i / n, 0), ((i + 1) / n, 0), ((i + 1) / n, 1), (i / n, 1)], "banner")
-    for i in range(18):  # pennants along the lower edge
-        a, b = i / 18, (i + 1) / 18
-        low = lambda t: Vector(((t - .5) * width, -.035, .01 - .20 * math.sin(math.pi * t) - .05 * t))
-        tip = (low(a) + low(b)) / 2 - Vector((0, 0, .15))
-        s.face([low(a), tip, low(b)], [col("t" if i % 2 else "h")(0, 0)] * 3, "palette")
-    for side in (-1, 1):
-        s.limb([((side * width / 2, 0, .95 if side < 0 else .90), .012), ((side * (width / 2 + .35), 0, 1.25), .012)], tiled, 4, "rope")
 
 
 @simple("Barrier")
@@ -400,34 +286,6 @@ def poster(name, texture, tilt):
 
 poster("Poster_Pawn", "poster_pawn", 2.5)
 poster("Poster_Face", "poster_face", -1.5)
-
-
-@simple("Hall")
-def hall(s):
-    """Floor and three walls. The side towards the camera (-Y) stays open."""
-    w, d, h = 17.0, 9.0, 3.8
-    s.box((0, 0, -.1), (w, d, .2), material="wood_floor")
-    s.box((0, -.5, .006), (w - 2.4, 5.6, .012), material="carpet")
-    for y in (-3.25, 2.25):
-        s.paint((0, y, .009), (w - 2.4, .10, .014), "t")
-        for i in range(73):  # fringe
-            s.paint((-7.2 + i * .2, y + (.08 if y > 0 else -.08), .006), (.05, .08, .010), "t")
-    for (x, y), (sx, sy) in (((0, d / 2 + .1), (w + .4, .2)), ((-w / 2 - .1, 0), (.2, d)), ((w / 2 + .1, 0), (.2, d))):
-        s.box((x, y, h / 2), (sx, sy, h), material="plaster")
-        grow = lambda t: (sx + t if sx < 1 else sx, sy + t if sy < 1 else sy)
-        for z, tall, thick, mat in ((.55, 1.1, .08, "wood_dark"), (.09, .18, .14, "wood_warm"), (1.12, .07, .16, "wood_warm"), (h - .08, .16, .2, "wood_dark")):
-            gx, gy = grow(thick)
-            s.box((x, y, z), (gx, gy, tall), material=mat)
-    for i in range(18):
-        s.box((-8.5 + i, d / 2 - .05, .6), (.07, .06, .9), material="wood_warm")
-    for i in range(17):  # carved squares in every panel
-        for dz in (0, .16):
-            s.paint((-8 + i, d / 2 + .055, .55 + dz), (.16, .02, .16), "h" if (i + (dz > 0)) % 2 else "w", turn=(0, 45, 0))
-    for side in (-1, 1):
-        for i in range(9):
-            s.box((side * (w / 2 - .05), -4 + i, .6), (.06, .07, .9), material="wood_warm")
-    for i in range(43):  # battlements under the ceiling
-        s.box((-8.4 + i * .4, d / 2 - .02, h - .24), (.2, .1, .16), material="wood_dark")
 
 
 @simple("MatchTable")

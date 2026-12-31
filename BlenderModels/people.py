@@ -1,4 +1,4 @@
-"""The characters. All measures are sprite pixels: x to the character's left, y to the back, z up."""
+"""The player, the only human in the cabin. All measures are sprite pixels: x to the character's left, y to the back, z up."""
 import math
 
 import bpy
@@ -101,6 +101,17 @@ class Sculpt(Shape):
                   ((x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)), ((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1))):
             self.add(q, color, middle)
 
+    def plate(self, points, y, depth, color):
+        """A flat cut-out shape, drawn in x and z, that faces the front."""
+        front = [Vector((x, y, z)) for x, z in points]
+        back = [p + Vector((0, depth, 0)) for p in front]
+        middle = sum(front + back, Vector()) / (len(points) * 2)
+        self.add(front, color, middle)
+        self.add(back, color, middle)
+        for i in range(len(points)):
+            j = (i + 1) % len(points)
+            self.add([front[i], front[j], back[j], back[i]], color, middle)
+
     def mark(self):
         return len(self.verts)
 
@@ -134,6 +145,12 @@ def player_body(s):
     s.block([(11.4, -4.9, 4.9, -3.1, 3.0), (13, -5.2, 5.2, -3.6, 3.4), (19.5, -5.5, 5.5, -3.9, 3.5), (22.8, -5.7, 5.7, -3.4, 3.2), (24.2, -4.0, 4.0, -2.3, 2.5)],
             s.paint(front, back, side=["bbbBbbb"] * 13, top="B", bottom="B", x0=-5.5, z1=24, y0=-3.5), 1.5)
     s.block([(9.6, -5.4, 5.4, -2.6, 2.6), (12.2, -5.2, 5.2, -2.8, 2.8)], s.paint(fill="l", bottom="n"), 1.2)
+    # A frayed hem and creases that are cut like the rest of the print.
+    for i, x in enumerate((-4.6, -3.1, -1.5, .1, 1.7, 3.2, 4.6)):
+        for y in (-3.0, 2.9):
+            s.tuft((x, y, 11.9), (x + .3, y * 1.04, 10.3 - .5 * (i % 2)), 1.6, .5, "b" if y < 0 else "B")
+    for a, b in (((-4.9, -3.7, 14.6), (-1.6, -4.0, 13.6)), ((4.8, -3.7, 16.0), (2.0, -4.1, 14.6)), ((3.6, -3.9, 21.4), (1.6, -4.0, 19.4)), ((-4.2, 3.4, 20.4), (-1.4, 3.6, 18.2)), ((4.4, 3.4, 15.6), (1.2, 3.6, 14.4))):
+        s.tuft(a, b, .5, .35, "k", (0, 1, 0), .1)
     # The open collar: a flap on each side of the bare neck.
     s.block([(22.4, -1.6, 1.6, -3.3, 1.2), (25, -1.7, 1.7, -2.2, 1.6)], s.paint(fill="s"), .7)
     for side in (-1, 1):
@@ -141,12 +158,18 @@ def player_body(s):
 
 
 def player_head(s, eyes):
-    face = ["hhhhhhhhh", "hhshssshh", "hssssssss", "Hsssssssh", "HsssssssH", "HHsskksHH", "ssssssssss"]
-    side = ["hhhhhhhhh", "hhhhhsssh", "hhhhsssss", "hhhssssss", "hhhssssss", "hhssssskk", "hhhhsssss"]
+    face = ["hhhhhhhhh", "hhshssshh", "hssssssss", "hsssssssh", "hsssssssh", "hhsssssHh", "ssssssssss"]
+    side = ["hhhhhhhhh", "hhhhhsssh", "hhhhsssss", "hhhssssss", "hhhssssss", "hhsssssss", "hhhhsssss"]
     s.block([(23.4, -2.3, 2.3, -3.7, 2.4), (24.6, -3.1, 3.1, -4.5, 3.2), (27, -3.6, 3.6, -4.6, 3.6), (30, -3.7, 3.7, -4.4, 3.8)],
             s.paint(face, ["hhhhhhhhh"] * 7, side=side, bottom="t", fill="h", x0=-4.5, z1=30, y0=-4.6), 1.25)
     s.tuft((0, -4.2, 26.8), (0, -5.6, 26.0), 1.5, 1.6, "s", (0, 0, 1), .5)
-    eyes.pixels(["kk.kk", ".k.k."], -2.5, 28, -4.35, .55, .9)
+    # Angular eyes under slanted brows, with skin in between, so the look stays grumpy and human.
+    for side in (-1, 1):
+        s.tuft((side * 3.0, -4.3, 28.9), (side * .5, -5.0, 27.75), 1.0, .9, "k", (0, 1, 0), .7)
+        points = [(side * x, z) for x, z in ((.75, 27.0), (2.35, 27.5), (2.35, 26.0), (1.0, 25.9))]
+        eyes.plate(points, -4.95, .9, "k")
+        eyes.plate([(side * x + .15, z) for x, z in ((1.75, 27.1), (2.1, 27.15), (2.1, 26.75), (1.75, 26.7))], -5.05, .4, "W")
+    eyes.plate([(-.9, 24.75), (1.0, 24.95), (.9, 24.55), (-.9, 24.35)], -4.75, .9, "k")
 
     # Hair: a heavy cap, a mop at the back and ragged strands exactly where the sprite has them.
     s.block([(28.2, -4.9, 4.9, -4.3, 4.7), (29.6, -5.6, 5.6, -5.0, 5.3), (31, -5.3, 5.3, -4.5, 5.0), (32, -3.9, 4.1, -2.8, 3.7)], s.paint(fill="h", bottom="H"), 1.8)
@@ -186,148 +209,6 @@ def character(name, **values):
 character("Player", body=player_body, skull=player_head)
 
 
-# ---------------------------------------------------------------- the opponents, each shaped like a chess piece
-
-# Leo is a pawn: a round head on a collar. His grandmother knitted the jumper.
-def leo_body(s):
-    front = ["eeeesssseee", "eeeeessseee", "eeeeeeeeeee", "yeyeyeyeyey", "eyeyeyeyeye", "eeeeeWeeeee", "eeeeWWWeeee", "eeeeeWeeeee", "eeeeWWWeeee", "eeeWWWWWeee", "yeyeyeyeyey", "mmmmmmmmmmm"]
-    back = ["eeeeeeeeeee"] * 3 + ["yeyeyeyeyey", "eyeyeyeyeye"] + ["eeeeeeeeeee"] * 5 + ["yeyeyeyeyey", "mmmmmmmmmmm"]
-    side = ["eemmmee"] * 3 + ["eymymye", "yemymey"] + ["eemmmee"] * 5 + ["yeyeyey", "mmmmmmm"]
-    s.block([(10.6, -4.3, 4.3, -3.0, 3.0), (12, -4.9, 4.9, -3.6, 3.4), (18, -4.6, 4.6, -3.4, 3.2), (20.6, -4.4, 4.4, -3.0, 3.0), (22, -2.6, 2.6, -2.0, 2.2)],
-            s.paint(front, back, side=side, top="m", bottom="m", x0=-5.5, z1=22, y0=-3.5), 1.4)
-    s.block([(20.9, -3.6, 3.6, -3.4, 3.2), (21.6, -4.4, 4.4, -4.0, 3.8), (22.6, -3.5, 3.5, -3.1, 3.2)], s.paint(fill="e", bottom="m"), 1.4)
-    s.block([(9.4, -4.2, 4.2, -2.6, 2.6), (11, -4.2, 4.2, -2.6, 2.6)], s.paint(fill="q", bottom="n"), 1)
-
-
-def leo_head(s, eyes):
-    face = ["sssssssssssss", "sssssssssssss", "sssssssssssss", "sssssssssssss", "ssstssssssPPs", "sststsssstPPs", "sssWkWWWkWsss", "ssssWWkWWssss", "sssssstssssss", "ttttttttttttt"]
-    s.block([(22.4, -2.6, 2.6, -3.0, 2.6), (24, -4.9, 4.9, -4.9, 4.2), (27, -5.9, 5.9, -5.7, 5.0), (30, -5.7, 5.7, -5.4, 5.0), (32.4, -4.2, 4.2, -3.8, 3.8), (33.4, -2.2, 2.2, -2.0, 2.0)],
-            s.paint(face, ["sssssssssssss"] * 10, side=["sssssssssss"] * 8 + ["ttttttttttt"] * 2, bottom="t", top="o", fill="s", x0=-6.5, z1=32, y0=-5.5), 2.3)
-    # Two very different eyes and brows that try to get away from them.
-    eyes.pixels([".WW", "WkW", "kkk", "kkk"][1:], -4, 30, -5.35, .7, 1.2)
-    eyes.pixels(["kk", "kW"], 2, 29.4, -5.35, .7, 1.2)
-    s.tuft((-4.6, -5.4, 31.6), (-1.6, -6.0, 32.0), 1.0, 1.0, "o", (0, 1, 0), .5)
-    s.tuft((4.6, -5.2, 30.4), (1.6, -5.9, 31.3), 1.0, 1.0, "o", (0, 1, 0), .5)
-    s.tuft((.2, -5.2, 28.0), (.5, -7.3, 27.3), 2.0, 1.8, "s", (0, 0, 1), .7)
-    for side in (-1, 1):
-        s.block([(26, side * 6.2 - .7, side * 6.2 + .7, -.6, 1.4), (27.4, side * 6.7 - .7, side * 6.7 + .7, -1.2, 2.0), (29.4, side * 6.6 - .7, side * 6.6 + .7, -1.0, 1.8)], s.paint(fill="s", bottom="t", side=["sst", "sts", "sst"], z1=29.4, y0=-1), .5)
-    s.block([(30.6, -5.6, 5.6, -3.2, 5.3), (32.4, -4.9, 4.9, -4.4, 4.6), (34, -2.6, 2.6, -2.4, 2.6)], s.paint(fill="o", bottom="w"), 2)
-    for root, tip, w, t in (((-3.4, -3.0, 32.0), (-7.6, -4.6, 35.2), 3.6, 2.4), ((-1.2, -3.4, 32.8), (-2.6, -6.4, 37.2), 3.6, 2.4), ((1.6, -3.4, 32.8), (3.4, -6.6, 36.0), 3.4, 2.4),
-                            ((3.6, -2.4, 32.0), (8.2, -3.4, 34.4), 3.4, 2.4), ((-3.4, 1.0, 32.2), (-8.0, 2.0, 36.4), 3.8, 2.6), ((.2, .4, 33.2), (.8, .6, 39.4), 3.8, 2.8),
-                            ((3.4, 1.2, 32.4), (7.4, 2.6, 37.6), 3.8, 2.6), ((-1.6, 3.2, 32.2), (-3.2, 7.4, 35.6), 3.6, 2.4), ((2.0, 3.4, 31.8), (3.4, 7.8, 34.0), 3.6, 2.4),
-                            ((-3.6, 3.2, 30.8), (-6.4, 5.6, 29.4), 3.0, 2.0), ((3.6, 3.2, 30.8), (6.6, 5.6, 29.8), 3.0, 2.0)):
-        s.tuft(root, tip, w, t, "o", (0, 1, .3))
-
-
-# Mira is a knight: long neck, long face, a mane, and a brooch in the shape of a knight's move.
-def mira_body(s):
-    front = ["pppppppppp", "pppppppppp", "ppppppyppp", "ppppppyppp", "pppppyyppp", "pppppppppp", "lppppppppl", "llppppppll", "llppppppll", "llppppppll", "lppppppppl", "nnnnyynnnn", "llllllllll"]
-    back = ["pppppppppp"] * 6 + ["lppppppppl"] + ["llppppppll"] * 3 + ["lppppppppl", "nnnnnnnnnn", "llllllllll"]
-    s.block([(11, -4.4, 4.4, -2.9, 2.9), (13, -3.9, 3.9, -2.6, 2.6), (16, -3.7, 3.7, -2.6, 2.4), (20.6, -4.8, 4.8, -3.3, 2.8), (23, -4.8, 4.8, -2.7, 2.6), (24.4, -2.4, 2.4, -1.9, 1.9)],
-            s.paint(front, back, side=["pplllpp"] * 11 + ["nnnnnnn", "lllllll"], top="l", bottom="l", x0=-5, z1=24, y0=-3.3), 1.2)
-    s.block([(23.4, -2.0, 2.0, -1.8, 1.8), (25.2, -1.7, 1.7, -1.9, 1.5), (27, -1.9, 1.9, -2.3, 1.6)], s.paint(["pppp", "llll", "pppp", "llll"], x0=-2, z1=27, side=["pppp", "llll", "pppp", "llll"], y0=-2, fill="p"), .7)
-    s.block([(9.4, -4.3, 4.3, -2.6, 2.6), (11.4, -4.3, 4.3, -2.8, 2.8)], s.paint(fill="n"), 1)
-
-
-def mira_head(s, eyes):
-    face = ["ttttttttt", "ttttttttt", "ttttttttt", "ttttttttt", "ttttttttt", "ttttttttt", "wtttttttw", "wttttRRtw", "wwtRRRtww", "wwwttwwww", "wwwwwwwww"]
-    s.block([(26, -1.5, 1.5, -5.0, .8), (27.4, -2.3, 2.3, -5.6, 2.0), (30, -3.2, 3.2, -5.0, 3.6), (34, -3.7, 3.7, -4.6, 4.4), (36, -3.0, 3.0, -3.6, 4.0)],
-            s.paint(face, ["nnnnnnnnn"] * 11, side=["nnnnttttt"] * 6 + ["wwwwttttt"] * 5, bottom="w", top="n", fill="t", x0=-4.5, z1=37, y0=-5), 1.2)
-    # Heavy lids over eyes that look down on you.
-    eyes.pixels(["ppp.ppp", ".kk.kk."], -3.5, 32.8, -4.6, .7, 1.1)
-    s.tuft((-3.3, -4.6, 33.9), (-.5, -5.6, 33.5), .8, .9, "n", (0, 1, 0), .6)
-    s.tuft((3.3, -4.6, 34.9), (.5, -5.6, 33.8), .8, .9, "n", (0, 1, 0), .6)
-    s.tuft((0, -4.6, 32.0), (0, -7.4, 29.4), 1.7, 1.5, "t", (0, 0, 1), .6)
-    s.block([(30.4, -4.3, -3.0, .2, 3.6), (35, -4.4, -2.6, -2.6, 4.2)], s.paint(fill="n"), .5)
-    s.block([(30.4, 3.0, 4.3, .2, 3.6), (35, 2.6, 4.4, -2.6, 4.2)], s.paint(fill="n"), .5)
-    s.block([(28.6, -3.0, 3.0, 2.6, 4.6), (33, -4.3, 4.3, 1.4, 5.4), (36, -3.9, 3.9, -4.6, 5.0), (37.4, -2.4, 2.4, -2.8, 3.6)], s.paint(fill="n", side=["nnnnnnnnnnn", "nnnllnnnnnn"] * 5, z1=37, y0=-5), 1.4)
-    # The fringe is cut at an angle, the mane stands up along the head and falls down the back.
-    for x, z in ((-2.8, 34.2), (-1.0, 34.8), (.8, 35.3), (2.5, 35.8)):
-        s.tuft((x, -4.0, 36.9), (x - .3, -5.6, z), 2.1, 1.3, "n")
-    for i, (y, z, ty, tz) in enumerate(((-2.6, 37.0, -4.6, 40.0), (-.4, 37.4, -.6, 41.6), (2.0, 37.2, 3.8, 41.6), (4.0, 36.0, 7.6, 39.6), (5.0, 34.0, 9.8, 36.0), (5.0, 31.6, 10.0, 31.8), (4.4, 29.4, 8.8, 27.4), (3.4, 27.6, 6.6, 23.4))):
-        s.tuft((0, y, z), (.4 if i % 2 else -.4, ty, tz), 3.4, 1.6, "l" if i % 3 == 1 else "n", (1, 0, 0))
-    for side in (-1, 1):
-        s.tuft((side * 2.6, 1.6, 36.6), (side * 3.4, .8, 39.4), 1.8, 1.4, "n")
-        s.cuboid((side * 4.2 - .4, -.6, 28.4), (side * 4.2 + .4, .2, 30.2), "y")
-
-
-# Brandt is a rook: a tower in tweed. His hair forms the battlements.
-def brandt_body(s):
-    front = ["wwwwwWRRRWwwwww", "wwwwwWWRWWwwwww", "whwhwhWWWhwhwhw", "wwwwwwWkWwwwwww", "hwhwhhWWWhhwhwh", "wwwwwwuuuwwRwww", "whwhwhuyuhwhwhw", "wwwwwwuuuwwwwww", "hwhwhhuyuyyhwhw", "wwwwwwuuuwwywww", "whwhwhuyuhwhwhw", "wwwwwwuuuwwwwww", "hhhhhhhhhhhhhhh", "hhhhhhhhhhhhhhh"]
-    plain = ["wwwwwwwwwwwwwww", "whwhwhwhwhwhwhw", "wwwwwwwwwwwwwww", "hwhwhwhwhwhwhwh"]
-    s.block([(10, -7.4, 7.4, -4.8, 4.4), (11.2, -7.7, 7.7, -6.6, 4.8), (16, -7.5, 7.5, -6.9, 4.8), (21, -7.0, 7.0, -4.9, 4.4), (23.4, -6.4, 6.4, -4.0, 4.0), (24.2, -3.6, 3.6, -2.8, 3.0)],
-            s.paint(front, (plain * 4)[:14], side=[r[:11] for r in (plain * 4)[:14]], top="w", bottom="h", x0=-7.5, z1=24, y0=-6), 1.6)
-    for side in (-1, 1):
-        s.tuft((0, -4.1, 23.3), (side * 3.0, -4.7, 23.5), 2.0, 1.3, "R", (0, 1, 0), 1.5)
-        s.tuft((side * 2.0, -2.6, 24.3), (side * 2.8, -4.9, 20.8), 2.4, .8, "h", (0, 1, .4), .5)
-    s.cuboid((-.6, -4.9, 22.9), (.6, -4.0, 24.1), "R")
-    s.block([(8.8, -6.6, 6.6, -3.6, 3.6), (10.4, -7, 7, -4.4, 4.2)], s.paint(fill="u"), 1)
-
-
-def brandt_head(s, eyes):
-    face = ["sssssssssssss", "sssssssssssss", "ssstssssstsss", "sssssssssssss", "sssssssssssss", "sssssssssssss", "sPPsssssssPPs", "sPPsssssssPPs", "sssssssssssss", "ssssskkksssss", "ttttttttttttt"]
-    s.block([(23.6, -4.6, 4.6, -4.4, 3.8), (25, -5.9, 5.9, -5.6, 4.8), (28, -5.9, 5.9, -5.6, 5.0), (33, -5.5, 5.5, -5.2, 5.0), (34.8, -4.0, 4.0, -3.6, 3.8)],
-            s.paint(face, ["sssssssssssss"] * 11, side=["sssssssssss"] * 9 + ["ttttttttttt"] * 2, top="s", bottom="t", fill="s", x0=-6.5, z1=35, y0=-5.5), 1.5)
-    eyes.pixels(["kk", "kk"], -3.4, 30.6, -5.3, .6, .9)
-    eyes.pixels(["kk", "kk"], 1.8, 30.6, -5.3, .6, .9)
-    # Monocle with chain, eyebrows, a nose like a doorknob and a moustache wide as the head.
-    for a, b in (((1.0, 28.0), (4.6, 28.6)), ((1.0, 30.8), (4.6, 31.4)), ((.6, 28.4), (1.2, 31.0)), ((4.4, 28.4), (5.0, 31.0))):
-        s.cuboid((a[0], -6.3, a[1]), (b[0], -5.4, b[1]), "y")
-    s.tuft((4.8, -5.6, 28.4), (6.4, -4.8, 23.6), .5, .5, "y", (0, 1, 0), 1)
-    for side in (-1, 1):
-        s.tuft((side * .8, -5.4, 32.0), (side * 5.6, -6.6, 33.2), 1.7, 1.6, "W", (0, 1, 0), .5)
-        s.tuft((side * .3, -6.0, 26.8), (side * 4.4, -6.8, 25.8), 2.6, 1.8, "W", (0, 1, 0), .8)
-        s.tuft((side * 4.0, -6.4, 25.9), (side * 8.2, -5.6, 28.4), 1.9, 1.5, "W", (0, 1, 0))
-        s.block([(26.6, side * 6.0 - .7, side * 6.0 + .7, -.8, 1.2), (28, side * 6.4 - .7, side * 6.4 + .7, -1.4, 1.8), (30, side * 6.3 - .7, side * 6.3 + .7, -1.2, 1.6)], s.paint(fill="s", bottom="t"), .5)
-        for y, w in ((-1.6, 2.4), (2.6, 2.6)):  # battlements left and right
-            s.block([(29.6, side * 5.8 - 1.2, side * 5.8 + 1.2, y - w / 2, y + w / 2), (35.6, side * 6.4 - 1.3, side * 6.4 + 1.3, y - w / 2, y + w / 2), (36.2, side * 6.2 - 1.0, side * 6.2 + 1.0, y - w / 2 + .3, y + w / 2 - .3)],
-                    s.paint(["iWW", "WWW", "WWa", "Waa", "aaa", "aaa", "aaa"], side=["WWW", "WWW", "WWa", "aWa", "aaa", "aaa", "aaa"], x0=side * 6.2 - 1.5, z1=36.2, y0=y - 1.5, top="W", bottom="a", fill="W"), .5)
-    for x in (-2.6, 2.6):  # and at the back
-        s.block([(28.6, x - 1.8, x + 1.8, 3.8, 5.8), (35.2, x - 1.5, x + 1.5, 4.2, 6.2)], s.paint(fill="W", bottom="a"), .5)
-    s.block([(27.2, -1.3, 1.3, -6.6, -5), (28.4, -1.6, 1.6, -8.2, -5), (29.8, -.9, .9, -6.8, -5)], s.paint(fill="P"), .6)
-
-
-# The champion is the king: tall, a cross on the crown, and eyes with a light in them.
-def champion_body(s):
-    front = ["nnnnnWWWWWnnnnn", "nnnnnnWkWnnnnnn", "nnnlnnWWWnnlnnn", "nnnnlnWkWnlnnnn", "nnnnlnnWnnlnnnn", "nnnnnlnknlnnnnn", "nnnnnlnnnlnnnnn", "nnnnnnlnlnnnnnn", "nnnnnnnynnnnnnn", "nnnnnnnnnnnnnnn", "nnnnnnnynnnnnnn", "nnnnnnnnnnnnnnn", "nnnnnnnnnnnnnnn", "nnnnnnnnnnnnnnn", "nnnnnnnnnnnnnnn"]
-    s.block([(10.4, -5.4, 5.4, -3.6, 3.4), (14, -5.8, 5.8, -3.8, 3.4), (21, -8.2, 8.2, -4.4, 3.8), (24.4, -8.4, 8.4, -3.8, 3.6), (26, -3.0, 3.0, -2.4, 2.6)],
-            s.paint(front, ["nnnnnnnnnnnnnnn"] * 15, side=["nnnnnnnn"] * 15, top="n", bottom="k", fill="n", x0=-7.5, z1=25.4, y0=-4), 1.5)
-    # Red cape with an ermine border that stands up around the head.
-    s.block([(9, -8.6, 8.6, 3.0, 4.6), (22, -9.0, 9.0, 2.6, 4.8), (25.4, -7.4, 7.4, 1.8, 4.4)], s.paint(fill="R", bottom="h", side=["hhhh"] * 4, y0=1, z1=26), 1)
-    fur = ["WWkWWWWkWWWk", "WWWWWkWWWWWW"]
-    for side in (-1, 1):
-        x = side * 7.0
-        s.block([(23.4, x - 2.8, x + 2.8, -4.9, 4.9), (25.0, x - 2.9, x + 2.9, -5.1, 5.0), (26.2, x - 2.2, x + 1.8, -4.0, 4.2)], s.paint([r[:6] for r in fur] * 2, side=[r[:10] for r in fur] * 2, top="W", bottom="a", fill="W", x0=x - 3, z1=26.4, y0=-5), 1)
-        s.tuft((side * 3.2, 3.2, 25.2), (side * 7.4, 4.4, 33.0), 4.4, 1.2, "R", (0, 1, 0), .35)
-    s.tuft((0, 3.6, 25.0), (0, 5.2, 31.4), 8.6, 1.2, "R", (0, 1, 0), .8)
-    s.block([(24.4, -2.0, 2.0, -2.6, 2.2), (26.6, -1.8, 1.8, -2.4, 2.0)], s.paint(fill="W"), .6)
-
-
-def champion_head(s, eyes):
-    face = ["nnnnnnnnnnn", "naaaaaaaaan", "naaaaaaaaan", "aAAAaaaAAAa", "aAAAaaaAAAa", "aaAaaaaaAaa", "aaaaaaaaaaa", "aAaaaaaaaAa", "aAAkkkkkAAa", "AAAAnnnAAAA", "AAAnnnnnAAA", "AAAAnnnAAAA"]
-    s.block([(25.8, -1.8, 1.8, -4.4, .6), (27.4, -3.4, 3.4, -5.2, 2.6), (31, -3.8, 3.8, -4.8, 3.8), (35, -4.2, 4.2, -4.6, 4.2), (37, -4.2, 4.2, -4.4, 4.2)],
-            s.paint(face, ["nnnnnnnnnnn"] * 12, side=["nnnnnnnnnn"] + ["nnnnnaaaaa"] * 7 + ["nnnnaaaAAA"] * 4, top="n", bottom="A", fill="a", x0=-5.5, z1=37.4, y0=-5), 1.3)
-    eyes.pixels(["kkk.kkk", "kyk.kyk", ".k...k."], -3.5, 34.2, -4.45, .5, 1.0)
-    for side in (-1, 1):
-        s.tuft((side * 4.4, -4.4, 35.8), (side * .5, -5.6, 34.2), 1.1, 1.2, "n", (0, 1, 0), .6)
-        s.tuft((side * .4, -5.0, 29.5), (side * 3.6, -5.4, 29.0), .9, .8, "n", (0, 1, 0), .1)
-        s.block([(30.6, side * 4.1 - .5, side * 4.1 + .5, -1.0, 1.0), (33.4, side * 4.4 - .5, side * 4.4 + .5, -1.4, 1.2)], s.paint(fill="a"), .3)
-    s.tuft((0, -4.6, 33.2), (0, -7.0, 30.4), 1.6, 1.6, "a", (0, 0, 1), .5)
-    s.tuft((0, -4.6, 27.2), (0, -6.2, 23.2), 2.6, 1.6, "n", (0, 1, .3), .15)
-    gold = s.paint(["yyyyyyyyyyy", "yRyyqyyqyyRy"[:11], "jjjjjjjjjjj"], side=["yyyyyyyyyyy", "yRyyqyyqyRy", "jjjjjjjjjjj"], x0=-5.5, z1=39.4, y0=-5.5, top="R", bottom="j", fill="y")
-    s.block([(36.4, -4.7, 4.7, -4.9, 4.7), (39.4, -5.0, 5.0, -5.2, 5.0)], gold, 1.5)
-    for x, y in ((-4.0, -4.2), (0, -5.0), (4.0, -4.2), (-4.0, 4.0), (4.0, 4.0), (0, 4.8), (-4.8, 0), (4.8, 0)):
-        s.tuft((x, y, 39.0), (x * 1.18, y * 1.18, 42.4), 2.5, 1.0, "y", (x, y, .01))
-    s.cuboid((-.6, -.6, 39.2), (.6, .6, 46.2), "y")
-    s.cuboid((-2.0, -.55, 43.2), (2.0, .55, 44.4), "y")
-
-
-character("Leo", body=leo_body, skull=leo_head, sleeve="e", sleeve_dark="m", cuff="y", legs="q", legs_dark="n", shoes="W", shoes_dark="R", shoulder=(5.6, 20.4), arm=(3.0, 3.4), leg=(2.7, 3.6), head=22.0)
-character("Mira", body=mira_body, skull=mira_head, sleeve="p", sleeve_dark="l", hand="t", hand_dark="w", legs="n", legs_dark="k", shoes="h", shoes_dark="H", shoulder=(5.6, 22.8), arm=(2.4, 2.8), leg=(2.7, 3.4), head=26.0)
-character("Brandt", body=brandt_body, skull=brandt_head, sleeve="w", sleeve_dark="h", cuff="W", legs="u", legs_dark="H", shoes="h", shoes_dark="H", shoulder=(8.4, 22.4), arm=(4.0, 4.6), leg=(4.0, 4.6), head=24.0, reach=1.2)
-character("Champion", body=champion_body, skull=champion_head, sleeve="n", sleeve_dark="k", cuff="R", hand="W", hand_dark="a", legs="n", legs_dark="k", shoes="k", shoes_dark="k", shoulder=(9.4, 24.0), arm=(3.8, 4.4), leg=(3.5, 4.2), head=26.0, reach=1.2)
-
-
 # ---------------------------------------------------------------- limbs
 
 def arm(s, look, side, seated):
@@ -354,6 +235,11 @@ def arm(s, look, side, seated):
     skin = s.paint(fill=look["hand"], bottom=look["hand_dark"])
     s.block([(wrist - 2.5, x - 1.2, x + 1.2, -1.5, 1.3), (wrist - 1.6, x - 1.6, x + 1.6, -1.8, 1.6), (wrist + .2, x - 1.4, x + 1.4, -1.5, 1.4)], skin, .6)
     s.block([(wrist - 1.6, x - side * 1.4 - .55, x - side * 1.4 + .55, -2.3, -.9), (wrist - .1, x - side * 1.1 - .55, x - side * 1.1 + .55, -2.0, -.6)], skin, .25)
+    for i in range(4):  # real fingers: the carved opponents only have mittens
+        y = -1.25 + i * .82
+        s.block([(wrist - 4.3 + abs(i - 1.4) * .35, x - .55, x + .35, y - .32, y + .32), (wrist - 2.3, x - .7, x + .5, y - .36, y + .36)], skin, .15)
+    for k, (dz, reach) in enumerate(((2.2, 1.18), (3.7, 1.10))):  # creases in the sleeve
+        s.tuft((x - side * w * .2, -d * 1.15, wrist + dz), (x + side * w * reach, -d * .7, wrist + dz + .8), .45, .35, "k", (0, 1, 0), .2)
     if seated:
         s.pose(start, (x, 0, mid), elbow, hand, (0, 0, 1), 4.9)
 
