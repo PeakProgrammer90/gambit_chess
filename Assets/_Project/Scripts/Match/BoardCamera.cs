@@ -17,7 +17,7 @@ namespace GambitDefense.Match
         [Tooltip("Part of the screen the scene may fill, from 0 to 1. The rest belongs to the HUD.")]
         [SerializeField] private Rect boardArea = new Rect(0.15f, 0.02f, 0.6f, 0.96f);
         [Tooltip("Highest point of the opponent, measured from the middle of the board's far edge.")]
-        [SerializeField] private Vector3 opponentHead = new Vector3(0f, 5.6f, 5.4f);
+        [SerializeField] private Vector3 opponentHead = new Vector3(0f, 6.4f, 5.4f);
 
         private readonly Vector3[] points = new Vector3[5];
         private Camera view;

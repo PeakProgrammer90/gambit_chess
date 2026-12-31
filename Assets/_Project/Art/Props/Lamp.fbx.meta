@@ -22,6 +22,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: palette
+    second: {fileID: 2100000, guid: 2f7c6acffb4e14c79be646b7d8dfdda9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: shade_green
     second: {fileID: 2100000, guid: 1be81856e2c95455fb55cdc808c29eb9, type: 2}
   materials:

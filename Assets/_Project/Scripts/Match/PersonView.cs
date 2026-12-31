@@ -10,6 +10,8 @@ namespace GambitDefense.Match
     {
         private const float GestureLength = 0.9f;
         private const float BlinkLength = 0.12f;
+        /// <summary>People move in single pictures, like the sprite they are made after.</summary>
+        private const float PicturesPerSecond = 12f;
 
         private enum Gesture
         {
@@ -39,6 +41,7 @@ namespace GambitDefense.Match
         private float phase;
         private float stride;
         private float nextBlink;
+        private float nextPicture;
 
         /// <summary>0 stands still, 1 walks at full speed.</summary>
         public float Walk { get; set; }
@@ -63,8 +66,16 @@ namespace GambitDefense.Match
 
         private void Update()
         {
-            float time = Time.time + phase;
             stride += Time.deltaTime * 9f * Walk;
+            gestureAge += Time.deltaTime;
+
+            if (Time.time < nextPicture)
+            {
+                return;
+            }
+
+            nextPicture = Time.time + 1f / PicturesPerSecond;
+            float time = Time.time + phase;
             float swing = Mathf.Sin(stride) * 40f * Walk;
             // A slight forward lean and a waddle from foot to foot.
             float waddle = Mathf.Cos(stride) * 6f * Walk;
@@ -75,7 +86,6 @@ namespace GambitDefense.Match
             float pitch = Mathf.Sin(time * 0.7f) * 3f;
             float yaw = Mathf.Sin(time * 0.43f) * 9f * (1f - Walk);
             float reach = 0f;
-            gestureAge += Time.deltaTime;
 
             if (gesture != Gesture.None)
             {
@@ -103,8 +113,8 @@ namespace GambitDefense.Match
             }
 
             head.localRotation = headRotation * Quaternion.Euler(pitch, yaw, 0f);
-            leftArm.localRotation = leftArmRotation * Quaternion.Euler(-swing, 0f, 0f);
-            rightArm.localRotation = rightArmRotation * Quaternion.Euler(swing - 28f * reach, 0f, 0f);
+            leftArm.localRotation = leftArmRotation * Quaternion.Euler(-swing * 0.7f, 0f, 0f);
+            rightArm.localRotation = rightArmRotation * Quaternion.Euler(swing * 0.7f - 28f * reach, 0f, 0f);
             leftLeg.localRotation = leftLegRotation * Quaternion.Euler(swing, 0f, 0f);
             rightLeg.localRotation = rightLegRotation * Quaternion.Euler(-swing, 0f, 0f);
 

@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: palette
+    second: {fileID: 2100000, guid: 2f7c6acffb4e14c79be646b7d8dfdda9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: rope
     second: {fileID: 2100000, guid: be6a4a3c969d04c67a1b4fbf25dfb321, type: 2}
   materials:

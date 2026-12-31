@@ -14,6 +14,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: wood_dark
     second: {fileID: 2100000, guid: 545243bcbe471484496b70076de20423, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_warm
+    second: {fileID: 2100000, guid: 335b9fdd6be2841ee981175e10f2826c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

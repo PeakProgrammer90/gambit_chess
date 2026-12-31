@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: palette
+    second: {fileID: 2100000, guid: 2f7c6acffb4e14c79be646b7d8dfdda9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: paper
     second: {fileID: 2100000, guid: df660b2e5cfae436886c4f116d6b1e83, type: 2}
   - first:

@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: palette
+    second: {fileID: 2100000, guid: 2f7c6acffb4e14c79be646b7d8dfdda9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: tile_dark
     second: {fileID: 2100000, guid: d815b1e54a78746c8b5e048d70975963, type: 2}
   - first:

@@ -19,6 +19,15 @@ FONT = {
 }
 
 
+# The fixed palette of the game (DB32, also used by the player's sprite). One letter per colour for pixel art.
+PALETTE = {
+    "k": "#000000", "n": "#222034", "H": "#45283c", "h": "#663931", "w": "#8f563b", "o": "#df7126", "t": "#d9a066", "s": "#eec39a",
+    "y": "#fbf236", "G": "#99e550", "g": "#6abe30", "e": "#37946e", "m": "#4b692f", "u": "#524b24", "d": "#323c39", "l": "#3f3f74",
+    "q": "#306082", "B": "#5b6ee1", "b": "#639bff", "c": "#5fcde4", "i": "#cbdbfc", "W": "#ffffff", "a": "#9badb7", "A": "#847e87",
+    "r": "#696a6a", "f": "#595652", "p": "#76428a", "R": "#ac3232", "P": "#d95763", "K": "#d77bba", "v": "#8f974a", "j": "#8a6f30",
+}
+
+
 def hexa(value):
     return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
 
@@ -82,184 +91,159 @@ class Canvas:
                     + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
-def planks(name, base, dark, boards, seed, size=32, vertical=True):
-    c = Canvas(size, size, base, seed)
+PAWN = ["..##..", ".####.", ".####.", "..##..", ".####.", "..##..", "..##..", ".####.", "######"]
+
+
+def planks(name, tones, gap, grain, boards, seed, size=32):
+    """Flat boards with drawn grain. The boards run along v, one pixel is 5 cm like on the characters."""
+    c = Canvas(size, size, PALETTE[tones[0]], seed)
     step = size // boards
     for b in range(boards):
-        tone = 1 + c.random.uniform(-.14, .14)
-        for i in range(step):
-            for j in range(size):
-                x, y = (b * step + i, j) if vertical else (j, b * step + i)
-                c.px[y][x] = tuple(v * tone for v in c.px[y][x])
+        x = b * step
+        c.rect(x, 0, step, size, PALETTE[tones[b % len(tones)]])
         for _ in range(3):
-            lane, start, length = c.random.randrange(1, step), c.random.randrange(size), c.random.randrange(6, 16)
+            lane, start, length = c.random.randrange(1, step), c.random.randrange(size), c.random.randrange(3, 9)
             for j in range(length):
-                x, y = (b * step + lane, (start + j) % size) if vertical else ((start + j) % size, b * step + lane)
-                c.px[y][x] = mix(c.px[y][x], hexa(dark), .45)
-        for j in range(size):
-            x, y = (b * step, j) if vertical else (j, b * step)
-            c.px[y][x] = hexa(dark)
-    c.noise(0, 0, size, size, .05)
+                c.dot(x + lane, (start + j) % size, PALETTE[grain])
+        if step > 5 and b % 2 == 0:  # a knot
+            k = c.random.randrange(4, size - 6)
+            for dx, dy in ((0, 1), (1, 0), (2, 1), (1, 2), (0, 2), (2, 0)):
+                c.dot(x + 2 + dx, k + dy, PALETTE[grain])
+        c.rect(x, 0, 1, size, PALETTE[gap])
+        joint = c.random.randrange(size)
+        c.rect(x, joint, step, 1, PALETTE[gap])
     return name, c
 
 
-def plain(name, base, amount=.1, seed=3, size=32):
-    c = Canvas(size, size, base, seed)
-    c.noise(0, 0, size, size, amount)
+def specks(name, base, spot, count, seed, size=16):
+    """A flat colour with a few single pixels in a second one."""
+    c = Canvas(size, size, PALETTE[base], seed)
+    for _ in range(count):
+        x, y = c.random.randrange(size), c.random.randrange(size)
+        c.rect(x, y, c.random.randrange(1, 3), 1, PALETTE[spot])
+    return name, c
+
+
+def tile(name, base, light, dark, grain, seed):
+    c = Canvas(8, 8, PALETTE[base], seed)
+    c.rect(0, 0, 8, 1, PALETTE[light])
+    c.rect(0, 0, 1, 8, PALETTE[light])
+    c.rect(0, 7, 8, 1, PALETTE[dark])
+    c.rect(7, 0, 1, 8, PALETTE[dark])
+    c.dot(5, 2, PALETTE[grain])
+    c.dot(2, 5, PALETTE[grain])
     return name, c
 
 
 def surfaces():
-    yield planks("wood_floor", "#6E4527", "#3A2113", 4, 5)
-    yield planks("wood_dark", "#4A2B1B", "#24130C", 2, 6)
-    yield planks("wood_warm", "#8C5630", "#532F1A", 2, 7)
-    yield planks("wood_table", "#7A4526", "#43230F", 2, 8, 64, True)
-    yield plain("plaster", "#5C6650", .07)
-    yield plain("metal", "#54575C", .1)
-    yield plain("gold", "#C98B3C", .13)
-    yield plain("shade_green", "#2F5A45", .08)
-    yield plain("black", "#1F1A1C", .15)
-    yield plain("leaf", "#4C7A3C", .22)
-    yield plain("clay", "#A8552F", .12)
-    yield plain("paper", "#E7D9B4", .06)
-    yield plain("rope", "#A32B2B", .2)
-    yield plain("glow", "#FFD27A", .03)
-    yield plain("tile_light", "#A98C66", .06, 11, 16)
-    yield plain("tile_dark", "#4C2A20", .09, 12, 16)
+    yield planks("wood_floor", "whww", "H", "h", 4, 5)
+    yield planks("wood_dark", "H", "n", "n", 2, 6)
+    yield planks("wood_warm", "w", "h", "h", 2, 7)
+    yield planks("wood_table", "w", "h", "h", 2, 8)
+    yield specks("gold", "t", "y", 22, 3)
+    yield specks("shade_green", "e", "m", 14, 4)
+    yield specks("black", "n", "k", 10, 5)
+    yield specks("clay", "o", "w", 26, 6)
+    yield specks("paper", "s", "t", 6, 7)
+    yield specks("rope", "R", "h", 40, 8)
+    yield specks("glow", "s", "y", 30, 9)
+    yield tile("tile_light", "t", "s", "w", "s", 11)
+    yield tile("tile_dark", "h", "w", "H", "w", 12)
 
-    c = Canvas(32, 32, "#7A2323", 9)
+    # Every colour of the palette as a field of 4 x 4 pixels, for painted props.
+    c = Canvas(128, 4, "#000000")
+    for i, color in enumerate(PALETTE.values()):
+        c.rect(i * 4, 0, 4, 4, color)
+    yield "palette", c
+
+    # Wallpaper: a chess club that takes itself seriously.
+    c = Canvas(32, 32, PALETTE["d"], 13)
+    for x in (0, 16):
+        c.rect(x, 0, 1, 32, PALETTE["m"])
+        c.rect(x + 2, 0, 1, 32, PALETTE["m"])
+    c.art(6, 3, PAWN, {"#": PALETTE["m"]})
+    c.art(22, 19, PAWN, {"#": PALETTE["m"]})
+    yield "plaster", c
+
+    c = Canvas(32, 32, PALETTE["R"], 9)
     for i in range(32):
         for j in range(32):
             if (i + j) % 16 == 0 or (i - j) % 16 == 0:
-                c.dot(i, j, "#A8772F")
-            if (i % 16 in (7, 8, 9)) and (j % 16 in (7, 8, 9)) and not (i % 16 != 8 and j % 16 != 8):
-                c.dot(i, j, "#D9B15A")
-    c.noise(0, 0, 32, 32, .12)
+                c.dot(i, j, PALETTE["h"])
+    for x, y in ((8, 0), (0, 8), (24, 0), (16, 8), (8, 16), (0, 24), (24, 16), (16, 24)):
+        for j, row in enumerate(("#.#.#", "#####", "#####")):
+            for i, bit in enumerate(row):
+                if bit == "#":
+                    c.dot((x - 2 + i) % 32, (y - 1 + j) % 32, PALETTE["t"])
     yield "carpet", c
 
-    c = Canvas(64, 32, "#4A2B1B", 10)
-    x = 0
-    colors = ["#8E3B2E", "#2F5A45", "#C9973F", "#3D4F73", "#6B3A5B", "#B9A57A", "#514138"]
-    while x < 64:
-        w, h = c.random.randrange(3, 7), c.random.randrange(20, 30)
-        color = c.random.choice(colors)
-        c.rect(x, 32 - h, w, h, color)
-        c.rect(x, 32 - h + 4, w, 2, "#E0C483")
-        c.rect(x, 32 - h, 1, h, "#24130C")
-        x += w
-    c.noise(0, 0, 64, 32, .1)
-    yield "books", c
+    c = Canvas(8, 16, PALETTE["m"], 10)
+    c.rect(0, 0, 3, 16, PALETTE["e"])
+    c.rect(3, 0, 1, 14, PALETTE["g"])
+    for y in (3, 7, 11):
+        c.dot(4, y, PALETTE["g"])
+        c.dot(5, y - 1, PALETTE["g"])
+    yield "leaf", c
 
-    c = Canvas(32, 48, "#16223F", 11)
-    for _ in range(16):
-        c.dot(c.random.randrange(32), c.random.randrange(30), "#C9D6F2")
-    c.ellipse(22, 11, 5, 5, "#F2EBC4")
-    c.ellipse(20, 10, 1, 1, "#CFC79B")
-    for i in range(32):
-        h = [5, 8, 11, 8, 6, 9, 13, 9][i // 2 % 8]
-        c.rect(i, 48 - h, 1, h, "#0A0F1E")
+    # Outside stands a castle, of course.
+    c = Canvas(24, 34, PALETTE["n"], 11)
+    c.rect(0, 20, 24, 14, PALETTE["l"])
+    for x, y in ((3, 3), (8, 9), (2, 13), (20, 16), (12, 4), (6, 18), (21, 3), (10, 14), (4, 22)):
+        c.dot(x, y, PALETTE["i"])
+    c.ellipse(16.5, 9.5, 4, 4, PALETTE["s"])
+    c.dot(15, 8, PALETTE["t"])
+    c.rect(17, 10, 2, 1, PALETTE["t"])
+    for x, top, w in ((1, 23, 5), (15, 20, 6)):
+        c.rect(x, top, w, 14, PALETTE["k"])
+        for i in range(0, w, 2):
+            c.rect(x + i, top - 2, 1, 2, PALETTE["k"])
+    c.rect(0, 28, 24, 6, PALETTE["k"])
+    c.dot(17, 24, PALETTE["y"])
+    c.dot(3, 26, PALETTE["y"])
     yield "night", c
 
-    c = Canvas(136, 24, "#7E1F25", 12)
-    c.rect(0, 0, 136, 2, "#D79A34")
-    c.rect(0, 22, 136, 2, "#D79A34")
-    c.text(12, 9, "SCHACHTURNIER 2026", "#F6E3B0")
-    c.noise(0, 0, 136, 24, .07)
+    # Painted by hand for the club, so the letters dance a little.
+    c = Canvas(136, 24, PALETTE["R"], 12)
+    c.rect(0, 0, 136, 2, PALETTE["t"])
+    c.rect(0, 22, 136, 2, PALETTE["t"])
+    for n, letter in enumerate("SCHACHTURNIER 2026"):
+        x, y = 14 + n * 6, 8 + (0, 1, 0, 0, 1, 0, -1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, -1)[n]
+        c.text(x + 1, y + 1, letter, PALETTE["h"])
+        c.text(x, y, letter, PALETTE["s"])
+    for x in (5, 124):
+        c.art(x, 7, PAWN, {"#": PALETTE["y"]})
     yield "banner", c
 
-    pawn = ["...##...", "..####..", "..####..", "...##...", "..####..", "...##...", "...##...", "..####..", ".######.", ".######."]
-    c = Canvas(32, 40, "#D8B45C", 13)
-    c.art(12, 9, pawn, {"#": "#2B1C1A"})
-    c.text(4, 25, "HOCH", "#7E1F25")
-    c.noise(0, 0, 32, 40, .08)
+    c = Canvas(26, 34, PALETTE["t"], 13)
+    for i in range(0, 26, 4):  # sun rays
+        for j in range(22):
+            c.dot(i + (13 - i) * j // 22, j, PALETTE["s"])
+    c.rect(9, 3, 8, 8, PALETTE["n"])
+    c.ellipse(13, 7, 5, 5, PALETTE["n"])
+    for y, w in ((11, 4), (12, 8), (13, 4), (14, 4), (15, 4), (16, 6), (17, 8), (18, 12), (19, 12)):
+        c.rect(13 - w // 2, y, w, 1, PALETTE["n"])
+    c.rect(10, 6, 2, 2, PALETTE["y"])
+    c.rect(14, 6, 2, 2, PALETTE["y"])
+    c.text(2, 25, "HOCH", PALETTE["R"])
     yield "poster_pawn", c
 
-    c = Canvas(32, 40, "#33506B", 14)
-    c.ellipse(16, 17, 9, 11, "#E2B48C")
-    c.rect(8, 5, 16, 5, "#3A2418")
-    c.rect(10, 14, 4, 3, "#FFFFFF")
-    c.rect(18, 13, 5, 4, "#FFFFFF")
-    c.rect(12, 15, 1, 2, "#000000")
-    c.rect(18, 14, 1, 2, "#000000")
-    c.rect(11, 22, 10, 2, "#3A2418")
-    c.text(2, 31, "KOMMT", "#F6E3B0")
-    c.noise(0, 0, 32, 40, .08)
+    c = Canvas(32, 40, PALETTE["n"], 14)
+    c.rect(0, 0, 32, 28, PALETTE["R"])
+    c.art(10, 3, ["y..y..y..y.y", "yy.yy.yy.yyy", "yyyyyyyyyyyy"], {"y": PALETTE["y"]})
+    c.rect(10, 6, 12, 14, PALETTE["a"])
+    c.rect(9, 8, 1, 8, PALETTE["A"])
+    c.rect(22, 8, 1, 8, PALETTE["A"])
+    c.art(10, 8, ["kkkk....kkkk", ".kkkk..kkkk.", ".kykk..kkyk.", "..kk....kk..", "............", ".....AA.....", ".....AA.....", "..nnnnnnnn..", ".nn......nn.", "....nnnn....", ".....nn....."], {k: PALETTE[k] for k in "kyAn"})
+    c.rect(5, 20, 22, 8, PALETTE["n"])
+    c.art(5, 20, ["WWWkWWW........WWWkWWW", "WkWWWWkW......WkWWWWkW"], {"W": PALETTE["W"], "k": PALETTE["k"]})
+    c.text(2, 31, "KOMMT", PALETTE["y"])
     yield "poster_face", c
-
-
-# Every person shares this layout of a 128 x 128 texture (left, top, right, bottom).
-HEAD, TORSO = (0, 0, 64, 64), (64, 0, 128, 64)
-ARM, LEG = (0, 64, 32, 128), (32, 64, 64, 128)
-HAIR, SKIN = (64, 64, 96, 96), (96, 64, 128, 96)
-EYE_L, EYE_R = (64, 96, 80, 112), (80, 96, 96, 112)
-EXTRA = [(96, 96, 112, 112), (112, 96, 128, 112), (96, 112, 112, 128), (112, 112, 128, 128)]
-
-
-def person(p, seed):
-    c = Canvas(128, 128, "#FF00FF", seed)
-    fill = lambda r, color: c.rect(r[0], r[1], r[2] - r[0], r[3] - r[1], color)
-    fill(HEAD, p["skin"])
-    fill(SKIN, p["skin"])
-    fill(TORSO, p["top"])
-    fill(ARM, p["top"])
-    fill(LEG, p["legs"])
-    fill(HAIR, p["hair"])
-    for rect, color in zip(EXTRA, p["extra"]):
-        fill(rect, color)
-    c.rect(ARM[0], 64 + 44, 32, 3, p["cuff"])
-    c.rect(ARM[0], 64 + 47, 32, 17, p["skin"])
-    c.rect(LEG[0], 64 + 53, 32, 11, p["shoes"])
-    for x, y, w, h, color in p["paint"]:
-        c.rect(x, y, w, h, color)
-    for x, y, rows, colors in p.get("art", []):
-        c.art(x, y, rows, colors)
-    dark = mix(hexa(p["skin"]), (60, 10, 20), .3)
-    for _ in range(p.get("spots", 0)):
-        c.dot(c.random.randrange(22, 42), c.random.randrange(34, 44), dark)
-    c.shade(*HEAD[:2], 64, 64, 1.08, .8)
-    c.shade(64, 0, 64, 64, 1.1, .72)
-    c.shade(0, 64, 32, 44, 1.08, .8)
-    c.shade(32, 64, 32, 53, 1.05, .75)
-    c.noise(0, 0, 128, 128, .06)
-    for rect, (px, py) in ((EYE_L, p["look"][0]), (EYE_R, p["look"][1])):
-        fill(rect, p.get("eyeball", "#F4EFDC"))
-        c.rect(rect[0], rect[1], 16, p.get("lid", 0), p.get("lidcolor", p["skin"]))
-        s = p.get("pupil", 5)
-        c.rect(rect[0] + px, rect[1] + py, s, s, p.get("iris", "#1A1014"))
-        c.dot(rect[0] + px + 1, rect[1] + py + 1, "#FFFFFF")
-    return c
-
-
-GRIN = ["kkkkkkkkkkkk", "kwwkwwkwwkwk", ".kwwwwwwwwk.", "..kkkkkkkk.."]
-
-PEOPLE = {
-    "Leo": dict(skin="#E8AE84", top="#4E8C4A", legs="#3D4F73", hair="#D2672A", cuff="#366634", shoes="#D9D2C0", spots=16,
-                extra=["#E8D9BE", "#B23A2E", "#D79A34", "#8A3A2E"], look=((8, 7), (3, 4)), pupil=4,
-                paint=[(94, 0, 4, 64, "#366634"), (84, 40, 24, 14, "#437A40"), (90, 6, 1, 12, "#E8D9BE"), (101, 6, 1, 10, "#E8D9BE")],
-                art=[(26, 48, GRIN, {"k": "#5A1F1C", "w": "#F4EFDC"})]),
-    "Mira": dict(skin="#C98F68", top="#5B2F63", legs="#2B2530", hair="#1E1820", cuff="#45234C", shoes="#1A1518",
-                 extra=["#1A1518", "#C9973F", "#A32B3A", "#BFD6DE"], look=((6, 6), (6, 6)), pupil=5, lid=6, lidcolor="#7A4A66",
-                 paint=[(27, 50, 9, 2, "#8E2A3A"), (35, 49, 3, 1, "#8E2A3A"), (64, 0, 64, 9, "#6E3A78"), (92, 18, 8, 8, "#C9973F"), (94, 20, 4, 4, "#5B2F63")]),
-    "Brandt": dict(skin="#E3B79B", top="#6B4A2E", legs="#4A4038", hair="#D8D2C6", cuff="#E8DFCB", shoes="#2A1C14",
-                   extra=["#C9973F", "#8E2A2A", "#2B211C", "#D77F6A"], look=((5, 8), (6, 8)), pupil=5, lid=4,
-                   paint=[(88, 0, 16, 64, "#E8DFCB"), (84, 0, 5, 40, "#543820"), (103, 0, 5, 40, "#543820"), (95, 16, 2, 2, "#2B211C"),
-                          (95, 26, 2, 2, "#2B211C"), (95, 36, 2, 2, "#2B211C"), (108, 14, 10, 2, "#8E2A2A"), (24, 40, 5, 4, "#D98E78"), (36, 40, 5, 4, "#D98E78")]),
-    "Champion": dict(skin="#B9B4A2", top="#1E1B22", legs="#17151A", hair="#17130F", cuff="#E8E2D2", shoes="#0D0C0E",
-                     extra=["#E0A93A", "#7E1F25", "#0D0C0E", "#5C1A1E"], look=((6, 7), (6, 7)), pupil=4, eyeball="#FFC860", iris="#5A1400",
-                     paint=[(89, 0, 14, 44, "#E8E2D2"), (86, 0, 4, 48, "#34303A"), (102, 0, 4, 48, "#34303A"), (95, 14, 2, 2, "#1E1B22"),
-                            (95, 24, 2, 2, "#1E1B22"), (20, 30, 24, 10, "#8F8A7C"), (24, 51, 16, 2, "#3A2A28"), (23, 53, 2, 2, "#3A2A28"), (39, 53, 2, 2, "#3A2A28")]),
-    "Player": dict(skin="#D9A27C", top="#C9973F", legs="#4A5A6B", hair="#4A2B1B", cuff="#A87A2C", shoes="#7E1F25",
-                   extra=["#B23A2E", "#E8D9BE", "#4A2B1B", "#7E1F25"], look=((6, 6), (6, 6)), pupil=5,
-                   paint=[(64, 26, 64, 5, "#E8D9BE"), (64, 36, 64, 3, "#8E3B2E"), (28, 50, 8, 1, "#6B2F28")]),
-}
 
 
 def write_all(folder):
     os.makedirs(folder, exist_ok=True)
     for name, canvas in surfaces():
         canvas.save(os.path.join(folder, name + ".png"))
-    for seed, (name, look) in enumerate(PEOPLE.items()):
-        person(look, seed + 20).save(os.path.join(folder, "person_" + name.lower() + ".png"))
 
 
 if __name__ == "__main__":
