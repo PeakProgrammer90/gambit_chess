@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: Tower_King
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TowerData
   type: 5
-  displayName: "K\xF6nig"
-  description: Trifft die 8 Nachbarfelder.
+  displayName: King
+  icon: {fileID: 2800000, guid: b323b72934d884283b933035c4eb8b90, type: 3}
+  prefab: {fileID: 2305591177625139436, guid: 99098aa748bab4a35b15bb94557fce16, type: 3}
+  scale: 2.1
+  turn: 0
+  leapHeight: 0
+  description: Hits the 8 squares around him.
   cost: 0
   attackMode: 0
   damage: 20
@@ -33,6 +38,7 @@ MonoBehaviour:
   ownMove:
     directions: []
     range: 1
-  prefab: {fileID: 2305591177625139436, guid: 99098aa748bab4a35b15bb94557fce16, type: 3}
-  scale: 2.1
-  turn: 0
+  capturesDifferently: 0
+  ownCapture:
+    directions: []
+    range: 1

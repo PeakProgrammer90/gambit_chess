@@ -1,0 +1,49 @@
+{
+    "name": "GameControls",
+    "maps": [
+        {
+            "name": "Hall",
+            "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0001",
+            "actions": [
+                { "name": "Move", "type": "Value", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0011", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Interact", "type": "Button", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0012", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "WASD", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0101", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": true, "isPartOfComposite": false },
+                { "name": "up", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0102", "path": "<Keyboard>/w", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "down", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0103", "path": "<Keyboard>/s", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "left", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0104", "path": "<Keyboard>/a", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "right", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0105", "path": "<Keyboard>/d", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "Arrows", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0106", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": true, "isPartOfComposite": false },
+                { "name": "up", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0107", "path": "<Keyboard>/upArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "down", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0108", "path": "<Keyboard>/downArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "left", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0109", "path": "<Keyboard>/leftArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "right", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0110", "path": "<Keyboard>/rightArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0111", "path": "<Gamepad>/leftStick", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0112", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "action": "Interact", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0113", "path": "<Gamepad>/buttonSouth", "interactions": "", "processors": "", "groups": "", "action": "Interact", "isComposite": false, "isPartOfComposite": false }
+            ]
+        },
+        {
+            "name": "Match",
+            "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0002",
+            "actions": [
+                { "name": "Point", "type": "PassThrough", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0021", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Select", "type": "Button", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0022", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Sell", "type": "Button", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0023", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "StartWave", "type": "Button", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0024", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Pause", "type": "Button", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0025", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Lean", "type": "PassThrough", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0026", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0201", "path": "<Mouse>/position", "interactions": "", "processors": "", "groups": "", "action": "Point", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0202", "path": "<Mouse>/leftButton", "interactions": "", "processors": "", "groups": "", "action": "Select", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0203", "path": "<Mouse>/rightButton", "interactions": "", "processors": "", "groups": "", "action": "Sell", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0204", "path": "<Keyboard>/space", "interactions": "", "processors": "", "groups": "", "action": "StartWave", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0205", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0206", "path": "<Mouse>/scroll", "interactions": "", "processors": "", "groups": "", "action": "Lean", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

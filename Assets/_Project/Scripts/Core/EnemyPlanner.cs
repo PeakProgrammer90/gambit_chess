@@ -36,10 +36,10 @@ namespace GambitDefense.Core
                 return new EnemyPlan(EnemyIntent.Check, board.KingCell);
             }
 
-            return enemy.Data.type == PieceType.Pawn ? PlanPawn(enemy) : PlanPiece(enemy);
+            return enemy.Data.behaviour == EnemyBehaviour.MarchForward ? PlanMarcher(enemy) : PlanHunter(enemy);
         }
 
-        private EnemyPlan PlanPawn(Enemy enemy)
+        private EnemyPlan PlanMarcher(Enemy enemy)
         {
             Vector2Int ahead = enemy.Cell + Vector2Int.down;
             bool breaksThrough = ahead.y == 0 && !board.IsNextToKing(ahead);
@@ -57,7 +57,7 @@ namespace GambitDefense.Core
             }
         }
 
-        private EnemyPlan PlanPiece(Enemy enemy)
+        private EnemyPlan PlanHunter(Enemy enemy)
         {
             DistanceFields fields = GetFields(enemy.Data);
             bool mustCapture = fields.AroundTowers[enemy.Cell.x, enemy.Cell.y] == Unreachable;

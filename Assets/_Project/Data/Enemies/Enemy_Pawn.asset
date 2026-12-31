@@ -13,11 +13,17 @@ MonoBehaviour:
   m_Name: Enemy_Pawn
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
   type: 0
-  displayName: Bauer
+  displayName: Pawn
+  icon: {fileID: 2800000, guid: 07785bcbe63534af18955eab7365f575, type: 3}
+  prefab: {fileID: 8184019930156633463, guid: 48ccbdec166c04368bd76500d2d457f5, type: 3}
+  scale: 2.1
+  turn: 0
+  leapHeight: 0
   maxHealth: 60
   armor: 0
-  secondsPerMove: 1.5
   reward: 5
+  behaviour: 1
+  secondsPerMove: 1.5
   move:
     directions:
     - {x: 0, y: -1}
@@ -26,6 +32,3 @@ MonoBehaviour:
   summon: {fileID: 0}
   summonCount: 0
   summonInterval: 0
-  prefab: {fileID: 8184019930156633463, guid: 48ccbdec166c04368bd76500d2d457f5, type: 3}
-  scale: 2.1
-  turn: 0

@@ -1,10 +1,9 @@
-using GambitDefense.Match;
+using GambitDefense.Common;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace GambitDefense.Hub
 {
-    /// <summary>The player's own character in the hall. WASD or the arrow keys.</summary>
+    /// <summary>The player's own character in the hall.</summary>
     [RequireComponent(typeof(CharacterController))]
     public sealed class HubPlayer : MonoBehaviour
     {
@@ -12,6 +11,7 @@ namespace GambitDefense.Hub
         [SerializeField] private float acceleration = 14f;
         [SerializeField] private float turnSpeed = 720f;
         [SerializeField] private PersonView person;
+        [SerializeField] private HubInput input;
 
         private CharacterController body;
         private Vector3 velocity;
@@ -28,8 +28,8 @@ namespace GambitDefense.Hub
 
         private void Update()
         {
-            Vector2 input = ReadInput();
-            Vector3 wanted = new Vector3(input.x, 0f, input.y) * speed;
+            Vector2 direction = input.Move;
+            Vector3 wanted = new Vector3(direction.x, 0f, direction.y) * speed;
             velocity = Vector3.MoveTowards(velocity, wanted, acceleration * Time.deltaTime);
             Body.SimpleMove(velocity);
             person.Walk = velocity.magnitude / speed;
@@ -38,25 +38,6 @@ namespace GambitDefense.Hub
             {
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(wanted), turnSpeed * Time.deltaTime);
             }
-        }
-
-        private static Vector2 ReadInput()
-        {
-            Keyboard keyboard = Keyboard.current;
-
-            if (keyboard == null)
-            {
-                return Vector2.zero;
-            }
-
-            float x = Axis(keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed, keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed);
-            float y = Axis(keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed, keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed);
-            return Vector2.ClampMagnitude(new Vector2(x, y), 1f);
-        }
-
-        private static float Axis(bool positive, bool negative)
-        {
-            return (positive ? 1f : 0f) - (negative ? 1f : 0f);
         }
     }
 }

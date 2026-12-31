@@ -12,32 +12,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
   m_Name: Table1_Leo
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
-  opponentName: "Leo, der Anf\xE4nger"
+  opponentName: Leo, the Beginner
   opponentPrefab: {fileID: 484730548803524333, guid: ccd44630b07754cd6840a1dcd467a327, type: 3}
   lines:
+    locked: 
+    open: Want to play? I already set up the pieces. I think.
+    beaten: You again! I practised this time. Ten whole minutes.
+    unfinished: 
     greeting:
-    - Hi! Ich hab die Regeln extra gestern noch gelesen. Fast alle.
-    - Welche Farbe hab ich? Ach so. Die dunkle.
+    - Hi! I read the rules last night. Almost all of them.
+    - Which colour am I? Oh. The dark one.
     waveStart:
-    - Los, meine kleinen Bauern!
-    - 'Ich nenne das: den Leo-Angriff.'
-    - Einfach alle nach vorne, oder?
-    - Das hat Oma mir so gezeigt.
+    - Go, my little pawns!
+    - I call this one the Leo Attack.
+    - Just send everyone forward, right?
+    - When I get across, I'll be a queen.
     tookPiece:
-    - Ha! Die war eh im Weg.
-    - Darf ich die behalten?
-    - Uuund weg damit!
+    - Ha! That one was in the way.
+    - Can I keep it?
+    - Aaand off you go!
     gaveCheck:
-    - Schach! Das sagt man doch so?
-    - "Dein K\xF6nig guckt aber nerv\xF6s."
+    - Check! That's what you say, isn't it?
+    - Your king looks a bit nervous.
     gotStomped:
-    - Hey! Der hatte einen Namen!
-    - Das Pferd darf WAS?
-    - Okay, das war fies.
+    - Hey! That one had a name!
+    - The horse is allowed to do WHAT?
+    - Okay, that was mean.
     won:
-    - Ich hab gewonnen? ICH HAB GEWONNEN!
+    - I won? I WON!
     lost:
-    - Mist. Noch mal? Bitte?
+    - Aw, splinters. Again? Please?
   columns: 8
   rows: 16
   buildRows: 8
@@ -55,7 +59,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ab677db7b93474367a553870ece01364, type: 2}
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
   waves:
-  - infoText: Bauern laufen nur geradeaus. Stell dich ihnen in den Weg!
+  - infoText: Pawns only walk straight ahead. Get in their way!
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
@@ -77,7 +81,7 @@ MonoBehaviour:
       count: 4
       startDelay: 3
       spawnInterval: 0
-  - infoText: "Neu: Springer \u2013 springt \xFCber Figuren!"
+  - infoText: 'New: knights! They jump over your pieces.'
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 1
@@ -129,7 +133,7 @@ MonoBehaviour:
       count: 4
       startDelay: 3
       spawnInterval: 3
-  - infoText: "Boss: Der Gro\xDFe Turm! Er darf den K\xF6nig nicht erreichen."
+  - infoText: 'Boss: the Great Rook! It must not reach your king.'
     groups:
     - enemy: {fileID: 11400000, guid: b95897f50836c4eb0a68d9365a4bb7cf, type: 2}
       count: 1

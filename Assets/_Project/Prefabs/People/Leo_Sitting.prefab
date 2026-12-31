@@ -52,10 +52,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Leo_Sitting
       objectReference: {fileID: 0}
-    - target: {fileID: 8020909294453509054, guid: 689ec36d10b98476a9511f9b4669db0b, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ec06e2da842014a4aa4db4c85b663c0c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -85,27 +81,17 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.PersonView
+  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
   body: {fileID: 150369766343495086}
   head: {fileID: 7895854935042829671}
   leftArm: {fileID: 7304964280738592349}
   rightArm: {fileID: 7598569161209525333}
-  leftLeg: {fileID: 7264504979015898064}
-  rightLeg: {fileID: 1518575087728983499}
+  leftLeg: {fileID: 0}
+  rightLeg: {fileID: 0}
   eyes: {fileID: 4202911471030424419}
---- !u!4 &1518575087728983499 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2263197296825734775, guid: 689ec36d10b98476a9511f9b4669db0b, type: 3}
-  m_PrefabInstance: {fileID: 755322759608527804}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4202911471030424419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5753120120623515425, guid: 689ec36d10b98476a9511f9b4669db0b, type: 3}
-  m_PrefabInstance: {fileID: 755322759608527804}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &7264504979015898064 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7974686120480307308, guid: 689ec36d10b98476a9511f9b4669db0b, type: 3}
   m_PrefabInstance: {fileID: 755322759608527804}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7304964280738592349 stripped

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 namespace GambitDefense.Match
 {
@@ -20,13 +21,17 @@ namespace GambitDefense.Match
         [SerializeField] private Material material;
 
         private readonly List<Shot> shots = new List<Shot>();
-        private readonly Stack<Transform> pool = new Stack<Transform>();
+        private ObjectPool<Transform> pool;
+
+        private void Awake()
+        {
+            pool = new ObjectPool<Transform>(CreateBall, ball => ball.gameObject.SetActive(true), ball => ball.gameObject.SetActive(false));
+        }
 
         public void Fire(Vector3 from, Transform target)
         {
-            Transform ball = pool.Count > 0 ? pool.Pop() : CreateBall();
+            Transform ball = pool.Get();
             ball.position = from;
-            ball.gameObject.SetActive(true);
             shots.Add(new Shot { Ball = ball, From = from, Target = target, To = target.position });
         }
 
@@ -44,8 +49,7 @@ namespace GambitDefense.Match
 
                 if (shot.Age >= FlightTime)
                 {
-                    shot.Ball.gameObject.SetActive(false);
-                    pool.Push(shot.Ball);
+                    pool.Release(shot.Ball);
                     shots.RemoveAt(i);
                     continue;
                 }

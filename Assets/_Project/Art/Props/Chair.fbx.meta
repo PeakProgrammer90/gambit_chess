@@ -7,11 +7,6 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: carpet
-    second: {fileID: 2100000, guid: 03fd5e9490199442fb17003367b866d4, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: palette
     second: {fileID: 2100000, guid: 2f7c6acffb4e14c79be646b7d8dfdda9, type: 2}
   - first:

@@ -47,7 +47,7 @@ public static class ChessPrefabBuilder
 
             if (model == null)
             {
-                Debug.LogWarning($"Modell nicht gefunden: {ModelFolder}/{piece.name}.fbx");
+                Debug.LogWarning($"Model not found: {ModelFolder}/{piece.name}.fbx");
                 continue;
             }
 
@@ -66,7 +66,7 @@ public static class ChessPrefabBuilder
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        Debug.Log($"Fertig: {built} Figuren-Prefabs und 1 Brett-Prefab erstellt.");
+        Debug.Log($"Done: built {built} piece prefabs and 1 board prefab.");
     }
 
     private static bool BuildPiece(GameObject modelAsset, string prefabName, Material material, float targetHeight, float yRotation)
@@ -80,7 +80,7 @@ public static class ChessPrefabBuilder
 
         if (renderers.Length == 0)
         {
-            Debug.LogWarning($"{prefabName}: Das Modell enthält kein Mesh.");
+            Debug.LogWarning($"{prefabName}: The model has no mesh.");
             Object.DestroyImmediate(root);
             return false;
         }

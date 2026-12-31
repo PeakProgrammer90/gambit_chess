@@ -14,11 +14,13 @@ namespace GambitDefense.Core
     public abstract class Unit
     {
         public Vector2Int Cell { get; internal set; }
+        public abstract PieceData Piece { get; }
     }
 
     public sealed class Tower : Unit
     {
         public TowerData Data { get; }
+        public override PieceData Piece => Data;
         public bool IsKing => Data.type == PieceType.King;
         internal float Cooldown;
 
@@ -60,6 +62,7 @@ namespace GambitDefense.Core
     public sealed class Enemy : Unit, IDamageable
     {
         public EnemyData Data { get; }
+        public override PieceData Piece => Data;
         public float Health { get; private set; }
         public float MaxHealth => Data.maxHealth;
         public bool IsAlive => Health > 0f && !Removed;

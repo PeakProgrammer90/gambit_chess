@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 namespace GambitDefense.Match
 {
     public enum MarkShape
     {
         Fill,
-        Frame,
-        Dot
+        Frame
     }
 
-    /// <summary>Marks squares on the board. Marks are set again every frame, flashes fade on their own.</summary>
+    /// <summary>Paints marks on squares. Marks are set again every frame, flashes shrink away on their own.</summary>
     public sealed class HighlightView : MonoBehaviour
     {
         private struct Flash
@@ -26,35 +26,34 @@ namespace GambitDefense.Match
         [SerializeField] private BoardView board;
         [SerializeField] private Material fill;
         [SerializeField] private Material frame;
-        [SerializeField] private Material dot;
 
-        private readonly List<MeshRenderer> pool = new List<MeshRenderer>();
+        private readonly List<MeshRenderer> marks = new List<MeshRenderer>();
         private readonly List<Flash> flashes = new List<Flash>();
+        private ObjectPool<MeshRenderer> pool;
         private MaterialPropertyBlock block;
-        private int used;
+
+        private void Awake()
+        {
+            block = new MaterialPropertyBlock();
+            pool = new ObjectPool<MeshRenderer>(CreateQuad, quad => quad.gameObject.SetActive(true), quad => quad.gameObject.SetActive(false));
+        }
 
         public void Begin()
         {
-            used = 0;
+            marks.ForEach(pool.Release);
+            marks.Clear();
         }
 
         public void Mark(Vector2Int cell, Color color, MarkShape shape = MarkShape.Fill, float size = 0.94f)
         {
-            if (used == pool.Count)
-            {
-                pool.Add(CreateQuad());
-            }
-
-            MeshRenderer quad = pool[used];
-            quad.gameObject.SetActive(true);
-            quad.sharedMaterial = shape == MarkShape.Fill ? fill : shape == MarkShape.Frame ? frame : dot;
+            MeshRenderer quad = pool.Get();
+            quad.sharedMaterial = shape == MarkShape.Fill ? fill : frame;
             // Later marks lie slightly higher, so overlapping colours never flicker.
-            quad.transform.position = board.GetPosition(cell) + Vector3.up * (0.02f + used * 0.0003f);
+            quad.transform.position = board.GetPosition(cell) + Vector3.up * (0.02f + marks.Count * 0.0003f);
             quad.transform.localScale = new Vector3(size, size, 1f);
-            block ??= new MaterialPropertyBlock();
             block.SetColor(BaseColor, color);
             quad.SetPropertyBlock(block);
-            used++;
+            marks.Add(quad);
         }
 
         public void AddFlash(Vector2Int cell, Color color)
@@ -76,21 +75,14 @@ namespace GambitDefense.Match
                 }
 
                 flashes[i] = flash;
-                Color color = flash.Color;
-                color.a *= 1f - flash.Age / FlashLength;
-                Mark(flash.Cell, color);
-            }
-
-            for (int i = used; i < pool.Count; i++)
-            {
-                pool[i].gameObject.SetActive(false);
+                Mark(flash.Cell, flash.Color, MarkShape.Fill, 0.94f * (1f - flash.Age / FlashLength));
             }
         }
 
         private MeshRenderer CreateQuad()
         {
             GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            quad.name = "Highlight";
+            quad.name = "Mark";
             Destroy(quad.GetComponent<Collider>());
             quad.transform.SetParent(transform, false);
             quad.transform.rotation = Quaternion.Euler(90f, 0f, 0f);

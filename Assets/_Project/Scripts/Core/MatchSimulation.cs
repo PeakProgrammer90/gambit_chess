@@ -53,6 +53,8 @@ namespace GambitDefense.Core
 
         public float OwnMoveCooldown { get; private set; }
         public bool CanMakeOwnMove => Phase == MatchPhase.Wave && OwnMoveCooldown <= 0f;
+        public bool IsOver => Phase == MatchPhase.Won || Phase == MatchPhase.Lost;
+        public Tower King => towers[0];
         public IReadOnlyList<Tower> Towers => towers;
         public IReadOnlyList<Enemy> Enemies => enemies;
 

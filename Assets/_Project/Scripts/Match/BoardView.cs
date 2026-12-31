@@ -68,26 +68,24 @@ namespace GambitDefense.Match
         public Vector3 GetPosition(Vector2Int cell) => transform.TransformPoint(new Vector3(cell.x, 0f, cell.y));
 
         /// <summary>
-        /// The square the player means with a screen point. Pointing at a piece means the square it stands on,
+        /// The square the player points at, or null. Pointing at a piece means the square it stands on,
         /// unless the square behind it is one the player can use right now.
         /// </summary>
-        public bool TryGetCell(Camera view, Vector2 screenPoint, Board board, System.Predicate<Vector2Int> isUsable, out Vector2Int cell)
+        public Vector2Int? GetCell(Ray ray, Board board, System.Predicate<Vector2Int> isUsable)
         {
-            Ray ray = view.ScreenPointToRay(screenPoint);
-            bool onBoard = TryGetSquare(ray, board, out cell);
+            bool onBoard = TryGetSquare(ray, board, out Vector2Int cell);
 
             if (onBoard && isUsable(cell))
             {
-                return true;
+                return cell;
             }
 
             if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.GetComponentInParent<UnitView>() is UnitView unit)
             {
-                cell = unit.Unit.Cell;
-                return true;
+                return unit.Unit.Cell;
             }
 
-            return onBoard;
+            return onBoard ? cell : null;
         }
 
         private bool TryGetSquare(Ray ray, Board board, out Vector2Int cell)

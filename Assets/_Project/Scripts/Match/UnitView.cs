@@ -34,26 +34,27 @@ namespace GambitDefense.Match
         /// <summary>Raised when the piece touches the board after dropping in, moving or stomping.</summary>
         public event System.Action<UnitView> Landed;
 
-        public static UnitView Create(Unit unit, GameObject prefab, float scale, float turn, Vector3 position, Transform parent)
+        public static UnitView Create(Unit unit, Vector3 position, Transform parent)
         {
-            UnitView view = new GameObject(prefab.name).AddComponent<UnitView>();
+            PieceData data = unit.Piece;
+            UnitView view = new GameObject(data.prefab.name).AddComponent<UnitView>();
             view.Unit = unit;
             view.transform.SetParent(parent, false);
             view.transform.position = position;
             view.from = view.to = position;
-            view.model = Instantiate(prefab, view.transform).transform;
-            view.model.localScale *= scale;
+            view.model = Instantiate(data.prefab, view.transform).transform;
+            view.model.localScale *= data.scale;
             view.modelScale = view.model.localScale;
-            view.model.localRotation = Quaternion.Euler(0f, turn, 0f) * view.model.localRotation;
+            view.model.localRotation = Quaternion.Euler(0f, data.turn, 0f) * view.model.localRotation;
             view.model.localPosition = Vector3.up * DropHeight;
             return view;
         }
 
-        public void MoveTo(Vector3 position, float jumpHeight)
+        public void MoveTo(Vector3 position)
         {
             from = transform.position;
             to = position;
-            arc = jumpHeight;
+            arc = Unit.Piece.leapHeight;
             moveAge = 0f;
         }
 
@@ -62,7 +63,7 @@ namespace GambitDefense.Match
             hopAge = 0f;
         }
 
-        public void ShowHealth(float ratio, Material material, Quaternion facing)
+        public void ShowHealth(float ratio, MatchTheme theme, Quaternion facing)
         {
             if (healthBar == null)
             {
@@ -71,8 +72,8 @@ namespace GambitDefense.Match
                 Collider body = model.GetComponentInChildren<Collider>();
                 float top = body.bounds.max.y - model.position.y;
                 healthBar.transform.localPosition = Vector3.up * (top + 0.25f);
-                CreateBar(material, new Color(0.12f, 0.08f, 0.08f), new Vector3(BarWidth + 0.08f, 0.2f, 1f), 0f);
-                healthFill = CreateBar(material, new Color(0.9f, 0.25f, 0.2f), new Vector3(BarWidth, 0.12f, 1f), -0.01f);
+                CreateBar(theme.healthBar, theme.healthBack, new Vector3(BarWidth + 0.08f, 0.2f, 1f), 0f);
+                healthFill = CreateBar(theme.healthBar, theme.healthFill, new Vector3(BarWidth, 0.12f, 1f), -0.01f);
             }
 
             healthBar.transform.rotation = facing;

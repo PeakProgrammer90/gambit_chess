@@ -1,5 +1,5 @@
 using GambitDefense.Core;
-using GambitDefense.Match;
+using GambitDefense.Common;
 using UnityEngine;
 
 namespace GambitDefense.Hub
@@ -13,14 +13,11 @@ namespace GambitDefense.Hub
         Unfinished
     }
 
-    /// <summary>One table in the tournament hall with its opponent, lamp and barrier.</summary>
+    /// <summary>One table in the tournament cabin with its opponent, lamp and barrier.</summary>
     public sealed class HubTable : MonoBehaviour
     {
-        private const float DimmedLight = 0.18f;
+        private const float DimmedLight = 0.5f;
 
-        [SerializeField] private string opponentName;
-        [Tooltip("Leave empty until the table can be played.")]
-        [SerializeField] private TableData table;
         [SerializeField] private PersonView opponent;
         [SerializeField] private Light lamp;
         [SerializeField] private GameObject barrier;
@@ -30,30 +27,29 @@ namespace GambitDefense.Hub
         [SerializeField] private Transform seatView;
         [SerializeField] private Transform nameAnchor;
 
-        [Header("What the opponent says")]
-        [SerializeField, TextArea] private string lockedLine;
-        [SerializeField, TextArea] private string openLine;
-        [SerializeField, TextArea] private string beatenLine;
-
         private float fullLight;
 
-        public string OpponentName => opponentName;
-        public TableData Table => table;
+        public TableData Table { get; private set; }
+        public string OpponentName => Table.opponentName;
         public Transform SeatView => seatView;
         public Vector3 NamePosition => nameAnchor.position;
         public Vector3 Chair => emptyChair.transform.position;
         public TableState State { get; private set; }
         public bool CanPlay => State == TableState.Open || State == TableState.Beaten;
 
-        public string Line => State == TableState.Locked ? lockedLine
-            : State == TableState.Beaten ? beatenLine
-            : State == TableState.Open ? openLine
-            : "Moment, ich muss meine Figuren noch aufstellen. Komm später wieder!";
-
-        public void Setup(int index, int beatenTables)
+        public string Line => State switch
         {
+            TableState.Locked => Table.lines.locked,
+            TableState.Open => Table.lines.open,
+            TableState.Beaten => Table.lines.beaten,
+            _ => Table.lines.unfinished
+        };
+
+        public void Setup(TableData table, int index, int beatenTables)
+        {
+            Table = table;
             State = index > beatenTables ? TableState.Locked
-                : table == null ? TableState.Unfinished
+                : !table.IsPlayable ? TableState.Unfinished
                 : index < beatenTables ? TableState.Beaten
                 : TableState.Open;
 

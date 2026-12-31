@@ -12,10 +12,15 @@ namespace GambitDefense.Match
     {
         private const float ArrivalLength = 1.6f;
 
-        [Tooltip("90 looks straight down, smaller values show more depth.")]
-        [SerializeField, Range(20f, 90f)] private float tilt = 36f;
+        private const float LeanTime = 0.25f;
+        private const float LeanStep = 0.34f;
+
+        [Tooltip("View from the chair. 90 looks straight down, smaller values show more depth.")]
+        [SerializeField, Range(20f, 90f)] private float seatedTilt = 40f;
+        [Tooltip("View while leaning over the board with the mouse wheel.")]
+        [SerializeField, Range(20f, 90f)] private float leaningTilt = 62f;
         [Tooltip("Part of the screen the scene may fill, from 0 to 1. The rest belongs to the HUD.")]
-        [SerializeField] private Rect boardArea = new Rect(0.15f, 0.02f, 0.6f, 0.96f);
+        [SerializeField] private Rect boardArea = new Rect(0.2f, 0.02f, 0.58f, 0.97f);
         [Tooltip("Highest point of the opponent, measured from the middle of the board's far edge.")]
         [SerializeField] private Vector3 opponentHead = new Vector3(0f, 6.4f, 5.4f);
 
@@ -25,6 +30,11 @@ namespace GambitDefense.Match
         private float lastAspect;
         private float arrival = ArrivalLength;
         private float shake;
+        private float lean;
+        private float leanTarget;
+        private float leanVelocity;
+
+        private float Tilt => Mathf.Lerp(seatedTilt, leaningTilt, lean);
 
         public Camera View => view != null ? view : view = GetComponent<Camera>();
 
@@ -46,6 +56,12 @@ namespace GambitDefense.Match
             arrival = 0f;
         }
 
+        /// <summary>1 leans further over the board, -1 sits back.</summary>
+        public void Lean(float direction)
+        {
+            leanTarget = Mathf.Clamp01(leanTarget + direction * LeanStep);
+        }
+
         public void Shake(float strength)
         {
             shake = Mathf.Max(shake, strength);
@@ -53,7 +69,10 @@ namespace GambitDefense.Match
 
         private void LateUpdate()
         {
-            if (!Mathf.Approximately(lastAspect, View.aspect))
+            bool isLeaning = !Mathf.Approximately(lean, leanTarget);
+            lean = isLeaning ? Mathf.SmoothDamp(lean, leanTarget, ref leanVelocity, LeanTime) : leanTarget;
+
+            if (isLeaning || !Mathf.Approximately(lastAspect, View.aspect))
             {
                 Fit();
             }
@@ -61,7 +80,7 @@ namespace GambitDefense.Match
             arrival = Mathf.Min(ArrivalLength, arrival + Time.deltaTime);
             shake = Mathf.MoveTowards(shake, 0f, Time.deltaTime * 1.2f);
             float remaining = Mathf.Pow(1f - arrival / ArrivalLength, 3f);
-            transform.rotation = Quaternion.Euler(tilt - 14f * remaining, 0f, 0f);
+            transform.rotation = Quaternion.Euler(Tilt - 14f * remaining, 0f, 0f);
             transform.position = seat + new Vector3(0f, 2f, -9f) * remaining
                                       + new Vector3(Mathf.Sin(Time.time * 61f), Mathf.Sin(Time.time * 73f), 0f) * shake;
         }
@@ -70,7 +89,7 @@ namespace GambitDefense.Match
         {
             lastAspect = View.aspect;
             View.orthographic = false;
-            Quaternion rotation = Quaternion.Euler(tilt, 0f, 0f);
+            Quaternion rotation = Quaternion.Euler(Tilt, 0f, 0f);
             Quaternion toView = Quaternion.Inverse(rotation);
             float slope = Mathf.Tan(View.fieldOfView * 0.5f * Mathf.Deg2Rad) * 2f;
             float left = (boardArea.xMin - 0.5f) * slope * View.aspect;

@@ -89,25 +89,26 @@ namespace GambitDefense.Core
                 return;
             }
 
-            if (tower.Data.type == PieceType.Pawn)
+            TowerData data = tower.Data;
+
+            if (data.capturesDifferently)
             {
-                Vector2Int ahead = tower.Cell + Vector2Int.up;
-
-                if (IsOwnMoveZone(ahead) && this[ahead] == null)
-                {
-                    result.Add(ahead);
-                }
-
-                AddIfCapturable(ahead + Vector2Int.left, result);
-                AddIfCapturable(ahead + Vector2Int.right, result);
-                return;
+                AddOwnMoves(data.ownMove, tower.Cell, true, false, result);
+                AddOwnMoves(data.ownCapture, tower.Cell, false, true, result);
             }
-
-            foreach (Vector2Int direction in tower.Data.ownMove.directions)
+            else
             {
-                for (int step = 1; step <= tower.Data.ownMove.range; step++)
+                AddOwnMoves(data.ownMove, tower.Cell, true, true, result);
+            }
+        }
+
+        private void AddOwnMoves(MovePattern pattern, Vector2Int from, bool toEmpty, bool toCapture, List<Vector2Int> result)
+        {
+            foreach (Vector2Int direction in pattern.directions)
+            {
+                for (int step = 1; step <= pattern.range; step++)
                 {
-                    Vector2Int cell = tower.Cell + direction * step;
+                    Vector2Int cell = from + direction * step;
 
                     if (!IsOwnMoveZone(cell))
                     {
@@ -116,24 +117,25 @@ namespace GambitDefense.Core
 
                     if (this[cell] != null)
                     {
-                        AddIfCapturable(cell, result);
+                        if (toCapture && IsCapturable(cell))
+                        {
+                            result.Add(cell);
+                        }
+
                         break;
                     }
 
-                    result.Add(cell);
+                    if (toEmpty)
+                    {
+                        result.Add(cell);
+                    }
                 }
             }
         }
 
         private bool IsOwnMoveZone(Vector2Int cell) => Contains(cell) && !IsSpawnZone(cell);
 
-        private void AddIfCapturable(Vector2Int cell, List<Vector2Int> result)
-        {
-            if (IsOwnMoveZone(cell) && this[cell] is Enemy enemy && !enemy.Data.isBoss)
-            {
-                result.Add(cell);
-            }
-        }
+        private bool IsCapturable(Vector2Int cell) => this[cell] is Enemy enemy && !enemy.Data.isBoss;
 
         private void MarkChanged(Unit unit)
         {

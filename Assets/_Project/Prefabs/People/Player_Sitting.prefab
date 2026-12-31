@@ -80,7 +80,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.PersonView
+  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
   body: {fileID: 3469310949964346700}
   head: {fileID: 3294764653701626995}
   leftArm: {fileID: 4863564524253621758}

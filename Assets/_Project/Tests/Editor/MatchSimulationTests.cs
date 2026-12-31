@@ -236,6 +236,32 @@ namespace GambitDefense.Tests
         }
 
         [Test]
+        public void APawnStepsStraightAndCapturesDiagonally()
+        {
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down)));
+            int column = match.Spawns[0].Column;
+            int beside = column == 0 ? 1 : column - 1;
+            TowerData pawn = Tower(PieceType.Pawn, 0f);
+            pawn.ownMove = new MovePattern(1, Vector2Int.up);
+            pawn.capturesDifferently = true;
+            pawn.ownCapture = new MovePattern(1, new Vector2Int(-1, 1), new Vector2Int(1, 1));
+            match.TryBuy(pawn, new Vector2Int(beside, 6));
+            Tower tower = match.Towers.Last();
+            List<Vector2Int> moves = new List<Vector2Int>();
+            match.StartWave();
+
+            while (match.Enemies.Count == 0 || match.Enemies[0].Cell.y > 7)
+            {
+                match.Board.CollectOwnMoves(tower, moves);
+                Assert.That(moves, Is.EqualTo(new[] { new Vector2Int(beside, 7) }), "Nothing to capture yet.");
+                match.Tick(0.05f);
+            }
+
+            match.Board.CollectOwnMoves(tower, moves);
+            Assert.That(moves, Is.EquivalentTo(new[] { new Vector2Int(beside, 7), new Vector2Int(column, 7) }));
+        }
+
+        [Test]
         public void OwnMoveCannotCaptureABoss()
         {
             EnemyData boss = Enemy(PieceType.Rook, new MovePattern(1, Straight));
@@ -334,6 +360,7 @@ namespace GambitDefense.Tests
         {
             EnemyData data = Create<EnemyData>();
             data.type = type;
+            data.behaviour = type == PieceType.Pawn ? EnemyBehaviour.MarchForward : EnemyBehaviour.HuntKing;
             data.move = move;
             data.maxHealth = 1000f;
             data.secondsPerMove = 1f;

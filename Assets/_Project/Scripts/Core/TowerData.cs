@@ -13,10 +13,9 @@ namespace GambitDefense.Core
 
     /// <summary>One of the player's pieces.</summary>
     [CreateAssetMenu(menuName = "Gambit Defense/Tower")]
-    public sealed class TowerData : ScriptableObject
+    public sealed class TowerData : PieceData
     {
-        public PieceType type;
-        public string displayName;
+        [Header("Shop")]
         [TextArea] public string description;
         [Min(0)] public int cost;
 
@@ -27,13 +26,10 @@ namespace GambitDefense.Core
         public MovePattern attack;
 
         [Header("Own move")]
-        [Tooltip("Pawns ignore this: they step straight ahead and capture diagonally, as in chess.")]
         public MovePattern ownMove;
-
-        [Header("Look")]
-        public GameObject prefab;
-        [Min(0.1f)] public float scale = 1f;
-        [Tooltip("Turns the model, for example to show a knight from the side.")]
-        public float turn;
+        [Tooltip("For pieces like the pawn, which step straight ahead but capture diagonally.")]
+        public bool capturesDifferently;
+        [Tooltip("Only used when the piece captures differently.")]
+        public MovePattern ownCapture;
     }
 }

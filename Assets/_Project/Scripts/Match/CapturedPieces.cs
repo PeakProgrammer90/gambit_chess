@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GambitDefense.Core;
 using UnityEngine;
 
 namespace GambitDefense.Match
@@ -16,7 +17,7 @@ namespace GambitDefense.Match
 
         private readonly List<GameObject> pieces = new List<GameObject>();
 
-        public void Add(GameObject prefab, float scale, float turn)
+        public void Add(PieceData data)
         {
             if (pieces.Count >= RowLength * maxRows)
             {
@@ -25,10 +26,10 @@ namespace GambitDefense.Match
 
             int row = pieces.Count / RowLength;
             int place = pieces.Count % RowLength;
-            GameObject piece = Instantiate(prefab, transform);
+            GameObject piece = Instantiate(data.prefab, transform);
             piece.transform.localPosition = Vector3.forward * (place * Spacing) + rowDirection * (row * Spacing);
-            piece.transform.localRotation = Quaternion.Euler(0f, turn, 0f) * piece.transform.localRotation;
-            piece.transform.localScale *= scale * PieceScale;
+            piece.transform.localRotation = Quaternion.Euler(0f, data.turn, 0f) * piece.transform.localRotation;
+            piece.transform.localScale *= data.scale * PieceScale;
 
             foreach (Collider part in piece.GetComponentsInChildren<Collider>())
             {

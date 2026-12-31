@@ -52,10 +52,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mira_Sitting
       objectReference: {fileID: 0}
-    - target: {fileID: 1569741710327905012, guid: 85bd085a6655a4064a3eae1bca8e4c36, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a024cbcb919ea4b66930e334aeb32fd4, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -95,24 +91,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.PersonView
+  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
   body: {fileID: 1307618226864175552}
   head: {fileID: 8957916753801811937}
   leftArm: {fileID: 1833688293563953678}
   rightArm: {fileID: 9089723475945341297}
-  leftLeg: {fileID: 5903368048382009737}
-  rightLeg: {fileID: 8895680310712724814}
+  leftLeg: {fileID: 0}
+  rightLeg: {fileID: 0}
   eyes: {fileID: 2782227939173696108}
---- !u!4 &5903368048382009737 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -7713674411284372443, guid: 85bd085a6655a4064a3eae1bca8e4c36, type: 3}
-  m_PrefabInstance: {fileID: 4980836101937464748}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8895680310712724814 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4498165943836043490, guid: 85bd085a6655a4064a3eae1bca8e4c36, type: 3}
-  m_PrefabInstance: {fileID: 4980836101937464748}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8957916753801811937 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4129684138696118861, guid: 85bd085a6655a4064a3eae1bca8e4c36, type: 3}

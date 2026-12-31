@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
+  m_Name: Table3_Brandt
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
+  opponentName: Professor Brandt
+  opponentPrefab: {fileID: 3909962780554878068, guid: 313c6098ecf9343a19ba4eb1c572ae8a, type: 3}
+  lines:
+    locked: Young human, you are standing in my light.
+    open: Ah, at last! Have you read my book? All nine volumes?
+    beaten: Unbelievable. That is in none of my books.
+    unfinished: One moment, I still have to set up my pieces. Come back later!
+    greeting: []
+    waveStart: []
+    tookPiece: []
+    gaveCheck: []
+    gotStomped: []
+    won: []
+    lost: []
+  columns: 8
+  rows: 16
+  buildRows: 8
+  spawnRows: 2
+  kingCell: {x: 4, y: 0}
+  king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}
+  lives: 3
+  ownMoveCooldown: 8
+  pawnWaitTurns: 3
+  startMaterial: 60
+  waveBonusBase: 10
+  waveBonusPerWave: 2
+  sellRefund: 0.5
+  shop:
+  - {fileID: 11400000, guid: ab677db7b93474367a553870ece01364, type: 2}
+  - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
+  waves: []

@@ -52,10 +52,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Brandt_Sitting
       objectReference: {fileID: 0}
-    - target: {fileID: 1660532649442185389, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 047622cffd19a4f98a42c3995f217b73, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -80,13 +76,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.PersonView
+  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
   body: {fileID: 7029234012296212621}
   head: {fileID: 5034425046294415451}
   leftArm: {fileID: 4846280347565928515}
   rightArm: {fileID: 9072590810421234662}
-  leftLeg: {fileID: 5343026656737971952}
-  rightLeg: {fileID: 8860203059485384853}
+  leftLeg: {fileID: 0}
+  rightLeg: {fileID: 0}
   eyes: {fileID: 6359241572164174509}
 --- !u!4 &4846280347565928515 stripped
 Transform:
@@ -98,11 +94,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -45513902464652930, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}
   m_PrefabInstance: {fileID: 4216376125770031397}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &5343026656737971952 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -1106287021569429547, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}
-  m_PrefabInstance: {fileID: 4216376125770031397}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6359241572164174509 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7116535389628392328, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}
@@ -111,11 +102,6 @@ Transform:
 --- !u!4 &7029234012296212621 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2661828967187115608, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}
-  m_PrefabInstance: {fileID: 4216376125770031397}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8860203059485384853 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4644988035224650160, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}
   m_PrefabInstance: {fileID: 4216376125770031397}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &9072590810421234662 stripped

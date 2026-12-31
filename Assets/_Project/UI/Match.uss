@@ -1,30 +1,47 @@
-.top-bar { position: absolute; left: 20px; top: 20px; width: 250px; padding: 16px 20px; }
-.stat { margin: 4px 0; font-size: 28px; -unity-font-style: bold; white-space: normal; }
-.opponent { color: rgb(232, 176, 74); }
-.side-bar { position: absolute; right: 20px; top: 20px; bottom: 20px; width: 23%; padding: 22px; }
-.heading { font-size: 34px; -unity-font-style: bold; margin-bottom: 12px; }
-.shop-item { margin: 0 0 12px 0; padding: 14px; align-items: flex-start; background-color: rgb(74, 44, 29); border-width: 4px; border-color: rgb(122, 74, 43); border-radius: 0; color: rgb(244, 232, 208); transition-property: scale; transition-duration: 0.1s; }
-.shop-item:hover { background-color: rgb(104, 64, 42); scale: 1.02; }
-.shop-item.selected { border-color: rgb(120, 220, 130); }
-.shop-title { font-size: 28px; -unity-font-style: bold; }
-.shop-description { font-size: 20px; white-space: normal; -unity-text-align: upper-left; }
-.hint { font-size: 20px; white-space: normal; color: rgb(206, 184, 152); }
-.spacer { flex-grow: 1; }
-.own-move { white-space: normal; color: rgb(206, 184, 152); }
-.own-move.ready { color: rgb(120, 220, 130); -unity-font-style: bold; }
-.own-move-bar { height: 16px; margin-top: 8px; margin-bottom: 24px; background-color: rgb(20, 12, 10); }
-.own-move-fill { height: 100%; background-color: rgb(120, 220, 130); }
-.next-wave { white-space: normal; margin-bottom: 20px; }
-.message-area { position: absolute; left: 0; top: 112px; width: 75%; align-items: center; }
-.message { padding: 12px 28px; background-color: rgba(20, 12, 10, 0.9); font-size: 28px; }
-.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(16, 10, 9, 0.75); }
-.overlay-title { font-size: 96px; -unity-font-style: bold; color: rgb(232, 176, 74); }
-.overlay-text { font-size: 34px; margin-bottom: 40px; }
-.overlay-button { min-width: 460px; margin-bottom: 16px; }
-.danger { border-width: 26px; border-color: rgba(220, 40, 30, 0.75); transition-property: opacity; transition-duration: 0.45s; }
+.left-column { position: absolute; left: 24px; top: 24px; width: 292px; }
+.right-column { position: absolute; right: 24px; top: 24px; bottom: 18px; width: 330px; }
+
+.opponent { font-size: 27px; padding: 0; margin: 0 0 10px 0; white-space: normal; }
+.heart { width: 62px; height: 78px; margin-right: 10px; background-color: var(--paper-light); background-image: url("Pictures/heart.png"); -unity-background-scale-mode: scale-to-fit; border-width: 3px; border-color: var(--ink); rotate: -3deg; transition-property: rotate, translate; transition-duration: 0.3s; }
+.heart.lost { background-color: var(--ink); -unity-background-image-tint-color: rgb(70, 60, 50); rotate: 9deg; translate: 0 6px; }
+.stat { margin-top: 14px; }
+.coin { width: 40px; height: 40px; background-image: url("Pictures/coin.png"); }
+.number { font-size: 36px; padding: 0; margin: 0 0 0 8px; }
+.stat-name { font-size: 22px; padding: 0; margin: 6px 0 0 24px; }
+
+.own-move { padding: 12px 16px; }
+.own-move.ready { border-color: var(--blue); }
+.own-move.ready .heading { color: var(--blue); }
+.own-move-text { flex-grow: 1; flex-shrink: 1; margin-left: 14px; }
+.hourglass { width: 58px; height: 84px; justify-content: flex-end; }
+.hourglass-sand { background-color: var(--blue); width: 100%; height: 0; }
+.hourglass-frame { background-image: url("Pictures/hourglass.png"); }
+
+.shop-card { flex-direction: row; align-items: center; margin: 0 0 14px 0; padding: 10px 14px 10px 8px; background-color: var(--paper); border-width: 4px; border-color: var(--ink); border-radius: 0; -unity-text-align: upper-left; transition-property: scale, translate; transition-duration: 0.1s; }
+.shop-card:hover { background-color: var(--paper-light); scale: 1.02; }
+.shop-card.selected { background-color: var(--paper-light); border-color: var(--blue); border-width: 6px; translate: -14px 0; }
+.shop-card:disabled { opacity: 1; background-color: var(--paper-dark); }
+.shop-icon { width: 78px; height: 104px; flex-shrink: 0; }
+.shop-text { flex-grow: 1; flex-shrink: 1; margin-left: 6px; }
+.shop-title { font-size: 32px; padding: 0; margin: 0; }
+.shop-description { font-size: 19px; padding: 0; margin: 2px 0 0 0; white-space: normal; }
+.price { position: absolute; right: 8px; top: 6px; min-width: 48px; padding: 2px 8px; margin: 0; font-size: 30px; -unity-text-align: middle-center; background-color: var(--gold); border-width: 3px; border-color: var(--ink); rotate: 3deg; }
+
+.note { font-size: 19px; padding: 5px 10px; margin: 0; white-space: normal; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); }
+.wave-row { flex-direction: row; align-items: center; margin-top: 6px; }
+.wave-icon { width: 34px; height: 46px; }
+.wave-name { font-size: 25px; padding: 0; margin: 0 0 0 8px; }
+
+.message-area { position: absolute; left: 0; right: 0; bottom: 34px; align-items: center; }
+.message { padding: 12px 28px; font-size: 32px; background-color: var(--paper-light); border-width: 4px; border-color: var(--ink); rotate: -0.8deg; }
+.speech { position: absolute; left: 60%; top: 40px; max-width: 400px; }
+
+.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(19, 16, 14, 0.72); }
+.overlay-paper { width: 720px; padding: 34px 60px 44px 60px; align-items: stretch; rotate: -1deg; background-color: var(--paper-light); }
+.overlay-title { font-size: 100px; -unity-text-align: middle-center; color: var(--red); padding: 0; margin: 0; }
+.overlay-text { font-size: 32px; -unity-text-align: middle-center; margin: 0 0 28px 0; white-space: normal; }
+
+.danger { border-width: 30px; border-color: var(--red); transition-property: opacity; transition-duration: 0.45s; }
 .danger.clear { opacity: 0; }
-.floating-text { position: absolute; font-size: 34px; -unity-font-style: bold; color: rgb(255, 205, 100); -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(38, 23, 17); transition-property: translate, opacity; transition-duration: 0.8s; }
+.floating-text { position: absolute; font-size: 40px; color: var(--gold); -unity-text-outline-width: 3px; -unity-text-outline-color: var(--ink); transition-property: translate, opacity; transition-duration: 0.8s; }
 .floating-text.rising { translate: 0 -70px; opacity: 0; }
-.message-area { top: auto; bottom: 40px; }
-.message-area { left: 0; }
-.speech { position: absolute; left: 53%; top: 40px; max-width: 21%; }

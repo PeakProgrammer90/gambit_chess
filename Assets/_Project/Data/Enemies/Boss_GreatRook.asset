@@ -13,11 +13,17 @@ MonoBehaviour:
   m_Name: Boss_GreatRook
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
   type: 3
-  displayName: "Boss: Gro\xDFer Turm"
+  displayName: The Great Rook
+  icon: {fileID: 2800000, guid: 676b3e67784be49ebad4ba99996e75b5, type: 3}
+  prefab: {fileID: 320067729036313028, guid: f95bbde2898e44355af2e0b08292f8c9, type: 3}
+  scale: 2.9
+  turn: 0
+  leapHeight: 0
   maxHealth: 2000
   armor: 5
-  secondsPerMove: 2
   reward: 0
+  behaviour: 0
+  secondsPerMove: 2
   move:
     directions:
     - {x: 0, y: 1}
@@ -29,6 +35,3 @@ MonoBehaviour:
   summon: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
   summonCount: 2
   summonInterval: 10
-  prefab: {fileID: 320067729036313028, guid: f95bbde2898e44355af2e0b08292f8c9, type: 3}
-  scale: 2.9
-  turn: 0

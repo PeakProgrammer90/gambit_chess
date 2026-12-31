@@ -15,6 +15,8 @@ namespace GambitDefense.Match
 
         public bool IsRunning { get; set; }
 
+        public bool IsHit(Ray ray) => Physics.Raycast(ray, out RaycastHit hit) && hit.collider.GetComponentInParent<ChessClock>() == this;
+
         private void Awake()
         {
             playerUp = playerButton.localPosition;

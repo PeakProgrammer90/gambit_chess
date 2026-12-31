@@ -1,26 +1,32 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GambitDefense.Common;
 using GambitDefense.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace GambitDefense.Match
 {
-    /// <summary>Shop, status line, messages and the win and checkmate screens.</summary>
+    /// <summary>Everything printed on paper around the board: shop cards, lives, coins, messages and the end screens.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MatchHud : MonoBehaviour
     {
         private const float MessageLength = 4f;
+        private const string Hidden = "hidden";
 
-        private readonly Dictionary<TowerData, Button> shopButtons = new Dictionary<TowerData, Button>();
+        private readonly Dictionary<TowerData, Button> shopCards = new Dictionary<TowerData, Button>();
+        private readonly List<VisualElement> hearts = new List<VisualElement>();
         private VisualElement root;
+        private VisualElement shop;
+        private VisualElement lives;
         private Label material;
-        private Label lives;
         private Label wave;
         private Label ownMove;
+        private VisualElement ownMoveCard;
         private VisualElement ownMoveFill;
-        private Label nextWave;
+        private Label waveTitle;
+        private VisualElement waveList;
         private Label message;
         private Button startButton;
         private VisualElement overlay;
@@ -30,7 +36,7 @@ namespace GambitDefense.Match
         private TypedText speech;
         private VisualElement floating;
         private VisualElement danger;
-        private VisualElement fade;
+        private ScreenFade fade;
         private float messageAge = MessageLength;
 
         public event Action<TowerData> ShopClicked;
@@ -41,12 +47,15 @@ namespace GambitDefense.Match
         private void OnEnable()
         {
             root = GetComponent<UIDocument>().rootVisualElement;
+            shop = root.Q("shop");
+            lives = root.Q("lives");
             material = root.Q<Label>("material");
-            lives = root.Q<Label>("lives");
             wave = root.Q<Label>("wave");
             ownMove = root.Q<Label>("ownMove");
+            ownMoveCard = root.Q("ownMoveCard");
             ownMoveFill = root.Q("ownMoveFill");
-            nextWave = root.Q<Label>("nextWave");
+            waveTitle = root.Q<Label>("waveTitle");
+            waveList = root.Q("waveList");
             message = root.Q<Label>("message");
             startButton = root.Q<Button>("startButton");
             overlay = root.Q("overlay");
@@ -56,78 +65,96 @@ namespace GambitDefense.Match
             speech = new TypedText(root.Q("speech"), root.Q<Label>("speechText"));
             floating = root.Q("floating");
             danger = root.Q("danger");
-            fade = root.Q("fade");
-            root.Q<Button>("leaveButton").focusable = false;
-            root.Q<Button>("leaveButton").clicked += () => LeaveClicked?.Invoke();
+            fade = new ScreenFade(root.Q("fade"));
             startButton.clicked += () => StartClicked?.Invoke();
             overlayButton.clicked += () => OverlayClicked?.Invoke();
+            root.Q<Button>("leaveButton").clicked += () => LeaveClicked?.Invoke();
         }
 
         public void Setup(TableData table)
         {
             root.Q<Label>("opponent").text = table.opponentName;
-            VisualElement shop = root.Q("shop");
             shop.Clear();
-            shopButtons.Clear();
+            shopCards.Clear();
 
             foreach (TowerData tower in table.shop)
             {
-                Button button = new Button(() => ShopClicked?.Invoke(tower));
-                button.AddToClassList("shop-item");
-                // Space starts the wave, so buttons must not react to it.
-                button.focusable = false;
-                Label title = new Label($"{tower.displayName}   {tower.cost}");
-                title.AddToClassList("shop-title");
-                Label description = new Label(tower.description);
-                description.AddToClassList("shop-description");
-                button.Add(title);
-                button.Add(description);
-                shop.Add(button);
-                shopButtons.Add(tower, button);
+                Button card = CreateShopCard(tower);
+                shop.Add(card);
+                shopCards.Add(tower, card);
             }
 
-            startButton.focusable = false;
-            overlayButton.focusable = false;
+            lives.Clear();
+            hearts.Clear();
+
+            for (int i = 0; i < table.lives; i++)
+            {
+                VisualElement heart = new VisualElement();
+                heart.AddToClassList("heart");
+                lives.Add(heart);
+                hearts.Add(heart);
+            }
+
             message.text = string.Empty;
         }
 
-        public void Refresh(MatchSimulation match, TowerData selected)
+        public void Bind(MatchSimulation match, UnitViews units, Camera view)
         {
-            bool building = match.Phase == MatchPhase.Build;
-            bool inWave = match.Phase == MatchPhase.Wave;
-            material.text = $"Material {match.Material}";
-            lives.text = $"Leben <color=#E5483B>{new string('♥', match.Lives)}</color>";
-            wave.text = $"Welle {match.WaveIndex + 1}/{match.Table.waves.Count}";
-            startButton.SetEnabled(building);
-            startButton.text = building ? "Schachuhr drücken\n(Leertaste)" : "Welle läuft";
-            nextWave.text = (building ? "Nächste Welle:\n" : "Diese Welle:\n") + Describe(match.Spawns);
-
-            float cooldown = match.Table.ownMoveCooldown;
-            float ready = cooldown > 0f ? 1f - match.OwnMoveCooldown / cooldown : 1f;
-            ownMoveFill.style.width = Length.Percent(inWave ? ready * 100f : 0f);
-            ownMove.text = !inWave ? "Eigener Zug: während der Welle"
-                : match.CanMakeOwnMove ? "Eigener Zug bereit!"
-                : $"Eigener Zug in {Mathf.CeilToInt(match.OwnMoveCooldown)} s";
-            ownMove.EnableInClassList("ready", match.CanMakeOwnMove);
-
-            foreach (KeyValuePair<TowerData, Button> entry in shopButtons)
+            match.PhaseChanged += phase => OnPhaseChanged(match, phase);
+            match.TowerRemoved += (tower, captured) =>
             {
-                entry.Value.SetEnabled(building && match.Material >= entry.Key.cost);
-                entry.Value.EnableInClassList("selected", entry.Key == selected);
-            }
+                if (captured)
+                {
+                    ShowMessage($"Your {tower.Data.displayName.ToLowerInvariant()} was captured!");
+                }
+            };
+            match.EnemyRemoved += (enemy, exit) =>
+            {
+                if (exit != EnemyExit.GaveCheck)
+                {
+                    ShowFloating($"+{enemy.Data.reward}", view, units.GetPosition(enemy) + Vector3.up);
+                    return;
+                }
 
-            speech.Tick(Time.unscaledDeltaTime);
-            messageAge += Time.unscaledDeltaTime;
-            message.EnableInClassList("hidden", messageAge >= MessageLength);
+                FlashDanger();
+
+                if (match.Lives > 0)
+                {
+                    ShowMessage("Check! You lost a life.");
+                }
+            };
+            ShowWave(match);
         }
 
-        /// <summary>Lets the opponent say one of the lines.</summary>
-        public void Say(string[] lines)
+        public void Refresh(MatchSimulation match, PlayerHand hand)
         {
-            if (lines.Length > 0)
+            bool building = match.Phase == MatchPhase.Build;
+            material.text = match.Material.ToString();
+            wave.text = $"{match.WaveIndex + 1}/{match.Table.waves.Count}";
+            startButton.SetEnabled(building);
+            startButton.text = building ? "Start wave" : "Wave running";
+
+            for (int i = 0; i < hearts.Count; i++)
             {
-                speech.Show(lines[UnityEngine.Random.Range(0, lines.Length)], 3.5f);
+                hearts[i].EnableInClassList("lost", i >= match.Lives);
             }
+
+            foreach (KeyValuePair<TowerData, Button> entry in shopCards)
+            {
+                entry.Value.SetEnabled(building && match.Material >= entry.Key.cost);
+                entry.Value.EnableInClassList("selected", entry.Key == hand.ShopPiece);
+            }
+
+            RefreshOwnMove(match);
+            speech.Tick(Time.unscaledDeltaTime);
+            messageAge += Time.unscaledDeltaTime;
+            message.EnableInClassList(Hidden, messageAge >= MessageLength);
+        }
+
+        /// <summary>Lets the opponent say a line.</summary>
+        public void Say(string line)
+        {
+            speech.Show(line, 3.5f);
         }
 
         public void ShowMessage(string text)
@@ -141,42 +168,12 @@ namespace GambitDefense.Match
             overlayTitle.text = title;
             overlayText.text = text;
             overlayButton.text = button;
-            overlay.RemoveFromClassList("hidden");
+            overlay.RemoveFromClassList(Hidden);
         }
 
-        public void HideOverlay()
-        {
-            overlay.AddToClassList("hidden");
-        }
-
-        public void FadeIn()
-        {
-            fade.schedule.Execute(() => fade.AddToClassList("clear")).ExecuteLater(50);
-        }
-
-        public void FadeOut(Action finished)
-        {
-            fade.RemoveFromClassList("clear");
-            fade.schedule.Execute(finished).ExecuteLater(450);
-        }
-
-        /// <summary>Red edges for a moment, when the king is in check.</summary>
-        public void FlashDanger()
-        {
-            danger.RemoveFromClassList("clear");
-            danger.schedule.Execute(() => danger.AddToClassList("clear")).ExecuteLater(120);
-        }
-
-        /// <summary>Text that rises from a point in the scene and fades.</summary>
-        public void ShowFloating(string text, Camera view, Vector3 position)
-        {
-            Label label = new Label(text) { pickingMode = PickingMode.Ignore };
-            label.AddToClassList("floating-text");
-            label.PlaceAt(floating, view, position);
-            floating.Add(label);
-            label.schedule.Execute(() => label.AddToClassList("rising")).ExecuteLater(30);
-            label.schedule.Execute(label.RemoveFromHierarchy).ExecuteLater(900);
-        }
+        public void HideOverlay() => overlay.AddToClassList(Hidden);
+        public void FadeIn() => fade.In();
+        public void FadeOut(Action finished) => fade.Out(finished);
 
         public bool IsPointerOver(Vector2 screenPoint)
         {
@@ -184,9 +181,85 @@ namespace GambitDefense.Match
             return root.panel.Pick(RuntimePanelUtils.ScreenToPanel(root.panel, topDown)) != null;
         }
 
-        private static string Describe(IReadOnlyList<PlannedSpawn> spawns)
+        private Button CreateShopCard(TowerData tower)
         {
-            return string.Join("\n", spawns.GroupBy(spawn => spawn.Enemy).Select(group => $"{group.Count()} × {group.Key.displayName}"));
+            // Space starts the wave, so cards must not take the keyboard focus.
+            Button card = new Button(() => ShopClicked?.Invoke(tower)) { focusable = false };
+            card.AddToClassList("shop-card");
+            Image icon = new Image { image = tower.icon, pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("shop-icon");
+            card.Add(icon);
+            VisualElement text = new VisualElement { pickingMode = PickingMode.Ignore };
+            text.AddToClassList("shop-text");
+            card.Add(text);
+            AddLabel(text, tower.displayName, "shop-title");
+            AddLabel(text, tower.description, "shop-description");
+            AddLabel(card, tower.cost.ToString(), "price");
+            return card;
+        }
+
+        private void OnPhaseChanged(MatchSimulation match, MatchPhase phase)
+        {
+            ShowWave(match);
+            string info = match.Table.waves[match.WaveIndex].infoText;
+
+            if (phase == MatchPhase.Wave && !string.IsNullOrEmpty(info))
+            {
+                ShowMessage(info);
+            }
+        }
+
+        private void ShowWave(MatchSimulation match)
+        {
+            waveTitle.text = match.Phase == MatchPhase.Build ? "Next wave" : "This wave";
+            waveList.Clear();
+
+            foreach (IGrouping<EnemyData, PlannedSpawn> group in match.Spawns.GroupBy(spawn => spawn.Enemy))
+            {
+                VisualElement row = new VisualElement();
+                row.AddToClassList("wave-row");
+                Image icon = new Image { image = group.Key.icon };
+                icon.AddToClassList("wave-icon");
+                row.Add(icon);
+                AddLabel(row, group.Key.isBoss ? group.Key.displayName : $"{group.Count()} x {group.Key.displayName}", "wave-name");
+                waveList.Add(row);
+            }
+        }
+
+        private void RefreshOwnMove(MatchSimulation match)
+        {
+            bool inWave = match.Phase == MatchPhase.Wave;
+            float cooldown = match.Table.ownMoveCooldown;
+            float ready = cooldown > 0f ? 1f - match.OwnMoveCooldown / cooldown : 1f;
+            ownMoveFill.style.height = Length.Percent(inWave ? ready * 100f : 0f);
+            ownMove.text = !inWave ? "Once the wave runs"
+                : match.CanMakeOwnMove ? "Ready! Pick a piece"
+                : $"Ready in {Mathf.CeilToInt(match.OwnMoveCooldown)}";
+            ownMoveCard.EnableInClassList("ready", match.CanMakeOwnMove);
+        }
+
+        /// <summary>Red edges for a moment, when the king is in check.</summary>
+        private void FlashDanger()
+        {
+            danger.RemoveFromClassList("clear");
+            danger.schedule.Execute(() => danger.AddToClassList("clear")).ExecuteLater(120);
+        }
+
+        /// <summary>Text that rises from a point in the scene and fades.</summary>
+        private void ShowFloating(string text, Camera view, Vector3 position)
+        {
+            Label label = AddLabel(floating, text, "floating-text");
+            label.PlaceAt(floating, view, position);
+            label.schedule.Execute(() => label.AddToClassList("rising")).ExecuteLater(30);
+            label.schedule.Execute(label.RemoveFromHierarchy).ExecuteLater(900);
+        }
+
+        private static Label AddLabel(VisualElement parent, string text, string style)
+        {
+            Label label = new Label(text) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList(style);
+            parent.Add(label);
+            return label;
         }
     }
 }

@@ -21,10 +21,18 @@ namespace GambitDefense.Core
         public List<WaveGroup> groups = new List<WaveGroup>();
     }
 
-    /// <summary>Remarks of the opponent during a match.</summary>
-    [System.Serializable]
+    /// <summary>Everything the opponent says.</summary>
+    [Serializable]
     public sealed class OpponentLines
     {
+        [Header("In the hall")]
+        [TextArea] public string locked;
+        [TextArea] public string open;
+        [TextArea] public string beaten;
+        [Tooltip("Shown while the table has no waves yet.")]
+        [TextArea] public string unfinished;
+
+        [Header("During the match. One line is picked at random.")]
         public string[] greeting = new string[0];
         public string[] waveStart = new string[0];
         public string[] tookPiece = new string[0];
@@ -41,7 +49,6 @@ namespace GambitDefense.Core
         public string opponentName;
         [Tooltip("The person sitting on the other side of the board. Swap this prefab for a finished model later.")]
         public GameObject opponentPrefab;
-        [Tooltip("What the opponent says during the match. One line of each group is picked at random.")]
         public OpponentLines lines = new OpponentLines();
 
         [Header("Board")]
@@ -67,6 +74,9 @@ namespace GambitDefense.Core
 
         [Header("Content")]
         public List<TowerData> shop = new List<TowerData>();
+        [Tooltip("A table without waves can already sit in the hall, but not be played.")]
         public List<WaveData> waves = new List<WaveData>();
+
+        public bool IsPlayable => waves.Count > 0;
     }
 }

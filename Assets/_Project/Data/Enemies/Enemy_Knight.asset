@@ -13,11 +13,17 @@ MonoBehaviour:
   m_Name: Enemy_Knight
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
   type: 1
-  displayName: Springer
+  displayName: Knight
+  icon: {fileID: 2800000, guid: 4a2994fc03458462dbf2bfdfa6cd1a36, type: 3}
+  prefab: {fileID: 6824029889705254342, guid: dc05bc201b79145c2bcdfe85e10319c5, type: 3}
+  scale: 2.1
+  turn: 60
+  leapHeight: 0.9
   maxHealth: 120
   armor: 0
-  secondsPerMove: 2
   reward: 15
+  behaviour: 0
+  secondsPerMove: 2
   move:
     directions:
     - {x: 1, y: 2}
@@ -33,6 +39,3 @@ MonoBehaviour:
   summon: {fileID: 0}
   summonCount: 0
   summonInterval: 0
-  prefab: {fileID: 6824029889705254342, guid: dc05bc201b79145c2bcdfe85e10319c5, type: 3}
-  scale: 2.1
-  turn: 60

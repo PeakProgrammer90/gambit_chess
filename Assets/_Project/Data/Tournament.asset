@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e32f00951af4f422d95a76bddce3ea13, type: 3}
+  m_Name: Tournament
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TournamentData
+  tables:
+  - {fileID: 11400000, guid: d5661683541cc47118a8d1e9d00e4f69, type: 2}
+  - {fileID: 11400000, guid: 30c322b8458084630b07591b8291f6b0, type: 2}
+  - {fileID: 11400000, guid: 38b9f545ada6d480c874b96898df64d7, type: 2}
+  - {fileID: 11400000, guid: 66c161e2530b2455586f09aed67b73b7, type: 2}

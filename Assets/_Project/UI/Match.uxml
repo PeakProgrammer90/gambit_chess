@@ -4,23 +4,38 @@
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement name="floating" class="cover" picking-mode="Ignore" />
         <ui:VisualElement name="danger" class="cover danger clear" picking-mode="Ignore" />
-        <ui:VisualElement class="top-bar panel">
-            <ui:Label name="opponent" class="stat opponent" />
-            <ui:Label name="material" class="stat" />
-            <ui:Label name="lives" class="stat" />
-            <ui:Label name="wave" class="stat" />
-        </ui:VisualElement>
-        <ui:VisualElement class="side-bar panel">
-            <ui:Label text="Figuren" class="heading" />
-            <ui:VisualElement name="shop" />
-            <ui:Label text="Rechtsklick auf eine Figur verkauft sie zum halben Preis." class="hint" />
-            <ui:VisualElement class="spacer" />
-            <ui:Label name="ownMove" class="own-move" />
-            <ui:VisualElement class="own-move-bar">
-                <ui:VisualElement name="ownMoveFill" class="own-move-fill" />
+        <ui:VisualElement class="left-column" picking-mode="Ignore">
+            <ui:VisualElement class="paper">
+                <ui:Label name="opponent" class="opponent" />
+                <ui:VisualElement name="lives" class="row" />
+                <ui:VisualElement class="row stat">
+                    <ui:VisualElement class="coin" />
+                    <ui:Label name="material" class="number" />
+                    <ui:Label text="Wave" class="stat-name" />
+                    <ui:Label name="wave" class="number" />
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="nextWave" class="next-wave" />
-            <ui:Button name="startButton" class="main-button" />
+            <ui:VisualElement name="ownMoveCard" class="paper row own-move">
+                <ui:VisualElement class="hourglass">
+                    <ui:VisualElement name="ownMoveFill" class="hourglass-sand" />
+                    <ui:VisualElement class="cover hourglass-frame" />
+                </ui:VisualElement>
+                <ui:VisualElement class="own-move-text">
+                    <ui:Label text="Your move" class="heading" />
+                    <ui:Label name="ownMove" class="small" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="right-column" picking-mode="Ignore">
+            <ui:VisualElement name="shop" picking-mode="Ignore" />
+            <ui:Label text="Right-click a piece to sell it for half its price." class="note" picking-mode="Ignore" />
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:VisualElement class="paper">
+                <ui:Label name="waveTitle" class="heading" />
+                <ui:VisualElement name="waveList" />
+            </ui:VisualElement>
+            <ui:Button name="startButton" class="main-button" focusable="false" />
+            <ui:Label text="Space: start    Wheel: lean over the board    Esc: pause" class="note" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="speech" class="speech quiet" picking-mode="Ignore">
             <ui:Label name="speechText" class="speech-text" picking-mode="Ignore" />
@@ -29,10 +44,12 @@
             <ui:Label name="message" class="message hidden" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="overlay" class="overlay hidden">
-            <ui:Label name="overlayTitle" class="overlay-title" />
-            <ui:Label name="overlayText" class="overlay-text" />
-            <ui:Button name="overlayButton" class="main-button overlay-button" />
-            <ui:Button name="leaveButton" text="Zurück in den Turniersaal" class="second-button overlay-button" />
+            <ui:VisualElement class="paper overlay-paper">
+                <ui:Label name="overlayTitle" class="overlay-title" />
+                <ui:Label name="overlayText" class="overlay-text" />
+                <ui:Button name="overlayButton" class="main-button" focusable="false" />
+                <ui:Button name="leaveButton" text="Back to the hall" class="second-button" focusable="false" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
     </ui:VisualElement>

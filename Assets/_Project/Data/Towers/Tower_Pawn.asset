@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Tower_Pawn
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TowerData
   type: 0
-  displayName: Bauer
-  description: "Trifft diagonal nach vorne, bis zu 3 Felder. H\xE4lt Gegner-Bauern
-    auf."
+  displayName: Pawn
+  icon: {fileID: 2800000, guid: fa09739dd829b4df4817bbcada89b219, type: 3}
+  prefab: {fileID: 5644132666713611804, guid: b20892a277f4b4d7ca3ee1d99e24d676, type: 3}
+  scale: 2.1
+  turn: 0
+  leapHeight: 0
+  description: Hits up to 3 squares diagonally ahead. Holds up enemy pawns.
   cost: 10
   attackMode: 0
   damage: 10
@@ -29,6 +33,9 @@ MonoBehaviour:
     directions:
     - {x: 0, y: 1}
     range: 1
-  prefab: {fileID: 5644132666713611804, guid: b20892a277f4b4d7ca3ee1d99e24d676, type: 3}
-  scale: 2.1
-  turn: 0
+  capturesDifferently: 1
+  ownCapture:
+    directions:
+    - {x: -1, y: 1}
+    - {x: 1, y: 1}
+    range: 1

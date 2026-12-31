@@ -7,8 +7,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: person_brandt
-    second: {fileID: 2100000, guid: 01c2d4ec19782466e92b648b09bb0f3e, type: 2}
+      name: ink_black
+    second: {fileID: 2100000, guid: 5b729fcf324fa4a1f8152e5dabd689cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ink_glow
+    second: {fileID: 2100000, guid: 542d2cbdf7798404bb82e4e16dfaec79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ink_gold
+    second: {fileID: 2100000, guid: 561cdf358ecef4d82add5045baf60e32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ink_red
+    second: {fileID: 2100000, guid: d0f5595cafbb3416b8e17a8ee6487d74, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ink_shade
+    second: {fileID: 2100000, guid: be140a4faaf6641c38462397e3f75dd8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ink_wood
+    second: {fileID: 2100000, guid: a51414a418b7d4d399b49df889888da4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -13,9 +13,9 @@ namespace GambitDefense.Match
             Emit(chips, position, color, count);
         }
 
-        public void Dust(Vector3 position, int count)
+        public void Dust(Vector3 position, Color color, int count)
         {
-            Emit(dust, position, new Color(0.94f, 0.87f, 0.75f, 0.5f), count);
+            Emit(dust, position, color, count);
         }
 
         private static void Emit(ParticleSystem system, Vector3 position, Color color, int count)
