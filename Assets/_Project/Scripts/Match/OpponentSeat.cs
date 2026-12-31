@@ -14,10 +14,21 @@ namespace GambitDefense.Match
 
         public event Action<string> Said;
 
+        /// <summary>The highest point of the opponent, so the camera can keep all of them in view.</summary>
+        public Vector3 Top { get; private set; }
+
         public void Seat(TableData table)
         {
             person = Instantiate(table.opponentPrefab, transform).GetComponent<PersonView>();
             lines = table.lines;
+            Bounds bounds = new Bounds(transform.position, Vector3.zero);
+
+            foreach (Renderer part in person.GetComponentsInChildren<Renderer>())
+            {
+                bounds.Encapsulate(part.bounds);
+            }
+
+            Top = new Vector3(transform.position.x, bounds.max.y, transform.position.z);
         }
 
         public void Bind(MatchSimulation match)

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Knight
   icon: {fileID: 2800000, guid: 73095a5e0fd7a40cfbca64fc9b27820f, type: 3}
   prefab: {fileID: 3628377988905960240, guid: e295bd7f036794e3e993f5a8b659cb21, type: 3}
-  scale: 2.1
+  scale: 1.75
   turn: 240
   leapHeight: 0.9
   description: Stomps all 8 knight squares at once, even over other pieces.
@@ -35,6 +35,11 @@ MonoBehaviour:
     - {x: -2, y: 1}
     - {x: -1, y: 2}
     range: 1
+  splashDamage: 0
+  summon: {fileID: 0}
+  maxSummoned: 0
+  secondsPerStep: 0
+  toughness: 1
   ownMove:
     directions:
     - {x: 1, y: 2}

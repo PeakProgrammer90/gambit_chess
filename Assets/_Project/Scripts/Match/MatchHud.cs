@@ -74,6 +74,8 @@ namespace GambitDefense.Match
         public void Setup(TableData table)
         {
             root.Q<Label>("opponent").text = table.opponentName;
+            // With many pieces to choose from, the cards move closer together.
+            root.Q("screen").EnableInClassList("compact", table.shop.Count > 3);
             shop.Clear();
             shopCards.Clear();
 
@@ -103,7 +105,7 @@ namespace GambitDefense.Match
             match.PhaseChanged += phase => OnPhaseChanged(match, phase);
             match.TowerRemoved += (tower, captured) =>
             {
-                if (captured)
+                if (captured && tower.Owner == null)
                 {
                     ShowMessage($"Your {tower.Data.displayName.ToLowerInvariant()} was captured!");
                 }
@@ -123,6 +125,8 @@ namespace GambitDefense.Match
                     ShowMessage("Check! You lost a life.");
                 }
             };
+            match.EnemyPromoted += (_, promoted) => ShowMessage($"A pawn became a {promoted.Data.displayName.ToLowerInvariant()}!");
+            match.RowStunned += row => ShowMessage($"\"Check!\" Your pieces on row {row + 1} freeze.");
             ShowWave(match);
         }
 

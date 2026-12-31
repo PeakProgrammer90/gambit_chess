@@ -14,9 +14,15 @@ namespace GambitDefense.Match
             public Transform Target;
             public Vector3 To;
             public float Age;
+            public float Length;
+            public float Arc;
         }
 
         private const float FlightTime = 0.12f;
+        private const float ThrowTime = 0.3f;
+        private const float ThrowHeight = 2f;
+        private const float ShotSize = 0.18f;
+        private const float BombSize = 0.34f;
 
         [SerializeField] private Material material;
 
@@ -28,11 +34,18 @@ namespace GambitDefense.Match
             pool = new ObjectPool<Transform>(CreateBall, ball => ball.gameObject.SetActive(true), ball => ball.gameObject.SetActive(false));
         }
 
-        public void Fire(Vector3 from, Transform target)
+        /// <summary>A quick shot in a straight line.</summary>
+        public void Fire(Vector3 from, Transform target) => Launch(from, target, ShotSize, FlightTime, 0f);
+
+        /// <summary>A bomb that flies over other pieces.</summary>
+        public void Throw(Vector3 from, Transform target) => Launch(from, target, BombSize, ThrowTime, ThrowHeight);
+
+        private void Launch(Vector3 from, Transform target, float size, float length, float arc)
         {
             Transform ball = pool.Get();
             ball.position = from;
-            shots.Add(new Shot { Ball = ball, From = from, Target = target, To = target.position });
+            ball.localScale = Vector3.one * size;
+            shots.Add(new Shot { Ball = ball, From = from, Target = target, To = target.position, Length = length, Arc = arc });
         }
 
         private void Update()
@@ -47,14 +60,15 @@ namespace GambitDefense.Match
                     shot.To = shot.Target.position + Vector3.up * 0.3f;
                 }
 
-                if (shot.Age >= FlightTime)
+                if (shot.Age >= shot.Length)
                 {
                     pool.Release(shot.Ball);
                     shots.RemoveAt(i);
                     continue;
                 }
 
-                shot.Ball.position = Vector3.Lerp(shot.From, shot.To, shot.Age / FlightTime);
+                float progress = shot.Age / shot.Length;
+                shot.Ball.position = Vector3.Lerp(shot.From, shot.To, progress) + Vector3.up * (shot.Arc * Mathf.Sin(progress * Mathf.PI));
                 shots[i] = shot;
             }
         }
@@ -65,7 +79,6 @@ namespace GambitDefense.Match
             ball.name = "Shot";
             Destroy(ball.GetComponent<Collider>());
             ball.transform.SetParent(transform, false);
-            ball.transform.localScale = Vector3.one * 0.18f;
             ball.GetComponent<MeshRenderer>().sharedMaterial = material;
             return ball.transform;
         }

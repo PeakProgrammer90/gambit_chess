@@ -19,11 +19,11 @@ MonoBehaviour:
   scale: 2.9
   turn: 0
   leapHeight: 0
-  maxHealth: 2000
+  maxHealth: 1000
   armor: 5
   reward: 0
   behaviour: 0
-  secondsPerMove: 2
+  secondsPerMove: 4
   move:
     directions:
     - {x: 0, y: 1}
@@ -31,7 +31,12 @@ MonoBehaviour:
     - {x: 0, y: -1}
     - {x: -1, y: 0}
     range: 1
+  promotesTo: {fileID: 0}
+  promotionRow: 3
   isBoss: 1
-  summon: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+  summons:
+  - {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
   summonCount: 2
   summonInterval: 10
+  stunInterval: 0
+  stunLength: 3

@@ -16,6 +16,13 @@ namespace GambitDefense.Match
         {
             match.TowerFired += OnTowerFired;
             match.TowerRemoved += (tower, captured) => FlashIf(captured, tower.Cell);
+            match.RowStunned += row =>
+            {
+                for (int column = 0; column < match.Board.Columns; column++)
+                {
+                    view.AddFlash(new Vector2Int(column, row), theme.danger);
+                }
+            };
             match.EnemyRemoved += (_, exit) => FlashIf(exit == EnemyExit.GaveCheck, match.Board.KingCell);
         }
 
@@ -33,6 +40,14 @@ namespace GambitDefense.Match
             foreach (Enemy enemy in match.Enemies)
             {
                 DrawPlan(enemy);
+            }
+
+            foreach (Tower tower in match.Towers)
+            {
+                if (tower.IsStunned)
+                {
+                    view.Mark(tower.Cell, theme.danger, MarkShape.Frame);
+                }
             }
 
             if (hand.Tower != null)
@@ -85,7 +100,7 @@ namespace GambitDefense.Match
                 return;
             }
 
-            match.Board.CollectAttackCells(tower.attack, cell, cells);
+            match.Board.CollectAttackCells(tower, cell, cells);
 
             foreach (Vector2Int target in cells)
             {
@@ -124,7 +139,7 @@ namespace GambitDefense.Match
 
         private void OnTowerFired(Tower tower, IReadOnlyList<Enemy> targets)
         {
-            if (tower.Data.attackMode != AttackMode.AllInPattern)
+            if (tower.Data.attackMode == AttackMode.SingleTarget)
             {
                 return;
             }

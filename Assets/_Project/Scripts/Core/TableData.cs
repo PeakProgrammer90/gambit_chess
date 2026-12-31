@@ -11,6 +11,8 @@ namespace GambitDefense.Core
         [Min(1)] public int count = 1;
         [Min(0f)] public float startDelay;
         [Min(0f)] public float spawnInterval = 1.5f;
+        [Tooltip("Columns counted from 0, used in turn. Empty picks random ones.")]
+        public int[] columns = new int[0];
     }
 
     [Serializable]
@@ -42,6 +44,16 @@ namespace GambitDefense.Core
         public string[] lost = new string[0];
     }
 
+    /// <summary>How the room feels during a match.</summary>
+    [Serializable]
+    public sealed class MatchMood
+    {
+        [Tooltip("Colour of the paper. The alpha says how much of the usual colour it replaces.")]
+        public Color paper = Color.clear;
+        [Range(0.2f, 2f)] public float lampStrength = 1f;
+        [Range(0f, 2f)] public float roomStrength = 1f;
+    }
+
     /// <summary>One opponent: the board, the economy and all waves.</summary>
     [CreateAssetMenu(menuName = "Gambit Defense/Table")]
     public sealed class TableData : ScriptableObject
@@ -50,6 +62,11 @@ namespace GambitDefense.Core
         [Tooltip("The person sitting on the other side of the board. Swap this prefab for a finished model later.")]
         public GameObject opponentPrefab;
         public OpponentLines lines = new OpponentLines();
+        [Tooltip("What lies next to the board on this opponent's side.")]
+        public GameObject things;
+        public MatchMood mood = new MatchMood();
+        [Tooltip("Shown after a win, for example which piece the player may use from now on.")]
+        public string victoryText;
 
         [Header("Board")]
         [Min(3)] public int columns = 8;

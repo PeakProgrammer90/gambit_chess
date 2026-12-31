@@ -39,6 +39,8 @@ namespace GambitDefense.Match
             match.EnemyRemoved += OnEnemyRemoved;
             match.EnemyDamaged += OnEnemyDamaged;
             match.TowerFired += OnTowerFired;
+            match.TowerHit += OnTowerHit;
+            match.EnemyPromoted += OnEnemyPromoted;
 
             foreach (Tower tower in match.Towers)
             {
@@ -79,7 +81,7 @@ namespace GambitDefense.Match
 
         private void OnTowerRemoved(Tower tower, bool captured)
         {
-            if (captured)
+            if (captured && tower.Owner == null)
             {
                 lostPieces.Add(tower.Data);
                 boardCamera.Shake(0.06f);
@@ -111,16 +113,41 @@ namespace GambitDefense.Match
 
         private void OnTowerFired(Tower tower, IReadOnlyList<Enemy> targets)
         {
-            if (tower.Data.attackMode == AttackMode.AllInPattern)
+            // Only a piece that hits the squares next to it stomps, the others shoot.
+            if (tower.Data.attackMode == AttackMode.AllInPattern && tower.Data.attack.range == 1)
             {
                 views[tower].Hop();
                 return;
             }
 
+            Vector3 muzzle = views[tower].transform.position + Vector3.up * 0.5f;
+
+            if (tower.Data.attackMode == AttackMode.Bomb)
+            {
+                projectiles.Throw(muzzle, views[targets[0]].transform);
+                bursts.Dust(views[targets[0]].transform.position, theme.dust, 10);
+                return;
+            }
+
             foreach (Enemy enemy in targets)
             {
-                projectiles.Fire(views[tower].transform.position + Vector3.up * 0.5f, views[enemy].transform);
+                projectiles.Fire(muzzle, views[enemy].transform);
             }
+        }
+
+        private void OnTowerHit(Tower tower)
+        {
+            views[tower].Hop();
+            bursts.Chips(views[tower].transform.position + Vector3.up * 0.5f, theme.ownChips, 6);
+        }
+
+        private void OnEnemyPromoted(Enemy pawn, Enemy promoted)
+        {
+            Destroy(views[pawn].gameObject);
+            views.Remove(pawn);
+            Add(promoted);
+            bursts.Dust(views[promoted].transform.position, theme.nextMove, 24);
+            boardCamera.Shake(0.08f);
         }
     }
 }

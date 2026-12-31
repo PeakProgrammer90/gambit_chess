@@ -3,7 +3,9 @@
 
 // The only colours of the print. Change them here and the whole 3D world follows.
 // Blue belongs to the player, red to danger and gold to the enemy's next moves.
-#define PAPER half3(0.725, 0.603, 0.392)
+// Each table may tint its paper through this global colour, see TableMood.
+half4 _PaperTint;
+#define PAPER lerp(half3(0.725, 0.603, 0.392), _PaperTint.rgb, _PaperTint.a)
 #define BLACK half3(0.0070, 0.0050, 0.0044)
 #define RED   half3(0.448, 0.0160, 0.0072)
 #define GOLD  half3(0.708, 0.319, 0.0273)

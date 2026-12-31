@@ -22,11 +22,19 @@ namespace GambitDefense.Core
         public TowerData Data { get; }
         public override PieceData Piece => Data;
         public bool IsKing => Data.type == PieceType.King;
+        /// <summary>The piece that sent this one out, or null when the player bought it.</summary>
+        public Tower Owner { get; }
+        public bool IsStunned => StunnedFor > 0f;
         internal float Cooldown;
+        internal float StunnedFor;
+        internal float UntilStep;
+        internal int TimesHit;
 
-        internal Tower(TowerData data)
+        internal Tower(TowerData data, Tower owner = null)
         {
             Data = data;
+            Owner = owner;
+            UntilStep = data.secondsPerStep;
         }
     }
 
@@ -72,6 +80,7 @@ namespace GambitDefense.Core
         internal bool Removed;
         internal int BeatsUntilMove;
         internal int BeatsUntilSummon;
+        internal int BeatsUntilStun;
 
         internal Enemy(EnemyData data)
         {

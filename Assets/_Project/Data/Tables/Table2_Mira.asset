@@ -19,13 +19,35 @@ MonoBehaviour:
     open: Sit down. I already know your next move.
     beaten: Interesting. That was luck. Again.
     unfinished: One moment, I still have to set up my pieces. Come back later!
-    greeting: []
-    waveStart: []
-    tookPiece: []
-    gaveCheck: []
-    gotStomped: []
-    won: []
-    lost: []
+    greeting:
+    - I counted your breaths. You are nervous.
+    - Two hops to the left and you are done.
+    waveStart:
+    - Hop, hop, hop.
+    - You will not see this one coming.
+    - Fork. Then knife.
+    - Over your heads, as always.
+    tookPiece:
+    - As calculated.
+    - You left the stable door open.
+    - Neigh. That means thank you.
+    gaveCheck:
+    - Check. I said two hops.
+    - Your king smells of fear and pine.
+    gotStomped:
+    - Hm. That was not in the plan.
+    - I had a different plan anyway.
+    - Rude. Effective, but rude.
+    won:
+    - Exactly forty moves. You owe me a carrot.
+    lost:
+    - Impossible. Let me count again.
+  things: {fileID: 919132149155446097, guid: 6da907ebf3cbe4ef0aae9ca6f7de252f, type: 3}
+  mood:
+    paper: {r: 0.7882353, g: 0.827451, b: 0.7058824, a: 0.75}
+    lampStrength: 1
+    roomStrength: 1
+  victoryText: From now on you may use rooks.
   columns: 8
   rows: 16
   buildRows: 8
@@ -35,11 +57,146 @@ MonoBehaviour:
   lives: 3
   ownMoveCooldown: 8
   pawnWaitTurns: 3
-  startMaterial: 60
+  startMaterial: 100
   waveBonusBase: 10
   waveBonusPerWave: 2
   sellRefund: 0.5
   shop:
   - {fileID: 11400000, guid: ab677db7b93474367a553870ece01364, type: 2}
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
-  waves: []
+  - {fileID: 11400000, guid: 33cda1647e65e479a9cfcc4aa31357bc, type: 2}
+  waves:
+  - infoText: Mira loves knights. Place yours where they can stomp.
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 5
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 1
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 8
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 2
+      startDelay: 2
+      spawnInterval: 3
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 5
+      startDelay: 0
+      spawnInterval: 2.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 4
+      startDelay: 3
+      spawnInterval: 3
+      columns: 
+  - infoText: 'New: bishops! Each one stays on its own colour.'
+    groups:
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 1
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 6
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 6
+      startDelay: 0
+      spawnInterval: 2.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 8
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 2
+      columns: 
+  - infoText: 'New: a pawn that reaches row 4 becomes a queen!'
+    groups:
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 4
+      startDelay: 0
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 4
+      startDelay: 2
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 2
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 6
+      startDelay: 0
+      spawnInterval: 2.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 4
+      startDelay: 3
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 10
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 'Boss: the Twin Knights! They jump at the same time.'
+    groups:
+    - enemy: {fileID: 11400000, guid: e3fc38f5f419a46dfb88402ace1af608, type: 2}
+      count: 2
+      startDelay: 0
+      spawnInterval: 0
+      columns: 0100000006000000
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 5
+      startDelay: 4
+      spawnInterval: 3
+      columns: 

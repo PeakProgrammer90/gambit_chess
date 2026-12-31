@@ -19,13 +19,35 @@ MonoBehaviour:
     open: Ah, at last! Have you read my book? All nine volumes?
     beaten: Unbelievable. That is in none of my books.
     unfinished: One moment, I still have to set up my pieces. Come back later!
-    greeting: []
-    waveStart: []
-    tookPiece: []
-    gaveCheck: []
-    gotStomped: []
-    won: []
-    lost: []
+    greeting:
+    - 'Volume one, page one: do not lose.'
+    - I have been sitting here since the last ice age.
+    waveStart:
+    - Open lines, open minds!
+    - See volume four, chapter seven.
+    - A straight line is the shortest lecture.
+    - Please take notes.
+    tookPiece:
+    - A textbook example. My textbook.
+    - That will be on the exam.
+    - 'Footnote: ouch.'
+    gaveCheck:
+    - Check! Any questions?
+    - Your king should have read chapter two.
+    gotStomped:
+    - Objection!
+    - This contradicts all of my sources.
+    - I shall write a stern letter.
+    won:
+    - Class dismissed.
+    lost:
+    - I will have to write a tenth volume.
+  things: {fileID: 919132149155446097, guid: 1650d677c4b5b42888950b93957bfaf9, type: 3}
+  mood:
+    paper: {r: 0.8784314, g: 0.7529412, b: 0.47843128, a: 0.8}
+    lampStrength: 1.05
+    roomStrength: 0.8
+  victoryText: From now on you may use queens.
   columns: 8
   rows: 16
   buildRows: 8
@@ -35,11 +57,211 @@ MonoBehaviour:
   lives: 3
   ownMoveCooldown: 8
   pawnWaitTurns: 3
-  startMaterial: 60
+  startMaterial: 140
   waveBonusBase: 10
   waveBonusPerWave: 2
   sellRefund: 0.5
   shop:
   - {fileID: 11400000, guid: ab677db7b93474367a553870ece01364, type: 2}
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
-  waves: []
+  - {fileID: 11400000, guid: 33cda1647e65e479a9cfcc4aa31357bc, type: 2}
+  - {fileID: 11400000, guid: 9db265c3de9d34d4ca34b3f3be326b1a, type: 2}
+  waves:
+  - infoText: 'New: rooks! Their armour takes 5 off every hit.'
+    groups:
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 1
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 5
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 10
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 2
+      startDelay: 3
+      spawnInterval: 3
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 2
+      startDelay: 0
+      spawnInterval: 4
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 4
+      startDelay: 0
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 9
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 2
+      startDelay: 0
+      spawnInterval: 4
+      columns: 
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 2
+      startDelay: 3
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 6
+      startDelay: 0
+      spawnInterval: 2.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 1
+      startDelay: 4
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 11
+      startDelay: 0
+      spawnInterval: 2
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 5
+      startDelay: 0
+      spawnInterval: 3.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 2
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 'New: the queen! She attacks from every direction.'
+    groups:
+    - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
+      count: 1
+      startDelay: 0
+      spawnInterval: 1.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 4
+      startDelay: 0
+      spawnInterval: 3.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 4
+      startDelay: 2
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 8
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
+      count: 2
+      startDelay: 2
+      spawnInterval: 6
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 5
+      startDelay: 0
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 6
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 5
+      startDelay: 0
+      spawnInterval: 3.5
+      columns: 
+    - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
+      count: 4
+      startDelay: 2
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 9
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 
+    groups:
+    - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
+      count: 2
+      startDelay: 4
+      spawnInterval: 6
+      columns: 
+    - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
+      count: 4
+      startDelay: 0
+      spawnInterval: 4
+      columns: 
+    - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
+      count: 5
+      startDelay: 2
+      spawnInterval: 3
+      columns: 
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 9
+      startDelay: 3
+      spawnInterval: 1.5
+      columns: 
+  - infoText: 'Boss: the Bishop Pair! Together they reach every square.'
+    groups:
+    - enemy: {fileID: 11400000, guid: d94bdb8e4a74d419dac478a7f7f94fd3, type: 2}
+      count: 2
+      startDelay: 0
+      spawnInterval: 0
+      columns: 0200000005000000
+    - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
+      count: 5
+      startDelay: 4
+      spawnInterval: 3
+      columns: 

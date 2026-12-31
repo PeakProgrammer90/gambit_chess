@@ -28,7 +28,11 @@ MonoBehaviour:
     directions:
     - {x: 0, y: -1}
     range: 1
+  promotesTo: {fileID: 0}
+  promotionRow: 3
   isBoss: 0
-  summon: {fileID: 0}
+  summons: []
   summonCount: 0
   summonInterval: 0
+  stunInterval: 0
+  stunLength: 3

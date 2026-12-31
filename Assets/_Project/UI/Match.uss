@@ -30,7 +30,7 @@
 .note { font-size: 19px; padding: 5px 10px; margin: 0; white-space: normal; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); }
 .wave-row { flex-direction: row; align-items: center; margin-top: 6px; }
 .wave-icon { width: 34px; height: 46px; }
-.wave-name { font-size: 25px; padding: 0; margin: 0 0 0 8px; }
+.wave-name { font-size: 21px; padding: 0; margin: 0 0 0 4px; white-space: normal; flex-shrink: 1; }
 
 .message-area { position: absolute; left: 0; right: 0; bottom: 34px; align-items: center; }
 .message { padding: 12px 28px; font-size: 32px; background-color: var(--paper-light); border-width: 4px; border-color: var(--ink); rotate: -0.8deg; }
@@ -45,3 +45,11 @@
 .danger.clear { opacity: 0; }
 .floating-text { position: absolute; font-size: 40px; color: var(--gold); -unity-text-outline-width: 3px; -unity-text-outline-color: var(--ink); transition-property: translate, opacity; transition-duration: 0.8s; }
 .floating-text.rising { translate: 0 -70px; opacity: 0; }
+
+.compact .shop-card { margin-bottom: 7px; padding: 4px 12px 4px 6px; }
+.compact .shop-icon { width: 56px; height: 75px; }
+.compact .shop-title { font-size: 26px; }
+.compact .shop-description { font-size: 16px; margin-top: 0; }
+.compact .price { font-size: 24px; min-width: 40px; padding: 0 6px; }
+#waveList { flex-direction: row; flex-wrap: wrap; }
+.wave-row { width: 50%; }

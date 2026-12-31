@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437c4a8500c4c4db994645fce9295329, type: 3}
+  m_Name: Boss_TwinKnight
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
+  type: 1
+  displayName: The Twin Knights
+  icon: {fileID: 2800000, guid: 4a2994fc03458462dbf2bfdfa6cd1a36, type: 3}
+  prefab: {fileID: 6824029889705254342, guid: dc05bc201b79145c2bcdfe85e10319c5, type: 3}
+  scale: 2.9
+  turn: 60
+  leapHeight: 0.9
+  maxHealth: 1500
+  armor: 0
+  reward: 0
+  behaviour: 0
+  secondsPerMove: 3
+  move:
+    directions:
+    - {x: 1, y: 2}
+    - {x: 2, y: 1}
+    - {x: 2, y: -1}
+    - {x: 1, y: -2}
+    - {x: -1, y: -2}
+    - {x: -2, y: -1}
+    - {x: -2, y: 1}
+    - {x: -1, y: 2}
+    range: 1
+  promotesTo: {fileID: 0}
+  promotionRow: 3
+  isBoss: 1
+  summons: []
+  summonCount: 0
+  summonInterval: 0
+  stunInterval: 0
+  stunLength: 3

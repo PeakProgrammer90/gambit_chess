@@ -28,6 +28,7 @@ namespace GambitDefense.Core
         public const float BeatLength = 0.5f;
         private const int StepsPerBeat = 10;
         private const float StepLength = BeatLength / StepsPerBeat;
+        private static readonly int[] SoldierSides = { 0, 1, -1 };
 
         private readonly System.Random random;
         private readonly EnemyPlanner planner;
@@ -37,6 +38,7 @@ namespace GambitDefense.Core
         private readonly List<Enemy> turnOrder = new List<Enemy>();
         private readonly List<Enemy> targets = new List<Enemy>();
         private readonly List<Vector2Int> cells = new List<Vector2Int>();
+        private readonly List<int> rows = new List<int>();
         private float unprocessedTime;
         private int step;
         private int beat;
@@ -64,7 +66,14 @@ namespace GambitDefense.Core
         public event Action<Tower> TowerPlaced;
         public event Action<Tower, bool> TowerRemoved;
         public event Action<Tower> TowerMoved;
+        /// <summary>The first enemy is the one the piece aimed at.</summary>
         public event Action<Tower, IReadOnlyList<Enemy>> TowerFired;
+        /// <summary>An enemy tried to capture a tough piece, which still stands.</summary>
+        public event Action<Tower> TowerHit;
+        /// <summary>A boss paralysed all of the player's pieces on this row.</summary>
+        public event Action<int> RowStunned;
+        /// <summary>A pawn got far enough and was replaced by the second enemy.</summary>
+        public event Action<Enemy, Enemy> EnemyPromoted;
         public event Action<Enemy> EnemySpawned;
         public event Action<Enemy> EnemyMoved;
         public event Action<Enemy> EnemyDamaged;
@@ -110,7 +119,7 @@ namespace GambitDefense.Core
 
         public bool TrySell(Tower tower)
         {
-            if (Phase != MatchPhase.Build || tower.IsKing || !towers.Contains(tower))
+            if (Phase != MatchPhase.Build || tower.IsKing || tower.Owner != null || !towers.Contains(tower))
             {
                 return false;
             }
@@ -138,7 +147,7 @@ namespace GambitDefense.Core
 
         public bool TryOwnMove(Tower tower, Vector2Int target)
         {
-            if (!CanMakeOwnMove || !towers.Contains(tower))
+            if (!CanMakeOwnMove || tower.IsStunned || !towers.Contains(tower))
             {
                 return false;
             }
@@ -192,7 +201,7 @@ namespace GambitDefense.Core
                 return;
             }
 
-            FireTowers();
+            ActTowers();
 
             if (nextSpawn >= spawns.Count && enemies.Count == 0)
             {
@@ -219,14 +228,9 @@ namespace GambitDefense.Core
                     return;
                 }
 
-                if (enemy.IsAlive && enemy.Data.summon != null && --enemy.BeatsUntilSummon <= 0)
+                if (enemy.IsAlive)
                 {
-                    enemy.BeatsUntilSummon = ToBeats(enemy.Data.summonInterval);
-
-                    for (int i = 0; i < enemy.Data.summonCount; i++)
-                    {
-                        TrySpawn(enemy.Data.summon, random.Next(Board.Columns));
-                    }
+                    UseBossPowers(enemy);
                 }
             }
 
@@ -237,6 +241,57 @@ namespace GambitDefense.Core
             }
 
             beat++;
+        }
+
+        private void UseBossPowers(Enemy enemy)
+        {
+            EnemyData data = enemy.Data;
+
+            if (data.summons.Length > 0 && --enemy.BeatsUntilSummon <= 0)
+            {
+                enemy.BeatsUntilSummon = ToBeats(data.summonInterval);
+
+                for (int i = 0; i < data.summonCount; i++)
+                {
+                    TrySpawn(data.summons[random.Next(data.summons.Length)], random.Next(Board.Columns));
+                }
+            }
+
+            if (data.stunInterval > 0f && --enemy.BeatsUntilStun <= 0)
+            {
+                enemy.BeatsUntilStun = ToBeats(data.stunInterval);
+                StunRow(data.stunLength);
+            }
+        }
+
+        private void StunRow(float length)
+        {
+            rows.Clear();
+
+            foreach (Tower tower in towers)
+            {
+                if (!tower.IsKing && !rows.Contains(tower.Cell.y))
+                {
+                    rows.Add(tower.Cell.y);
+                }
+            }
+
+            if (rows.Count == 0)
+            {
+                return;
+            }
+
+            int row = rows[random.Next(rows.Count)];
+
+            foreach (Tower tower in towers)
+            {
+                if (!tower.IsKing && tower.Cell.y == row)
+                {
+                    tower.StunnedFor = length;
+                }
+            }
+
+            RowStunned?.Invoke(row);
         }
 
         private void TakeTurn(Enemy enemy)
@@ -257,6 +312,12 @@ namespace GambitDefense.Core
                 case EnemyIntent.Capture:
                     if (Board[plan.Cell] is Tower captured)
                     {
+                        if (++captured.TimesHit < captured.Data.toughness)
+                        {
+                            TowerHit?.Invoke(captured);
+                            break;
+                        }
+
                         RemoveTower(captured, true);
                     }
 
@@ -268,11 +329,25 @@ namespace GambitDefense.Core
                     {
                         GiveCheck(enemy);
                     }
+                    else if (enemy.Data.promotesTo != null && enemy.Cell.y <= enemy.Data.promotionRow)
+                    {
+                        Promote(enemy);
+                    }
 
                     break;
             }
 
             UpdatePlans();
+        }
+
+        private void Promote(Enemy pawn)
+        {
+            Vector2Int cell = pawn.Cell;
+            pawn.Removed = true;
+            enemies.Remove(pawn);
+            Board.Remove(pawn);
+            Enemy promoted = CreateEnemy(pawn.Data.promotesTo, cell);
+            EnemyPromoted?.Invoke(pawn, promoted);
         }
 
         private void GiveCheck(Enemy enemy)
@@ -286,10 +361,26 @@ namespace GambitDefense.Core
             }
         }
 
-        private void FireTowers()
+        private void ActTowers()
         {
-            foreach (Tower tower in towers)
+            // Pieces sent out during this step join the list, but act from the next step on.
+            int count = towers.Count;
+
+            for (int i = 0; i < count; i++)
             {
+                Tower tower = towers[i];
+
+                if (tower.IsStunned)
+                {
+                    tower.StunnedFor = Mathf.Max(0f, tower.StunnedFor - StepLength);
+                    continue;
+                }
+
+                if (tower.Data.secondsPerStep > 0f)
+                {
+                    March(tower);
+                }
+
                 tower.Cooldown = Mathf.Max(0f, tower.Cooldown - StepLength);
 
                 // Tolerance keeps rounding from delaying a shot by a whole step.
@@ -298,38 +389,99 @@ namespace GambitDefense.Core
                     continue;
                 }
 
-                CollectTargets(tower);
+                if (tower.Data.attackMode == AttackMode.Summon ? TrySummon(tower) : TryFire(tower))
+                {
+                    tower.Cooldown = tower.Data.secondsPerShot;
+                }
+            }
+        }
 
-                if (targets.Count == 0)
+        private bool TryFire(Tower tower)
+        {
+            CollectTargets(tower);
+
+            if (targets.Count == 0)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < targets.Count; i++)
+            {
+                bool isSplash = i > 0 && tower.Data.attackMode == AttackMode.Bomb;
+                targets[i].TakeDamage(isSplash ? tower.Data.splashDamage : tower.Data.damage);
+            }
+
+            TowerFired?.Invoke(tower, targets);
+
+            foreach (Enemy enemy in targets)
+            {
+                EnemyDamaged?.Invoke(enemy);
+
+                if (enemy.Health <= 0f)
+                {
+                    RemoveEnemy(enemy, EnemyExit.Shot);
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>Sends out a soldier to the first free square ahead: straight, then to the sides.</summary>
+        private bool TrySummon(Tower tower)
+        {
+            int summoned = 0;
+
+            foreach (Tower other in towers)
+            {
+                summoned += other.Owner == tower ? 1 : 0;
+            }
+
+            if (summoned >= tower.Data.maxSummoned)
+            {
+                return false;
+            }
+
+            foreach (int side in SoldierSides)
+            {
+                Vector2Int cell = tower.Cell + new Vector2Int(side, 1);
+
+                if (!Board.Contains(cell) || Board.IsSpawnZone(cell) || Board[cell] != null)
                 {
                     continue;
                 }
 
-                tower.Cooldown = tower.Data.secondsPerShot;
-
-                foreach (Enemy enemy in targets)
-                {
-                    enemy.TakeDamage(tower.Data.damage);
-                }
-
-                TowerFired?.Invoke(tower, targets);
-
-                foreach (Enemy enemy in targets)
-                {
-                    EnemyDamaged?.Invoke(enemy);
-
-                    if (enemy.Health <= 0f)
-                    {
-                        RemoveEnemy(enemy, EnemyExit.Shot);
-                    }
-                }
+                Tower soldier = new Tower(tower.Data.summon, tower);
+                towers.Add(soldier);
+                Board.Place(soldier, cell);
+                TowerPlaced?.Invoke(soldier);
+                UpdatePlans();
+                return true;
             }
+
+            return false;
+        }
+
+        /// <summary>Soldiers walk ahead until somebody stands in their way.</summary>
+        private void March(Tower tower)
+        {
+            tower.UntilStep -= StepLength;
+            Vector2Int ahead = tower.Cell + Vector2Int.up;
+
+            if (tower.UntilStep > 0.001f || !Board.Contains(ahead) || Board.IsSpawnZone(ahead) || Board[ahead] != null)
+            {
+                return;
+            }
+
+            tower.UntilStep = tower.Data.secondsPerStep;
+            Board.Move(tower, ahead);
+            TowerMoved?.Invoke(tower);
+            UpdatePlans();
         }
 
         private void CollectTargets(Tower tower)
         {
             targets.Clear();
-            Board.CollectAttackCells(tower.Data.attack, tower.Cell, cells);
+            Board.CollectAttackCells(tower.Data, tower.Cell, cells);
 
             foreach (Vector2Int cell in cells)
             {
@@ -339,7 +491,7 @@ namespace GambitDefense.Core
                 }
             }
 
-            if (tower.Data.attackMode == AttackMode.SingleTarget && targets.Count > 1)
+            if (tower.Data.attackMode != AttackMode.AllInPattern && targets.Count > 0)
             {
                 Enemy best = targets[0];
 
@@ -353,11 +505,40 @@ namespace GambitDefense.Core
 
                 targets.Clear();
                 targets.Add(best);
+
+                if (tower.Data.attackMode == AttackMode.Bomb)
+                {
+                    AddNeighbours(best.Cell);
+                }
+            }
+        }
+
+        private void AddNeighbours(Vector2Int center)
+        {
+            for (int x = -1; x <= 1; x++)
+            {
+                for (int y = -1; y <= 1; y++)
+                {
+                    if ((x != 0 || y != 0) && Board[center + new Vector2Int(x, y)] is Enemy enemy)
+                    {
+                        targets.Add(enemy);
+                    }
+                }
             }
         }
 
         private void FinishWave()
         {
+            for (int i = towers.Count - 1; i >= 0; i--)
+            {
+                towers[i].StunnedFor = 0f;
+
+                if (towers[i].Owner != null)
+                {
+                    RemoveTower(towers[i], false);
+                }
+            }
+
             Material += Table.waveBonusBase + Table.waveBonusPerWave * (WaveIndex + 1);
 
             if (WaveIndex + 1 >= Table.waves.Count)
@@ -380,6 +561,14 @@ namespace GambitDefense.Core
             {
                 for (int i = 0; i < group.count; i++)
                 {
+                    int spawnBeat = Mathf.RoundToInt((group.startDelay + i * group.spawnInterval) / BeatLength);
+
+                    if (group.columns.Length > 0)
+                    {
+                        spawns.Add(new PlannedSpawn(spawnBeat, group.enemy, group.columns[i % group.columns.Length]));
+                        continue;
+                    }
+
                     if (columns.Count == 0)
                     {
                         for (int column = 0; column < Board.Columns; column++)
@@ -390,7 +579,6 @@ namespace GambitDefense.Core
 
                     // Every column is used once before one repeats, so waves spread out evenly.
                     int pick = random.Next(columns.Count);
-                    int spawnBeat = Mathf.RoundToInt((group.startDelay + i * group.spawnInterval) / BeatLength);
                     spawns.Add(new PlannedSpawn(spawnBeat, group.enemy, columns[pick]));
                     columns.RemoveAt(pick);
                 }
@@ -412,20 +600,27 @@ namespace GambitDefense.Core
                         continue;
                     }
 
-                    Enemy enemy = new Enemy(data)
-                    {
-                        BeatsUntilMove = ToBeats(data.secondsPerMove),
-                        BeatsUntilSummon = ToBeats(data.summonInterval)
-                    };
-                    enemies.Add(enemy);
-                    Board.Place(enemy, cell);
-                    UpdatePlans();
+                    Enemy enemy = CreateEnemy(data, cell);
                     EnemySpawned?.Invoke(enemy);
                     return true;
                 }
             }
 
             return false;
+        }
+
+        private Enemy CreateEnemy(EnemyData data, Vector2Int cell)
+        {
+            Enemy enemy = new Enemy(data)
+            {
+                BeatsUntilMove = ToBeats(data.secondsPerMove),
+                BeatsUntilSummon = ToBeats(data.summonInterval),
+                BeatsUntilStun = ToBeats(data.stunInterval)
+            };
+            enemies.Add(enemy);
+            Board.Place(enemy, cell);
+            UpdatePlans();
+            return enemy;
         }
 
         private void RemoveTower(Tower tower, bool captured)

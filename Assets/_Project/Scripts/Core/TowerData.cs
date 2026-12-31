@@ -8,7 +8,13 @@ namespace GambitDefense.Core
         SingleTarget,
 
         /// <summary>Hits every enemy on its attack squares at once.</summary>
-        AllInPattern
+        AllInPattern,
+
+        /// <summary>Throws a bomb over other pieces at one enemy. It also hurts the enemies around it.</summary>
+        Bomb,
+
+        /// <summary>Does not attack itself, but sends out other pieces.</summary>
+        Summon
     }
 
     /// <summary>One of the player's pieces.</summary>
@@ -24,6 +30,17 @@ namespace GambitDefense.Core
         [Min(0f)] public float damage;
         [Min(0.05f)] public float secondsPerShot = 1f;
         public MovePattern attack;
+        [Tooltip("Only for bombs: damage to enemies on the 8 squares around the target.")]
+        [Min(0f)] public float splashDamage;
+
+        [Header("Soldiers")]
+        [Tooltip("Only for summoners: the piece sent out with every shot.")]
+        public TowerData summon;
+        [Min(0)] public int maxSummoned;
+        [Tooltip("Seconds per step for pieces that march ahead by themselves. 0 stays in place.")]
+        [Min(0f)] public float secondsPerStep;
+        [Tooltip("How often an enemy has to capture this piece before it falls.")]
+        [Min(1)] public int toughness = 1;
 
         [Header("Own move")]
         public MovePattern ownMove;

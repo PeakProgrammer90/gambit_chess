@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437c4a8500c4c4db994645fce9295329, type: 3}
+  m_Name: Enemy_Rook
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
+  type: 3
+  displayName: Rook
+  icon: {fileID: 2800000, guid: 676b3e67784be49ebad4ba99996e75b5, type: 3}
+  prefab: {fileID: 320067729036313028, guid: f95bbde2898e44355af2e0b08292f8c9, type: 3}
+  scale: 2.1
+  turn: 0
+  leapHeight: 0
+  maxHealth: 300
+  armor: 5
+  reward: 25
+  behaviour: 0
+  secondsPerMove: 3
+  move:
+    directions:
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 0, y: -1}
+    - {x: -1, y: 0}
+    range: 4
+  promotesTo: {fileID: 0}
+  promotionRow: 3
+  isBoss: 0
+  summons: []
+  summonCount: 0
+  summonInterval: 0
+  stunInterval: 0
+  stunLength: 3

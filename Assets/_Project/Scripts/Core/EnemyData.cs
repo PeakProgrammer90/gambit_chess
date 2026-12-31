@@ -26,11 +26,19 @@ namespace GambitDefense.Core
         [Tooltip("Rounded to beats of half a second.")]
         [Min(0.5f)] public float secondsPerMove = 1f;
         public MovePattern move;
+        [Tooltip("What the piece turns into when it gets far enough. Empty for no promotion.")]
+        public EnemyData promotesTo;
+        [Tooltip("Row counted from 0, so 3 is the fourth row.")]
+        [Min(0)] public int promotionRow = 3;
 
         [Header("Boss")]
         public bool isBoss;
-        public EnemyData summon;
+        [Tooltip("One of these is picked at random for every summoned piece.")]
+        public EnemyData[] summons = new EnemyData[0];
         [Min(0)] public int summonCount;
         [Min(0f)] public float summonInterval;
+        [Tooltip("Seconds between two calls of check, each of which paralyses a row of the player's pieces. 0 for never.")]
+        [Min(0f)] public float stunInterval;
+        [Min(0f)] public float stunLength = 3f;
     }
 }

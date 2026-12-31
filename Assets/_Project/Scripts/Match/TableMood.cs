@@ -1,0 +1,41 @@
+using GambitDefense.Core;
+using UnityEngine;
+
+namespace GambitDefense.Match
+{
+    /// <summary>Gives each table its own light, paper colour and things lying next to the board.</summary>
+    public sealed class TableMood : MonoBehaviour
+    {
+        private static readonly int PaperTint = Shader.PropertyToID("_PaperTint");
+
+        [SerializeField] private Light tableLamp;
+        [SerializeField] private Light[] roomLights;
+        [Tooltip("Where the opponent's things are put.")]
+        [SerializeField] private Transform things;
+
+        public void Apply(TableData table)
+        {
+            MatchMood mood = table.mood;
+            tableLamp.intensity *= mood.lampStrength;
+
+            foreach (Light roomLight in roomLights)
+            {
+                roomLight.intensity *= mood.roomStrength;
+            }
+
+            // The alpha says how much of the usual paper colour is replaced.
+            // Global colours are not converted to linear by themselves.
+            Shader.SetGlobalColor(PaperTint, mood.paper.linear);
+
+            if (table.things != null)
+            {
+                Instantiate(table.things, things, false);
+            }
+        }
+
+        private void OnDisable()
+        {
+            Shader.SetGlobalColor(PaperTint, Color.clear);
+        }
+    }
+}

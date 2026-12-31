@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fd80f3b972ee497eb9166af7fc7578b, type: 3}
+  m_Name: Tower_Soldier
+  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TowerData
+  type: 0
+  displayName: Soldier
+  icon: {fileID: 2800000, guid: fa09739dd829b4df4817bbcada89b219, type: 3}
+  prefab: {fileID: 5644132666713611804, guid: b20892a277f4b4d7ca3ee1d99e24d676, type: 3}
+  scale: 1.45
+  turn: 0
+  leapHeight: 0
+  description: 
+  cost: 0
+  attackMode: 0
+  damage: 8
+  secondsPerShot: 1
+  attack:
+    directions:
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: -1, y: 1}
+    range: 1
+  splashDamage: 0
+  summon: {fileID: 0}
+  maxSummoned: 0
+  secondsPerStep: 2
+  toughness: 2
+  ownMove:
+    directions: []
+    range: 1
+  capturesDifferently: 0
+  ownCapture:
+    directions:
+    - {x: -1, y: 1}
+    - {x: 1, y: 1}
+    range: 1

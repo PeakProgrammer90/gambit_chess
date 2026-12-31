@@ -136,6 +136,119 @@ namespace GambitDefense.Tests
         }
 
         [Test]
+        public void PawnIsPromotedOnTheFourthRow()
+        {
+            EnemyData pawn = Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down));
+            pawn.promotesTo = Enemy(PieceType.Queen, new MovePattern(3, Straight));
+            MatchSimulation match = StartMatch(pawn, out _, 0);
+            Vector2Int cell = default;
+            match.EnemyPromoted += (_, queen) => cell = queen.Cell;
+
+            Run(match, 60f);
+
+            Assert.That(cell, Is.EqualTo(new Vector2Int(0, 3)));
+            Assert.That(match.Lives, Is.EqualTo(match.Table.lives - 1), "The queen goes on to the king.");
+        }
+
+        [Test]
+        public void BombFliesOverPiecesAndSplashes()
+        {
+            EnemyData target = Enemy(PieceType.Rook, new MovePattern(1, Straight));
+            target.maxHealth = 1000f;
+            target.secondsPerMove = 100f;
+            MatchSimulation match = CreateMatch(target, 3);
+            match.Table.waves[0].groups[0].columns = new[] { 3, 4, 2 };
+            match.Table.waves[0].groups[0].spawnInterval = 0f;
+            match = new MatchSimulation(match.Table, 1);
+            TowerData bishop = Tower(PieceType.Bishop, 30f);
+            bishop.attackMode = AttackMode.Bomb;
+            bishop.splashDamage = 15f;
+            bishop.attack = new MovePattern(14, Diagonal);
+            bishop.secondsPerShot = 100f;
+            List<Vector2Int> cells = new List<Vector2Int>();
+            match.TryBuy(Tower(PieceType.Pawn, 0f), new Vector2Int(1, 2));
+            match.Board.CollectAttackCells(bishop, new Vector2Int(0, 1), cells);
+            Assert.That(cells.Contains(new Vector2Int(2, 3)), Is.True, "Bombs fly over the player's own pieces.");
+            Assert.That(cells.Contains(new Vector2Int(1, 2)), Is.False);
+
+            bishop.attack = new MovePattern(14, Vector2Int.up);
+            match.TryBuy(bishop, new Vector2Int(3, 3));
+            match.StartWave();
+            Run(match, 2f);
+
+            Assert.That(match.Enemies.Count, Is.EqualTo(3));
+            Assert.That(match.Enemies.Sum(enemy => enemy.MaxHealth - enemy.Health), Is.EqualTo(60f), "30 for the target and 15 for each of its two neighbours.");
+        }
+
+        [Test]
+        public void QueenSendsOutALimitedNumberOfSoldiersThatLeaveAfterTheWave()
+        {
+            EnemyData enemy = Enemy(PieceType.Rook, new MovePattern(1, Straight));
+            enemy.secondsPerMove = 3f;
+            MatchSimulation match = CreateMatch(enemy);
+            TowerData soldier = Tower(PieceType.Pawn, 0f);
+            soldier.secondsPerStep = 1f;
+            TowerData queen = Tower(PieceType.Queen, 0f);
+            queen.attackMode = AttackMode.Summon;
+            queen.secondsPerShot = 2f;
+            queen.summon = soldier;
+            queen.maxSummoned = 3;
+            match.TryBuy(queen, new Vector2Int(0, 1));
+            match.StartWave();
+            int most = 0;
+
+            for (float time = 0f; time < 120f && match.Phase == MatchPhase.Wave; time += 0.05f)
+            {
+                match.Tick(0.05f);
+                most = Mathf.Max(most, match.Towers.Count(tower => tower.Owner != null));
+            }
+
+            Assert.That(most, Is.EqualTo(3));
+            Assert.That(match.Towers.Any(tower => tower.Owner != null), Is.False);
+        }
+
+        [Test]
+        public void ToughPieceStandsUntilItIsHitOften()
+        {
+            TowerData blocker = Tower(PieceType.Pawn, 0f);
+            blocker.toughness = 2;
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down)));
+            match.TryBuy(blocker, new Vector2Int(match.Spawns[0].Column, 5));
+            int hits = 0;
+            int captures = 0;
+            match.TowerHit += _ => hits++;
+            match.TowerRemoved += (_, captured) => captures += captured ? 1 : 0;
+            match.StartWave();
+            Run(match, 60f);
+
+            Assert.That(hits, Is.EqualTo(1));
+            Assert.That(captures, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void BossParalysesOneRowForAWhile()
+        {
+            EnemyData boss = Enemy(PieceType.King, new MovePattern(1, Straight));
+            boss.secondsPerMove = 100f;
+            boss.maxHealth = 1000f;
+            boss.stunInterval = 5f;
+            boss.stunLength = 3f;
+            MatchSimulation match = CreateMatch(boss);
+            match.TryBuy(Tower(PieceType.Bishop, 0f), new Vector2Int(1, 4));
+            int row = -1;
+            match.RowStunned += value => row = value;
+            match.StartWave();
+            Run(match, 6f);
+            Tower tower = match.Towers[1];
+
+            Assert.That(row, Is.EqualTo(4));
+            Assert.That(tower.IsStunned, Is.True);
+            Assert.That(match.King.IsStunned, Is.False);
+            Run(match, 3f);
+            Assert.That(tower.IsStunned, Is.False);
+        }
+
+        [Test]
         public void EnemyNextToTheKingWaitsOneTurnBeforeCheck()
         {
             MatchSimulation match = StartMatch(Enemy(PieceType.Rook, new MovePattern(4, Straight)), out _, 0);
@@ -298,10 +411,10 @@ namespace GambitDefense.Tests
             Board board = CreateMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down))).Board;
             List<Vector2Int> cells = new List<Vector2Int>();
             // The king on e1 blocks the first row.
-            board.CollectAttackCells(new MovePattern(14, Straight), new Vector2Int(2, 0), cells);
+            board.CollectAttackCells(AttackWith(new MovePattern(14, Straight)), new Vector2Int(2, 0), cells);
             Assert.That(cells, Has.Member(new Vector2Int(3, 0)));
             Assert.That(cells, Has.No.Member(new Vector2Int(5, 0)));
-            board.CollectAttackCells(new MovePattern(1, KnightJumps), new Vector2Int(4, 1), cells);
+            board.CollectAttackCells(AttackWith(new MovePattern(1, KnightJumps)), new Vector2Int(4, 1), cells);
             Assert.That(cells, Has.Member(new Vector2Int(5, 3)));
         }
 
@@ -353,6 +466,13 @@ namespace GambitDefense.Tests
             data.damage = damage;
             data.attack = new MovePattern(1);
             data.ownMove = new MovePattern(1);
+            return data;
+        }
+
+        private TowerData AttackWith(MovePattern attack)
+        {
+            TowerData data = Tower(PieceType.Rook, 0f);
+            data.attack = attack;
             return data;
         }
 

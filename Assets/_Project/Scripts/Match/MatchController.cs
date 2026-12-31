@@ -15,6 +15,7 @@ namespace GambitDefense.Match
         [SerializeField] private UnitViews units;
         [SerializeField] private BoardMarks marks;
         [SerializeField] private OpponentSeat opponent;
+        [SerializeField] private TableMood mood;
         [SerializeField] private ChessClock clock;
         [SerializeField] private MatchHud hud;
 
@@ -27,6 +28,7 @@ namespace GambitDefense.Match
         {
             table = SceneFlow.SelectedTable != null ? SceneFlow.SelectedTable : table;
             opponent.Seat(table);
+            mood.Apply(table);
             opponent.Said += hud.Say;
             hud.Setup(table);
             hud.ShopClicked += piece => Hand.ToggleShopPiece(piece);
@@ -74,7 +76,7 @@ namespace GambitDefense.Match
             Match = new MatchSimulation(table, System.Environment.TickCount);
             Match.PhaseChanged += OnPhaseChanged;
             board.Build(Match.Board);
-            boardCamera.Frame(board, Match.Board);
+            boardCamera.Frame(board, Match.Board, opponent.Top);
             Hand = new PlayerHand(Match);
             Hand.Refused += hud.ShowMessage;
             marks.Bind(Match);
@@ -164,7 +166,7 @@ namespace GambitDefense.Match
             {
                 case MatchPhase.Won:
                     PlayerProgress.RecordWin(Mathf.Max(0, SceneFlow.SelectedIndex));
-                    hud.ShowOverlay("Victory!", $"{table.opponentName} gives up.", "Play again");
+                    hud.ShowOverlay("Victory!", $"{table.opponentName} gives up. {table.victoryText}", "Play again");
                     break;
                 case MatchPhase.Lost:
                     hud.ShowOverlay("Checkmate!", $"Your king fell in wave {Match.WaveIndex + 1}.", "Try again");

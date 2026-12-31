@@ -35,6 +35,11 @@ MonoBehaviour:
     - {x: -1, y: -1}
     - {x: -1, y: 1}
     range: 1
+  splashDamage: 0
+  summon: {fileID: 0}
+  maxSummoned: 0
+  secondsPerStep: 0
+  toughness: 1
   ownMove:
     directions: []
     range: 1

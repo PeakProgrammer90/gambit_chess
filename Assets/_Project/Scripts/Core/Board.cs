@@ -58,9 +58,11 @@ namespace GambitDefense.Core
             Place(unit, cell);
         }
 
-        /// <summary>Squares a pattern reaches from a cell. The player's own pieces block the line, enemies do not.</summary>
-        public void CollectAttackCells(MovePattern pattern, Vector2Int from, List<Vector2Int> result)
+        /// <summary>Squares a pattern reaches from a cell. The player's own pieces block the line, enemies do not. Bombs fly over both.</summary>
+        public void CollectAttackCells(TowerData data, Vector2Int from, List<Vector2Int> result)
         {
+            MovePattern pattern = data.attack;
+            bool fliesOver = data.attackMode == AttackMode.Bomb;
             result.Clear();
 
             foreach (Vector2Int direction in pattern.directions)
@@ -69,12 +71,15 @@ namespace GambitDefense.Core
                 {
                     Vector2Int cell = from + direction * step;
 
-                    if (!Contains(cell) || this[cell] is Tower)
+                    if (!Contains(cell) || (this[cell] is Tower && !fliesOver))
                     {
                         break;
                     }
 
-                    result.Add(cell);
+                    if (!(this[cell] is Tower))
+                    {
+                        result.Add(cell);
+                    }
                 }
             }
         }

@@ -42,6 +42,12 @@ MonoBehaviour:
     - I won? I WON!
     lost:
     - Aw, splinters. Again? Please?
+  things: {fileID: 919132149155446097, guid: 77be1ef493440466bbf25cd3995e5a26, type: 3}
+  mood:
+    paper: {r: 0, g: 0, b: 0, a: 0}
+    lampStrength: 1
+    roomStrength: 1
+  victoryText: From now on you may use bishops.
   columns: 8
   rows: 16
   buildRows: 8
@@ -65,81 +71,97 @@ MonoBehaviour:
       count: 4
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
       startDelay: 0
       spawnInterval: 0
+      columns: 
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
       startDelay: 3
       spawnInterval: 0
+      columns: 
   - infoText: 'New: knights! They jump over your pieces.'
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 1
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
       startDelay: 2
       spawnInterval: 1.5
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 2
       startDelay: 4
       spawnInterval: 3
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
       startDelay: 0
       spawnInterval: 2
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 8
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 3
       startDelay: 3
       spawnInterval: 3
+      columns: 
   - infoText: 
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 4
       startDelay: 3
       spawnInterval: 3
+      columns: 
   - infoText: 'Boss: the Great Rook! It must not reach your king.'
     groups:
     - enemy: {fileID: 11400000, guid: b95897f50836c4eb0a68d9365a4bb7cf, type: 2}
       count: 1
       startDelay: 0
       spawnInterval: 1.5
+      columns: 
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
       startDelay: 2
       spawnInterval: 1.5
+      columns: 

@@ -16,14 +16,11 @@ namespace GambitDefense.Match
         private const float LeanStep = 0.34f;
 
         [Tooltip("View from the chair. 90 looks straight down, smaller values show more depth.")]
-        [SerializeField, Range(20f, 90f)] private float seatedTilt = 40f;
+        [SerializeField, Range(20f, 90f)] private float seatedTilt = 45f;
         [Tooltip("View while leaning over the board with the mouse wheel.")]
         [SerializeField, Range(20f, 90f)] private float leaningTilt = 62f;
         [Tooltip("Part of the screen the scene may fill, from 0 to 1. The rest belongs to the HUD.")]
         [SerializeField] private Rect boardArea = new Rect(0.2f, 0.02f, 0.58f, 0.97f);
-        [Tooltip("Highest point of the opponent, measured from the middle of the board's far edge.")]
-        [SerializeField] private Vector3 opponentHead = new Vector3(0f, 6.4f, 5.4f);
-
         private readonly Vector3[] points = new Vector3[5];
         private Camera view;
         private Vector3 seat;
@@ -38,7 +35,8 @@ namespace GambitDefense.Match
 
         public Camera View => view != null ? view : view = GetComponent<Camera>();
 
-        public void Frame(BoardView boardView, Board board)
+        /// <summary>Fits the board and the top of the opponent into the picture.</summary>
+        public void Frame(BoardView boardView, Board board, Vector3 opponentTop)
         {
             float right = board.Columns;
             float far = board.Rows;
@@ -46,7 +44,7 @@ namespace GambitDefense.Match
             points[1] = boardView.transform.TransformPoint(new Vector3(right + 0.2f, 0f, -1.2f));
             points[2] = boardView.transform.TransformPoint(new Vector3(-1.2f, 0f, far));
             points[3] = boardView.transform.TransformPoint(new Vector3(right + 0.2f, 0f, far));
-            points[4] = boardView.transform.TransformPoint(new Vector3((right - 1f) / 2f, 0f, far - 0.5f) + opponentHead);
+            points[4] = opponentTop;
             Fit();
         }
 
