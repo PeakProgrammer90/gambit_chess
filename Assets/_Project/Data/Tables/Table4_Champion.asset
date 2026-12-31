@@ -42,6 +42,7 @@ MonoBehaviour:
     - Mate. There is room on the shelf.
     lost:
     - At last. I can stand up.
+  voicePitch: 0.52
   things: {fileID: 919132149155446097, guid: 51d1a6d611337484f80af2981b4272cd, type: 3}
   mood:
     paper: {r: 0.8235294, g: 0.7058824, b: 0.6509804, a: 0.85}

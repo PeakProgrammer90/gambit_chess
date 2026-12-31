@@ -9,6 +9,10 @@ namespace GambitDefense.Match
     /// <summary>The opponent on the other side of the board, who watches the match and comments on it.</summary>
     public sealed class OpponentSeat : MonoBehaviour
     {
+        private const float GlanceLength = 1.1f;
+        /// <summary>Counted from 0. An enemy this close to the king makes the opponent lean in.</summary>
+        private const int ExcitingRow = 3;
+
         private PersonView person;
         private OpponentLines lines;
 
@@ -31,17 +35,34 @@ namespace GambitDefense.Match
             Top = new Vector3(transform.position.x, bounds.max.y, transform.position.z);
         }
 
-        public void Bind(MatchSimulation match)
+        public void Bind(MatchSimulation match, BoardView board)
         {
-            match.TowerRemoved += (_, captured) =>
+            person.LeansIn = false;
+            match.EnemyMoved += _ => person.LeansIn = IsExciting(match);
+            match.EnemyDamaged += enemy => person.LookAt(board.GetPosition(enemy.Cell), GlanceLength);
+            match.TowerRemoved += (tower, captured) =>
             {
                 if (captured)
                 {
+                    person.LookAt(board.GetPosition(tower.Cell), GlanceLength);
                     React(person.Nod, lines.tookPiece);
                 }
             };
             match.EnemyRemoved += OnEnemyRemoved;
             match.PhaseChanged += OnPhaseChanged;
+        }
+
+        private static bool IsExciting(MatchSimulation match)
+        {
+            foreach (Enemy enemy in match.Enemies)
+            {
+                if (enemy.Cell.y <= ExcitingRow)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public void Greet() => Say(lines.greeting);
@@ -65,10 +86,15 @@ namespace GambitDefense.Match
                 case MatchPhase.Wave:
                     React(person.Reach, lines.waveStart);
                     break;
+                case MatchPhase.Build:
+                    person.LeansIn = false;
+                    break;
                 case MatchPhase.Won:
+                    person.LeansIn = false;
                     React(person.ShakeHead, lines.lost);
                     break;
                 case MatchPhase.Lost:
+                    person.LeansIn = true;
                     React(person.Nod, lines.won);
                     break;
             }

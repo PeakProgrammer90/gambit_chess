@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace GambitDefense.Common
 {
@@ -10,6 +12,8 @@ namespace GambitDefense.Common
     {
         private const float GestureLength = 0.9f;
         private const float BlinkLength = 0.12f;
+        private const float LeanAngle = 11f;
+        private const float LongestLookAside = 38f;
         /// <summary>People move in single pictures, like the sprite they are made after.</summary>
         private const float PicturesPerSecond = 12f;
 
@@ -43,9 +47,26 @@ namespace GambitDefense.Common
         private float stride;
         private float nextBlink;
         private float nextPicture;
+        private Vector3 lookPoint;
+        private float lookUntil;
+        private float look;
+        private float lean;
+
+        /// <summary>A foot touches the ground.</summary>
+        public event Action Stepped;
 
         /// <summary>0 stands still, 1 walks at full speed.</summary>
         public float Walk { get; set; }
+
+        /// <summary>Bends over the table, because it gets exciting.</summary>
+        public bool LeansIn { get; set; }
+
+        /// <summary>Turns the head to a point for a while.</summary>
+        public void LookAt(Vector3 point, float seconds)
+        {
+            lookPoint = point;
+            lookUntil = Time.time + seconds;
+        }
 
         public void Nod() => Play(Gesture.Nod);
         public void ShakeHead() => Play(Gesture.ShakeHead);
@@ -73,8 +94,17 @@ namespace GambitDefense.Common
 
         private void Update()
         {
+            float before = stride;
             stride += Time.deltaTime * 9f * Walk;
             gestureAge += Time.deltaTime;
+            look = Mathf.MoveTowards(look, Time.time < lookUntil ? 1f : 0f, Time.deltaTime * 5f);
+            lean = Mathf.MoveTowards(lean, LeansIn ? 1f : 0f, Time.deltaTime * 1.5f);
+
+            // The feet pass each other in the air and land half a swing later.
+            if (Mathf.Floor(stride / Mathf.PI + 0.5f) > Mathf.Floor(before / Mathf.PI + 0.5f))
+            {
+                Stepped?.Invoke();
+            }
 
             if (Time.time < nextPicture)
             {
@@ -88,11 +118,12 @@ namespace GambitDefense.Common
             float waddle = Mathf.Cos(stride) * 6f * Walk;
             float bob = Mathf.Sin(time * 2.2f) * 0.006f + Mathf.Abs(Mathf.Cos(stride)) * 0.05f * Walk;
             body.localPosition = bodyPosition + Vector3.up * bob;
-            body.localRotation = bodyRotation * Quaternion.Euler(5f * Walk, 0f, waddle);
+            body.localRotation = bodyRotation * Quaternion.Euler(5f * Walk + LeanAngle * lean, 0f, waddle);
 
             float pitch = Mathf.Sin(time * 0.7f) * 3f;
             float yaw = Mathf.Sin(time * 0.43f) * 9f * (1f - Walk);
             float reach = 0f;
+            TurnToLookPoint(ref pitch, ref yaw);
 
             if (gesture != Gesture.None)
             {
@@ -135,6 +166,21 @@ namespace GambitDefense.Common
             }
 
             eyes.localScale = new Vector3(1f, Time.time >= nextBlink ? 0.1f : 1f, 1f);
+        }
+
+        private void TurnToLookPoint(ref float pitch, ref float yaw)
+        {
+            if (look <= 0f)
+            {
+                return;
+            }
+
+            Vector3 direction = Quaternion.Inverse(head.parent.rotation * headRotation) * (lookPoint - head.position);
+            float aside = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            float down = -Mathf.Atan2(direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg;
+            yaw = Mathf.Lerp(yaw, Mathf.Clamp(aside, -LongestLookAside, LongestLookAside), look);
+            // The whole face still has to be seen, so the head only drops part of the way.
+            pitch = Mathf.Lerp(pitch, Mathf.Clamp(down * 0.45f, -15f, 20f), look);
         }
 
         private void Play(Gesture next)

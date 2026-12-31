@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fb7ffcf9e0424889ab97beb53b637c4, type: 3}
+  m_Name: Sounds
+  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SoundSet
+  move:
+    clips:
+    - {fileID: 8300000, guid: a502d5a625d4b422592bd17a74cc7483, type: 3}
+    - {fileID: 8300000, guid: 68457446dcb6b4efda76c834d0302d7e, type: 3}
+    - {fileID: 8300000, guid: 6f1a7c9472f3b46ef99f64c85ab420ea, type: 3}
+    volume: 0.45
+    pitchSpread: 0.08
+    shortestGap: 0.04
+  place:
+    clips:
+    - {fileID: 8300000, guid: 7a6f974b39d5248498f0d1f3542d6552, type: 3}
+    - {fileID: 8300000, guid: 4d5af9aee3bf941728405a206f9f0106, type: 3}
+    volume: 0.7
+    pitchSpread: 0.06
+    shortestGap: 0.03
+  topple:
+    clips:
+    - {fileID: 8300000, guid: 2fd04e08b266d41c880ffc0aaac8054e, type: 3}
+    - {fileID: 8300000, guid: d0ca829dc24224ee4b1f779fcc13c12d, type: 3}
+    - {fileID: 8300000, guid: 8f5c78c99a8984042a040004ddf03591, type: 3}
+    volume: 0.6
+    pitchSpread: 0.08
+    shortestGap: 0.06
+  shot:
+    clips:
+    - {fileID: 8300000, guid: cc90d43a6ebdb4a6ca1b63feb810c5df, type: 3}
+    - {fileID: 8300000, guid: 6745e0d149b494d3dbb2437f5f5dc307, type: 3}
+    - {fileID: 8300000, guid: c401f7c17b03d43f288327350d73f757, type: 3}
+    volume: 0.3
+    pitchSpread: 0.1
+    shortestGap: 0.06
+  bomb:
+    clips:
+    - {fileID: 8300000, guid: 5b25b5825efd844139e5d40d94c2f35e, type: 3}
+    volume: 0.6
+    pitchSpread: 0.08
+    shortestGap: 0.08
+  stomp:
+    clips:
+    - {fileID: 8300000, guid: 2734529479df046de84e74ad141b336f, type: 3}
+    volume: 0.65
+    pitchSpread: 0.08
+    shortestGap: 0.08
+  line:
+    clips:
+    - {fileID: 8300000, guid: dc579f5324d514fa9a9aec0091e42b25, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+    shortestGap: 0.08
+  promote:
+    clips:
+    - {fileID: 8300000, guid: fc2b858e16e4d4bda84ad1c2a9404423, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+    shortestGap: 0.2
+  tick:
+    clips:
+    - {fileID: 8300000, guid: 83dc40ef541ae4ec197ee1ff9107de99, type: 3}
+    volume: 0.22
+    pitchSpread: 0.01
+    shortestGap: 0
+  press:
+    clips:
+    - {fileID: 8300000, guid: a07582ba88da0461699b3b827eadedf1, type: 3}
+    volume: 0.7
+    pitchSpread: 0.03
+    shortestGap: 0
+  wave:
+    clips:
+    - {fileID: 8300000, guid: c94138144d722411296967e654b376bf, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+    shortestGap: 0
+  boss:
+    clips:
+    - {fileID: 8300000, guid: 265c4900290ee465b8e469ef8e5f2266, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+    shortestGap: 0.5
+  check:
+    clips:
+    - {fileID: 8300000, guid: 33a40c2d4429443f6bc71d9c39af8a12, type: 3}
+    volume: 0.9
+    pitchSpread: 0
+    shortestGap: 0.1
+  freeze:
+    clips:
+    - {fileID: 8300000, guid: 6745ec2474f664b9595af7c907d956ba, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+    shortestGap: 0
+  buy:
+    clips:
+    - {fileID: 8300000, guid: e0ac5a41d55b5434792e0745d28dd16d, type: 3}
+    volume: 0.45
+    pitchSpread: 0.03
+    shortestGap: 0
+  refuse:
+    clips:
+    - {fileID: 8300000, guid: e62c2eca094c046e799fa96da2c67710, type: 3}
+    volume: 0.6
+    pitchSpread: 0.03
+    shortestGap: 0.1
+  won:
+    clips:
+    - {fileID: 8300000, guid: 855e75e4936784e96b1b59aa45dfe62a, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+    shortestGap: 0
+  lost:
+    clips:
+    - {fileID: 8300000, guid: 97ee1d53deeb145ee863cf015f662ce9, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+    shortestGap: 0
+  murmur:
+    clips:
+    - {fileID: 8300000, guid: 16f829d7f23b04a2e86573cd2b2595d8, type: 3}
+    - {fileID: 8300000, guid: cdadeb82de2fa4c2883e889f2ec884cc, type: 3}
+    - {fileID: 8300000, guid: 490342a20725844e79b34ca4ed19b161, type: 3}
+    - {fileID: 8300000, guid: 8cf5b5517380346b0858134e3b856e03, type: 3}
+    - {fileID: 8300000, guid: 63586dcc5a1fc41a7a29eaa97296d86d, type: 3}
+    volume: 0.42
+    pitchSpread: 0.09
+    shortestGap: 0
+  step:
+    clips:
+    - {fileID: 8300000, guid: 4255c3a38682948a48b2047b267aea4b, type: 3}
+    - {fileID: 8300000, guid: f175ac5c9579747f3bab47b4ac7aa75d, type: 3}
+    volume: 0.35
+    pitchSpread: 0.1
+    shortestGap: 0.1

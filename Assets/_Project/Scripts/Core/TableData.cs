@@ -62,6 +62,8 @@ namespace GambitDefense.Core
         [Tooltip("The person sitting on the other side of the board. Swap this prefab for a finished model later.")]
         public GameObject opponentPrefab;
         public OpponentLines lines = new OpponentLines();
+        [Tooltip("1 is a middling voice, higher is squeakier.")]
+        [Range(0.3f, 2f)] public float voicePitch = 1f;
         [Tooltip("What lies next to the board on this opponent's side.")]
         public GameObject things;
         public MatchMood mood = new MatchMood();

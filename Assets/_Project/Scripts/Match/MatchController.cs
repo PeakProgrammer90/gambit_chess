@@ -17,6 +17,7 @@ namespace GambitDefense.Match
         [SerializeField] private OpponentSeat opponent;
         [SerializeField] private TableMood mood;
         [SerializeField] private ChessClock clock;
+        [SerializeField] private MatchSounds sounds;
         [SerializeField] private MatchHud hud;
 
         private bool paused;
@@ -30,6 +31,7 @@ namespace GambitDefense.Match
             opponent.Seat(table);
             mood.Apply(table);
             opponent.Said += hud.Say;
+            opponent.Said += line => sounds.Speak(line, table.voicePitch);
             hud.Setup(table);
             hud.ShopClicked += piece => Hand.ToggleShopPiece(piece);
             hud.StartClicked += StartWave;
@@ -81,7 +83,8 @@ namespace GambitDefense.Match
             Hand.Refused += hud.ShowMessage;
             marks.Bind(Match);
             hud.Bind(Match, units, boardCamera.View);
-            opponent.Bind(Match);
+            opponent.Bind(Match, board);
+            sounds.Bind(Match, Hand);
             // The views come last: they forget a removed piece whose position the others still want to know.
             units.Bind(Match);
             SetPaused(false);

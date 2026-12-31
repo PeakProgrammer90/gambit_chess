@@ -142,7 +142,7 @@ HIP = 12.0
 
 def player_body(s):
     front, back = cut(PLAYER_FRONT, 4, 8, 11, 13, {"l": "b"}), cut(PLAYER_BACK, 4, 8, 11, 13, {"l": "b", "h": "b"})
-    s.block([(11.4, -4.9, 4.9, -3.1, 3.0), (13, -5.2, 5.2, -3.6, 3.4), (19.5, -5.5, 5.5, -3.9, 3.5), (22.8, -5.7, 5.7, -3.4, 3.2), (24.2, -4.0, 4.0, -2.3, 2.5)],
+    s.block([(11.4, -4.9, 4.9, -3.1, 3.0), (13, -5.2, 5.2, -3.6, 3.4), (19.5, -5.5, 5.5, -3.9, 3.5), (22.3, -5.7, 5.7, -3.6, 3.4), (23.5, -5.0, 5.0, -3.0, 2.9), (24.3, -3.6, 3.6, -2.1, 2.3)],
             s.paint(front, back, side=["bbbBbbb"] * 13, top="B", bottom="B", x0=-5.5, z1=24, y0=-3.5), 1.5)
     s.block([(9.6, -5.4, 5.4, -2.6, 2.6), (12.2, -5.2, 5.2, -2.8, 2.8)], s.paint(fill="l", bottom="n"), 1.2)
     # A frayed hem and creases that are cut like the rest of the print.
@@ -158,7 +158,7 @@ def player_body(s):
 
 
 def player_head(s, eyes):
-    face = ["hhhhhhhhh", "hhshssshh", "hssssssss", "hsssssssh", "hsssssssh", "hhsssssHh", "ssssssssss"]
+    face = ["hhhhhhhhh", "hhshssshh", "hssssssss", "hsssssssh", "hsssssssh", "hsssssssh", "ssssssssss"]
     side = ["hhhhhhhhh", "hhhhhsssh", "hhhhsssss", "hhhssssss", "hhhssssss", "hhsssssss", "hhhhsssss"]
     s.block([(23.4, -2.3, 2.3, -3.7, 2.4), (24.6, -3.1, 3.1, -4.5, 3.2), (27, -3.6, 3.6, -4.6, 3.6), (30, -3.7, 3.7, -4.4, 3.8)],
             s.paint(face, ["hhhhhhhhh"] * 7, side=side, bottom="t", fill="h", x0=-4.5, z1=30, y0=-4.6), 1.25)
@@ -172,7 +172,7 @@ def player_head(s, eyes):
     eyes.plate([(-.9, 24.75), (1.0, 24.95), (.9, 24.55), (-.9, 24.35)], -4.75, .9, "k")
 
     # Hair: a heavy cap, a mop at the back and ragged strands exactly where the sprite has them.
-    s.block([(28.2, -4.9, 4.9, -4.3, 4.7), (29.6, -5.6, 5.6, -5.0, 5.3), (31, -5.3, 5.3, -4.5, 5.0), (32, -3.9, 4.1, -2.8, 3.7)], s.paint(fill="h", bottom="H"), 1.8)
+    s.block([(28.2, -4.8, 4.8, -4.3, 4.7), (29.4, -5.5, 5.5, -4.9, 5.2), (30.6, -5.3, 5.3, -4.6, 5.0), (31.6, -4.4, 4.5, -3.6, 4.2), (32.4, -2.7, 2.9, -1.9, 2.6)], s.paint(fill="h", bottom="H"), 2.3)
     s.block([(22.4, -3.1, 3.1, 2.6, 4.2), (24, -3.9, 3.9, 2.0, 4.9), (28.6, -4.9, 4.9, .6, 5.1)], s.paint(fill="h", bottom="H"), 1.2)
     locks = {-1: ["hh", "hh", "hH", "HH", "HH"], 1: ["hh", "hh", "Hh", "HH", "HH"]}
     for side in (-1, 1):
@@ -225,7 +225,7 @@ def arm(s, look, side, seated):
     paint = s.paint(front, side=s_view, top=light, bottom=dark, fill=outer, x0=x - 2, z1=z + .6, y0=-2)
     mid, wrist = z - 4.6, z - 9.4
     start = s.mark()
-    s.block([(mid - .5, x - w * .95, x + w * .95, -d * .95, d * .95), (z - 1.2, x - w, x + w, -d, d), (z + .6, x - w * .75 - side * .6, x + w * .75 - side * .6, -d * .7, d * .7)], paint, .8)
+    s.block([(mid - .5, x - w * .95, x + w * .95, -d * .95, d * .95), (z - 1.6, x - w, x + w, -d, d), (z - .3, x - w * .9 - side * .2, x + w * .9 - side * .2, -d * .88, d * .88), (z + .7, x - w * .55 - side * .6, x + w * .55 - side * .6, -d * .5, d * .5)], paint, .8)
     if seated:
         elbow, reach = Vector((x + side * 1.6, -3.6, TABLE - SEATED)), look.get("reach", 1.0)
         hand = Vector((side * (2.6 if side > 0 else 4.2) * reach, -9.6, TABLE - SEATED))

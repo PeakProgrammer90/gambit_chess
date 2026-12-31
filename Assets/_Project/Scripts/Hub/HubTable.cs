@@ -60,8 +60,10 @@ namespace GambitDefense.Hub
             seatedPlayer.SetActive(false);
         }
 
-        public void Greet()
+        public void Greet(Transform visitor)
         {
+            opponent.LookAt(visitor.position + Vector3.up * 1.4f, 3f);
+
             if (State == TableState.Locked)
             {
                 opponent.ShakeHead();

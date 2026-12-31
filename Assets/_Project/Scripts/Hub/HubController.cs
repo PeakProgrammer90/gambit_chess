@@ -17,6 +17,7 @@ namespace GambitDefense.Hub
         [SerializeField] private HubCamera hubCamera;
         [SerializeField] private Camera view;
         [SerializeField] private HubHud hud;
+        [SerializeField] private HubSounds sounds;
         [SerializeField] private float talkDistance = 1.7f;
 
         private HubTable near;
@@ -62,7 +63,8 @@ namespace GambitDefense.Hub
 
             if (near != null)
             {
-                near.Greet();
+                near.Greet(player.transform);
+                sounds.Speak(near);
                 hud.ShowTalk(near, input.InteractKey);
             }
             else
@@ -88,6 +90,7 @@ namespace GambitDefense.Hub
             hud.HideSigns();
             player.gameObject.SetActive(false);
             near.SitDown();
+            sounds.SitDown();
             hubCamera.GlideTo(near.SeatView);
 
             try

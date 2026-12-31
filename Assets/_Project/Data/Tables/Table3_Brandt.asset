@@ -42,6 +42,7 @@ MonoBehaviour:
     - Class dismissed.
     lost:
     - I will have to write a tenth volume.
+  voicePitch: 0.78
   things: {fileID: 919132149155446097, guid: 1650d677c4b5b42888950b93957bfaf9, type: 3}
   mood:
     paper: {r: 0.8784314, g: 0.7529412, b: 0.47843128, a: 0.8}
