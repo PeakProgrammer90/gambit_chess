@@ -101,7 +101,7 @@ These replace the colour, piece and player points above.
 - [x] The chess clock starts the wave. During a wave its left face fills up until your own move is ready
 - [x] End of a match, pause, title and settings in bare ink: bone-coloured words on black without boxes. At the end of a match the opponent's face looks at you out of the dark
 - [x] Narrow screens like a MacBook's show the same from left to right as 16:9, and more of the room above and below
-- [ ] The cabin still has the old scratched board for spoken lines
+- [x] Spoken lines in the cabin stand in cut darkness, and the key stands next to the chair or door it is for
 
 ## Doors, lines and the Child Prodigy (2027-01-01)
 
