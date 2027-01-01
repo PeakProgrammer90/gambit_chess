@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
 
 namespace GambitDefense.Match
 {
@@ -29,33 +28,38 @@ namespace GambitDefense.Match
         [SerializeField] private Material frame;
         [SerializeField] private Material dot;
 
+        /// <summary>The marks of this frame come first, the rest are left over from busier ones and hidden.</summary>
         private readonly List<MeshRenderer> marks = new List<MeshRenderer>();
         private readonly List<Flash> flashes = new List<Flash>();
-        private ObjectPool<MeshRenderer> pool;
         private MaterialPropertyBlock block;
+        private int used;
 
         private void Awake()
         {
             block = new MaterialPropertyBlock();
-            pool = new ObjectPool<MeshRenderer>(CreateQuad, quad => quad.gameObject.SetActive(true), quad => quad.gameObject.SetActive(false));
         }
 
         public void Begin()
         {
-            marks.ForEach(pool.Release);
-            marks.Clear();
+            used = 0;
         }
 
         public void Mark(Vector2Int cell, Color color, MarkShape shape = MarkShape.Fill, float size = 0.94f)
         {
-            MeshRenderer quad = pool.Get();
+            if (used == marks.Count)
+            {
+                marks.Add(CreateQuad());
+            }
+
+            MeshRenderer quad = marks[used];
+            quad.enabled = true;
             quad.sharedMaterial = shape == MarkShape.Fill ? fill : shape == MarkShape.Frame ? frame : dot;
             // Later marks lie slightly higher, so overlapping colours never flicker.
-            quad.transform.position = board.GetPosition(cell) + Vector3.up * (0.02f + marks.Count * 0.0003f);
+            quad.transform.position = board.GetPosition(cell) + Vector3.up * (0.02f + used * 0.0003f);
             quad.transform.localScale = new Vector3(size, size, 1f);
             block.SetColor(BaseColor, color);
             quad.SetPropertyBlock(block);
-            marks.Add(quad);
+            used++;
         }
 
         public void AddFlash(Vector2Int cell, Color color)
@@ -78,6 +82,11 @@ namespace GambitDefense.Match
 
                 flashes[i] = flash;
                 Mark(flash.Cell, flash.Color, MarkShape.Fill, 0.94f * (1f - flash.Age / FlashLength));
+            }
+
+            for (int i = used; i < marks.Count; i++)
+            {
+                marks[i].enabled = false;
             }
         }
 

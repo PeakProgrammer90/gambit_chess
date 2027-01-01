@@ -17,6 +17,8 @@ namespace GambitDefense.Match
         private const int RoomyRows = 4;
         private const int LongName = 14;
         private const int LongestName = 18;
+        /// <summary>How many frames the sheet is drawn after a change. New letters may take a moment to arrive.</summary>
+        private const int DrawnFrames = 5;
 
         private VisualElement root;
         private Label wave;
@@ -28,12 +30,15 @@ namespace GambitDefense.Match
         private Label tagName;
         private Label tagText;
         private Label tagFoot;
+        private PanelSettings sheet;
+        private int framesToDraw;
 
         private void OnEnable()
         {
             UIDocument document = GetComponent<UIDocument>();
             // To Unity the sheet lies over the whole screen, and it would take the clicks meant for the buttons of the match.
-            document.panelSettings.SetScreenToPanelSpaceFunction(_ => new Vector2(float.NaN, float.NaN));
+            sheet = document.panelSettings;
+            sheet.SetScreenToPanelSpaceFunction(_ => new Vector2(float.NaN, float.NaN));
             root = document.rootVisualElement;
             wave = root.Q<Label>("wave");
             waveCount = root.Q<Label>("waveCount");
@@ -44,6 +49,35 @@ namespace GambitDefense.Match
             tagName = root.Q<Label>("tagName");
             tagText = root.Q<Label>("tagText");
             tagFoot = root.Q<Label>("tagFoot");
+            Redraw();
+        }
+
+        // The settings are a file of the project, which has to stay as it is.
+        private void OnDisable() => SetDrawn(true);
+
+        private void LateUpdate()
+        {
+            if (framesToDraw > 0 && --framesToDraw == 0)
+            {
+                SetDrawn(false);
+            }
+        }
+
+        /// <summary>
+        /// The sheet is larger than the screen and rarely changes, but Unity would draw it in every frame.
+        /// So it is only drawn after a change. In between, the panel is empty and leaves the texture alone.
+        /// </summary>
+        private void Redraw()
+        {
+            framesToDraw = DrawnFrames;
+            SetDrawn(true);
+        }
+
+        private void SetDrawn(bool isDrawn)
+        {
+            root.style.display = isDrawn ? DisplayStyle.Flex : DisplayStyle.None;
+            sheet.clearColor = isDrawn;
+            sheet.clearDepthStencil = isDrawn;
         }
 
         public void ShowPrices(IReadOnlyList<TowerData> shop)
@@ -54,9 +88,15 @@ namespace GambitDefense.Match
             {
                 prices[i].text = i < shop.Count ? shop[i].cost.ToString() : string.Empty;
             }
+
+            Redraw();
         }
 
-        public void ShowMaterial(int amount) => material.text = amount.ToString();
+        public void ShowMaterial(int amount)
+        {
+            material.text = amount.ToString();
+            Redraw();
+        }
 
         /// <summary>Draws the enemies of the next or current wave, one line for each kind.</summary>
         public void ShowWave(MatchSimulation match)
@@ -72,6 +112,7 @@ namespace GambitDefense.Match
             }
 
             army.EnableInClassList("crowded", army.childCount > RoomyRows);
+            Redraw();
         }
 
         public void ShowTag(string title, string text, string foot, bool isEnemy)
@@ -82,6 +123,7 @@ namespace GambitDefense.Match
             tagName.EnableInClassList("long", title.Length > LongName);
             tagName.EnableInClassList("longest", title.Length > LongestName);
             paper.EnableInClassList("enemy", isEnemy);
+            Redraw();
         }
 
         private static VisualElement CreateRow(EnemyData enemy, int count)

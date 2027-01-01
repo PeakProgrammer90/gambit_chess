@@ -18,9 +18,13 @@ namespace GambitDefense.Match
         [Tooltip("How far right of the middle the face is, as a part of the picture's width.")]
         [SerializeField] private float side = 0.3f;
 
+        /// <summary>People move in single pictures, so more of them would only cost time. The same as in PersonView.</summary>
+        private const float PicturesPerSecond = 12f;
+
         private readonly List<Light> roomLights = new List<Light>();
         private OpponentSeat shown;
         private int roomMask;
+        private float nextPicture;
 
         public Texture Picture => view.targetTexture;
 
@@ -57,7 +61,7 @@ namespace GambitDefense.Match
             roomMask = room.cullingMask;
             room.cullingMask = 0;
             lamp.enabled = true;
-            view.enabled = true;
+            nextPicture = 0f;
         }
 
         public void Hide()
@@ -78,8 +82,16 @@ namespace GambitDefense.Match
 
         private void LateUpdate()
         {
-            if (shown != null)
+            if (shown == null)
             {
+                return;
+            }
+
+            view.enabled = Time.unscaledTime >= nextPicture;
+
+            if (view.enabled)
+            {
+                nextPicture = Time.unscaledTime + 1f / PicturesPerSecond;
                 shown.Face(view, direction, margin);
             }
         }

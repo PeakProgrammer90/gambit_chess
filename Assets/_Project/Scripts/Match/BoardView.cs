@@ -88,7 +88,10 @@ namespace GambitDefense.Match
             // Turning the tiles varies the wood grain, so no two neighbours look the same.
             tile.transform.localRotation = Quaternion.Euler(0f, (column * 7 + row * 3) % 4 * 90f, 0f);
             tile.AddComponent<MeshFilter>().sharedMesh = tileMesh;
-            tile.AddComponent<MeshRenderer>().sharedMaterial = (column + row) % 2 == 0 ? darkTile : lightTile;
+            MeshRenderer wood = tile.AddComponent<MeshRenderer>();
+            wood.sharedMaterial = (column + row) % 2 == 0 ? darkTile : lightTile;
+            // The tiles lie flush in their frame. Nobody would see their shadows, but all of them would be drawn.
+            wood.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         private void AddCube(string cubeName, Vector3 position, Vector3 size, Material material)
