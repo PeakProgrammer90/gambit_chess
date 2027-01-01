@@ -178,8 +178,8 @@ def pines(root, rnd):
             ring = [(z - rnd.uniform(.05, .30) * (k % 2), r * (rnd.uniform(.86, 1.08) if k % 2 else .74)) for k in range(18)]
             tip = Vector((rnd.uniform(-.06, .06), rnd.uniform(-.06, .06), z + 1.15))
             for ink, lift, wide in ((BLACK, 0, 1), (SNOW, .06, .80)):
-                verts = [place((math.cos(math.tau * k / 18) * b * wide, math.sin(math.tau * k / 18) * b * wide, a + lift + (1 - wide) * 1.05)) for k, (a, b) in enumerate(ring)] + [place(tip + Vector((0, 0, lift)))]
-                s.add(verts, [(k, (k + 1) % 18, 18) for k in range(18)] + [tuple(range(18))[::-1]], ink)
+                verts = [place((math.cos(math.tau * k / 18) * b * wide, math.sin(math.tau * k / 18) * b * wide, a + lift + (1 - wide) * 1.05)) for k, (a, b) in enumerate(ring)] + [place(tip + Vector((0, 0, lift))), place((0, 0, z + lift + .15))]
+                s.add(verts, [(k, (k + 1) % 18, 18) for k in range(18)] + [((k + 1) % 18, k, 19) for k in range(18)], ink)
     s.finish("Pines_Mesh", parent=root, rough=.04, grain=1.5)
 
 
