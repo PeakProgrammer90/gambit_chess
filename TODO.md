@@ -127,4 +127,4 @@ These replace the colour, piece and player points above.
 - [x] The writing on the table is drawn only after it changes, so every new text in `TableTexts` has to call `Redraw`
 - [x] The frame rate follows the screen (`vSyncCount` in the quality settings). Before, the game drew as many frames as it could
 - [ ] Try the game on a real low-end Windows laptop. Everything outside this Mac is an estimate
-- [x] "Sharpness" in the settings: the 3D picture is drawn with 75%, 50% or 25% of the pixels and stretched to the window, never with fewer than 720 lines. Writing over the picture stays sharp. 50% at 1920x1080 takes about 43% less time per frame. To adjust: `Steps` and `FewestLines` in `PictureDetail`
+- [x] "Sharpness" in the settings: the 3D picture is drawn with fewer pixels and stretched to the window, in steps of 5%, never with fewer than 720 lines. Writing over the picture stays sharp. 50% at 1920x1080 takes about 43% less time per frame. To adjust: `Step` and `FewestLines` in `PictureDetail`

@@ -13,7 +13,8 @@
 .choice { margin: 0 40px 0 0; padding: 0 4px 6px 4px; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); font-size: 52px; color: var(--off); }
 .choice:hover { background-color: rgba(0, 0, 0, 0); color: var(--bone); }
 .choice.chosen { color: var(--bright); }
-#sharpness .choice { font-size: 46px; margin-right: 18px; padding-bottom: 0; }
+.sharpness-share { font-size: 46px; padding-left: 4px; color: var(--bright); }
+#sharpness { margin-right: 20px; }
 .sharpness-note { font-size: 28px; padding-left: 4px; }
 .start-over { font-size: 62px; width: 290px; align-self: center; background-size: 210px 12px; color: var(--bone); }
 .note { font-size: 32px; width: 340px; color: var(--faded); }

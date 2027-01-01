@@ -23,6 +23,8 @@ namespace GambitDefense.Menu
         private Button fullscreenOn;
         private Button fullscreenOff;
         private VisualElement sharpness;
+        private InkStrokes sharpnessStrokes;
+        private Label sharpnessShare;
         private Label sharpnessNote;
         private Button startOver;
         private Label startOverNote;
@@ -47,6 +49,8 @@ namespace GambitDefense.Menu
             fullscreenOff = root.Q<Button>("fullscreenOff");
             fullscreenOff.clicked += () => SetFullscreen(false);
             sharpness = root.Q("sharpness");
+            sharpnessStrokes = new InkStrokes(sharpness, SetSharpness);
+            sharpnessShare = root.Q<Label>("sharpnessShare");
             sharpnessNote = root.Q<Label>("sharpnessNote");
             startOver = root.Q<Button>("startOver");
             startOver.clicked += OnStartOver;
@@ -115,39 +119,23 @@ namespace GambitDefense.Menu
             }
         }
 
+        /// <param name="place">0 is the lowest sharpness this window allows, 1 is every pixel.</param>
+        private void SetSharpness(float place)
+        {
+            PictureDetail.Share = Mathf.Lerp(PictureDetail.GetLowest(shownHeight), 1f, place);
+            ShowSharpness();
+        }
+
         private void ShowSharpness()
         {
             shownHeight = Screen.height;
-            sharpness.Clear();
-
-            foreach (float step in PictureDetail.Steps)
-            {
-                if (PictureDetail.IsEnough(step, shownHeight))
-                {
-                    Button choice = new Button(() => SetSharpness(step)) { text = $"{step * 100f:0}%", focusable = false, userData = step };
-                    choice.AddToClassList("choice");
-                    sharpness.Add(choice);
-                }
-            }
-
-            sharpnessNote.text = sharpness.childCount > 1 ? "Less is faster, but blurry." : "This window is too small for less.";
-            MarkSharpness();
-        }
-
-        private void SetSharpness(float share)
-        {
-            PictureDetail.Share = share;
-            MarkSharpness();
-        }
-
-        private void MarkSharpness()
-        {
+            float lowest = PictureDetail.GetLowest(shownHeight);
             float share = PictureDetail.GetShare(shownHeight);
-
-            foreach (VisualElement choice in sharpness.Children())
-            {
-                choice.EnableInClassList(Chosen, (float)choice.userData == share);
-            }
+            bool hasChoice = lowest < 1f;
+            sharpness.EnableInClassList("hidden", !hasChoice);
+            sharpnessStrokes.Show(Mathf.InverseLerp(lowest, 1f, share));
+            sharpnessShare.text = $"{share * 100f:0}%";
+            sharpnessNote.text = hasChoice ? "Less is faster, but blurry." : "No lower in this window.";
         }
 
         private void OnStartOver()

@@ -14,40 +14,32 @@ namespace GambitDefense.Rendering
         /// <summary>With fewer lines than this, the writing on the table is hard to read.</summary>
         private const float FewestLines = 720f;
 
-        /// <summary>Shares of all pixels, from every pixel down to the fewest.</summary>
-        public static readonly float[] Steps = { 1f, 0.75f, 0.5f, 0.25f };
+        /// <summary>The player changes the share of pixels in steps of this size.</summary>
+        private const float Step = 0.05f;
 
         private static float share = 1f;
 
-        /// <summary>The step the player has chosen. Small windows may not go down that far, see <see cref="GetShare"/>.</summary>
+        /// <summary>The share of all pixels the player has chosen. Small windows may not go down that far, see <see cref="GetShare"/>.</summary>
         public static float Share
         {
             get => share;
             set
             {
-                share = value;
-                PlayerPrefs.SetFloat(DetailKey, value);
+                share = Mathf.Clamp01(Mathf.Round(value / Step) * Step);
+                PlayerPrefs.SetFloat(DetailKey, share);
             }
         }
 
-        /// <summary>Whether a picture of this height still has enough lines at this step.</summary>
-        public static bool IsEnough(float step, int height) => step >= 1f || height * Mathf.Sqrt(step) >= FewestLines;
+        /// <summary>The smallest share that still leaves a picture of this height enough lines. 1 if it has none to spare.</summary>
+        public static float GetLowest(int height)
+        {
+            float side = FewestLines / Mathf.Max(height, 1);
+            // A little less, so that a share which fits exactly is not rounded up.
+            return Mathf.Min(1f, Mathf.Ceil(side * side / Step - 0.001f) * Step);
+        }
 
         /// <summary>The share of pixels that is drawn of a picture of this height.</summary>
-        public static float GetShare(int height)
-        {
-            float chosen = 1f;
-
-            foreach (float step in Steps)
-            {
-                if (step >= share - 0.001f && IsEnough(step, height))
-                {
-                    chosen = step;
-                }
-            }
-
-            return chosen;
-        }
+        public static float GetShare(int height) => Mathf.Max(share, GetLowest(height));
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Start()
