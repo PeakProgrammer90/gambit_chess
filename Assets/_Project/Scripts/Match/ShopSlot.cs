@@ -1,3 +1,4 @@
+using GambitDefense.Common;
 using GambitDefense.Core;
 using UnityEngine;
 
@@ -54,6 +55,7 @@ namespace GambitDefense.Match
             modelRotation = Quaternion.Euler(0f, piece.turn, 0f) * model.localRotation;
             model.localRotation = modelRotation;
             isBright = true;
+            SteadyInk.Hold(model);
 
             foreach (Collider part in model.GetComponentsInChildren<Collider>())
             {
@@ -91,6 +93,7 @@ namespace GambitDefense.Match
             foreach (Renderer part in model.GetComponentsInChildren<Renderer>())
             {
                 Color color = part.sharedMaterial.GetColor(BaseColor) * (isBright ? 1f : Dimmed);
+                part.GetPropertyBlock(block);
                 block.SetColor(BaseColor, color);
                 part.SetPropertyBlock(block);
             }

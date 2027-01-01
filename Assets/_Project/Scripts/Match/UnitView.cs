@@ -1,3 +1,4 @@
+using GambitDefense.Common;
 using GambitDefense.Core;
 using UnityEngine;
 
@@ -49,8 +50,9 @@ namespace GambitDefense.Match
             view.model.localScale *= data.scale;
             view.modelScale = view.model.localScale;
             view.model.localRotation = Quaternion.Euler(0f, data.turn, 0f) * view.model.localRotation;
-            view.model.localPosition = Vector3.up * DropHeight;
             view.AddFelt(theme.pieceBase, unit is Tower ? theme.ownBase : theme.enemyBase, BaseWidth * Mathf.Max(1f, data.scale / UsualScale));
+            SteadyInk.Hold(view);
+            view.model.localPosition = Vector3.up * DropHeight;
             return view;
         }
 

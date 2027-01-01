@@ -1,8 +1,9 @@
+using GambitDefense.Common;
 using UnityEngine;
 
 namespace GambitDefense.Match
 {
-    /// <summary>The paper with the description of a piece. A string ties it to the piece in the player's hand.</summary>
+    /// <summary>The paper with the description of a piece. A string ties it to the piece it describes.</summary>
     public sealed class PaperTag : MonoBehaviour
     {
         private const float DropTime = 0.13f;
@@ -23,6 +24,7 @@ namespace GambitDefense.Match
             place = transform.position;
             thread.useWorldSpace = true;
             thread.positionCount = points.Length;
+            SteadyInk.Hold(this);
         }
 
         /// <summary>Drops the tag onto the table, as far away from the player as the given point.</summary>
