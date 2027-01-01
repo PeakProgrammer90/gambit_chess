@@ -30,6 +30,12 @@ namespace GambitDefense.Common
 
         private void Update()
         {
+            // In the pause no time passes, and SmoothDamp would divide by it.
+            if (Time.deltaTime <= 0f)
+            {
+                return;
+            }
+
             shown = Mathf.SmoothDamp(shown, Target, ref speed, settleTime);
             Show();
         }

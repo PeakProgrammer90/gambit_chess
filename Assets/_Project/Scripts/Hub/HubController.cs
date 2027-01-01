@@ -48,6 +48,7 @@ namespace GambitDefense.Hub
         private int current;
         private HubPlace near;
         private bool isBusy;
+        private bool isPaused;
         private CancellationTokenSource entry;
 
         private HubRoom Room => rooms[current];
@@ -68,16 +69,21 @@ namespace GambitDefense.Hub
         {
             input.Interacted += OnInteracted;
             input.Pressed += SkipEntry;
+            input.PausePressed += OnPausePressed;
         }
 
         private void OnDisable()
         {
             input.Interacted -= OnInteracted;
             input.Pressed -= SkipEntry;
+            input.PausePressed -= OnPausePressed;
+            Time.timeScale = 1f;
         }
 
         private void Start()
         {
+            hud.Pause.Continued += () => SetPaused(false);
+            hud.Pause.Left += LeaveCabin;
             int played = SceneFlow.SelectedIndex;
 
             if (played >= 0 && played < rooms.Length)
@@ -150,7 +156,7 @@ namespace GambitDefense.Hub
 
         private void OnInteracted()
         {
-            if (isBusy || near == null || near.Action.Length == 0)
+            if (isBusy || isPaused || near == null || near.Action.Length == 0)
             {
                 return;
             }
@@ -163,6 +169,44 @@ namespace GambitDefense.Hub
             {
                 GoThrough(door);
             }
+        }
+
+        /// <summary>Only while the player walks around freely.</summary>
+        private void OnPausePressed()
+        {
+            if (hud.IsFading)
+            {
+                return;
+            }
+
+            if (isPaused)
+            {
+                hud.Pause.GoBack();
+            }
+            else if (!isBusy)
+            {
+                SetPaused(true);
+            }
+        }
+
+        /// <summary>Everybody stands still, and a line that is being spoken goes on afterwards.</summary>
+        private void SetPaused(bool value)
+        {
+            isPaused = value;
+            Time.timeScale = isPaused ? 0f : 1f;
+            sounds.HoldSpeech(isPaused);
+            hud.ShowPause(isPaused);
+        }
+
+        /// <summary>From the pause straight to the mountain, no matter how far the door is.</summary>
+        private void LeaveCabin()
+        {
+            BeBusy();
+            player.enabled = false;
+            player.Stand();
+            Time.timeScale = 1f;
+            SceneFlow.PrepareOutside();
+            hud.FadeOut(SceneFlow.GoOutside, LeaveFade);
         }
 
         private async void SitDown(HubTable table)

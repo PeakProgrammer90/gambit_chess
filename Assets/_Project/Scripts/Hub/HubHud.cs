@@ -17,6 +17,7 @@ namespace GambitDefense.Hub
         private const float UsualHeight = 1080f;
 
         private ScreenFade fade;
+        private VisualElement game;
         private VisualElement talk;
         private Label roomName;
         private Label speaker;
@@ -28,10 +29,14 @@ namespace GambitDefense.Hub
         private IVisualElementScheduledItem showName;
         private IVisualElementScheduledItem hideName;
 
+        public PauseMenu Pause { get; private set; }
+
         private void OnEnable()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             fade = new ScreenFade(root.Q("fade"));
+            game = root.Q("game");
+            Pause = new PauseMenu(root, "Go outside");
             roomName = root.Q<Label>("roomName");
             speaker = root.Q<Label>("speaker");
             line = root.Q<Label>("line");
@@ -92,8 +97,16 @@ namespace GambitDefense.Hub
 
         public void HideKeys() => keys.AddToClassList(Quiet);
 
+        /// <summary>The words of the room make way for the pause, and are the same again afterwards.</summary>
+        public void ShowPause(bool isPaused)
+        {
+            Pause.Show(isPaused);
+            game.EnableInClassList(Quiet, isPaused);
+        }
+
         /// <summary>True until the first part of the room can be seen.</summary>
         public bool IsDark => fade.IsDark;
+        public bool IsFading => fade.IsMoving;
 
         public void FadeIn(float seconds) => fade.In(seconds);
         public void FadeOut(Action finished, float seconds) => fade.Out(finished, seconds);

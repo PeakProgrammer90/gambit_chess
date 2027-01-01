@@ -20863,6 +20863,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubInput
   move: {fileID: -5102803767310753225, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   interact: {fileID: -4030942488831217453, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
+  pause: {fileID: -3512911291278384445, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
 --- !u!114 &1564293089
 MonoBehaviour:
   m_ObjectHideFlags: 0

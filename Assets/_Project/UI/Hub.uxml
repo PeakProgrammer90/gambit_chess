@@ -1,14 +1,18 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Common.uss" />
     <ui:Style src="Hub.uss" />
+    <ui:Template name="Pause" src="Pause.uxml" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:Label name="roomName" class="room-name quiet" picking-mode="Ignore" />
-        <ui:Label name="keys" text="WASD: walk" class="keys" picking-mode="Ignore" />
-        <ui:VisualElement name="talk" class="speech talk quiet" picking-mode="Ignore">
-            <ui:Label name="speaker" class="speaker" />
-            <ui:Label name="line" class="speech-text line" />
-            <ui:Label name="hint" class="hint" />
+        <ui:VisualElement name="game" class="cover fading" picking-mode="Ignore">
+            <ui:Label name="roomName" class="room-name quiet" picking-mode="Ignore" />
+            <ui:Label name="keys" text="WASD: walk    Esc: pause" class="keys" picking-mode="Ignore" />
+            <ui:VisualElement name="talk" class="speech talk quiet" picking-mode="Ignore">
+                <ui:Label name="speaker" class="speaker" />
+                <ui:Label name="line" class="speech-text line" />
+                <ui:Label name="hint" class="hint" />
+            </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Instance template="Pause" class="cover" picking-mode="Ignore" />
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

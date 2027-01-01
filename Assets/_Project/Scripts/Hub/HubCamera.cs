@@ -61,6 +61,12 @@ namespace GambitDefense.Hub
 
         private void LateUpdate()
         {
+            // In the pause no time passes, and SmoothDamp would divide by it.
+            if (Time.deltaTime <= 0f)
+            {
+                return;
+            }
+
             if (target == null)
             {
                 // Comes back to its usual speed slowly, or the camera would jerk as soon as the door is closed.

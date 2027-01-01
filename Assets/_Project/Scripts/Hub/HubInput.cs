@@ -10,6 +10,7 @@ namespace GambitDefense.Hub
     {
         [SerializeField] private InputActionReference move;
         [SerializeField] private InputActionReference interact;
+        [SerializeField] private InputActionReference pause;
 
         private IDisposable anyButton;
 
@@ -17,6 +18,7 @@ namespace GambitDefense.Hub
         public event Action Pressed;
 
         public event Action Interacted;
+        public event Action PausePressed;
 
         public Vector2 Move => Vector2.ClampMagnitude(move.action.ReadValue<Vector2>(), 1f);
 
@@ -26,6 +28,7 @@ namespace GambitDefense.Hub
         private void OnEnable()
         {
             interact.action.performed += OnInteract;
+            pause.action.performed += OnPause;
             move.action.actionMap.Enable();
             anyButton = InputSystem.onAnyButtonPress.Call(_ => Pressed?.Invoke());
         }
@@ -35,8 +38,10 @@ namespace GambitDefense.Hub
             anyButton.Dispose();
             move.action.actionMap.Disable();
             interact.action.performed -= OnInteract;
+            pause.action.performed -= OnPause;
         }
 
         private void OnInteract(InputAction.CallbackContext context) => Interacted?.Invoke();
+        private void OnPause(InputAction.CallbackContext context) => PausePressed?.Invoke();
     }
 }

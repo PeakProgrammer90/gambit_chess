@@ -14,6 +14,7 @@ namespace GambitDefense.Hub
         private void OnDisable() => walker.Stepped -= OnStepped;
 
         public void Speak(HubTable table) => player.Speak(table.Line, table.Table, sounds.voiceVolume);
+        public void HoldSpeech(bool isHeld) => player.HoldSpeech(isHeld);
         public void OpenDoor() => player.Play(sounds.doorOpen);
         public void Creak() => player.Play(sounds.doorAjar, 0.9f, 0.7f);
         public void CloseDoor() => player.Play(sounds.doorClose);
