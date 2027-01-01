@@ -15,7 +15,7 @@ namespace GambitDefense.Hub
         private const float AsidePace = 0.45f;
         private const float EntryPace = 0.5f;
         /// <summary>How long the open door stays empty when the player comes in from outside, counted from the black screen.</summary>
-        private const float EmptyDoorLength = 2.3f;
+        private const float EmptyDoorLength = 1.9f;
         private const float EntryFade = 0.9f;
         private const float LeaveFade = 0.7f;
         private const float UsualFade = 0.4f;
