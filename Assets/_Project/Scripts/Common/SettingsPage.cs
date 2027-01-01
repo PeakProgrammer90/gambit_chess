@@ -48,7 +48,6 @@ namespace YourMoveStranger.Common
             AddFrameRate("frames60", 60);
             AddFrameRate("framesScreen", FrameRate.MatchScreen);
             AddFrameRate("framesUnlimited", FrameRate.Unlimited);
-            page.Q("framesUnlimited").EnableInClassList(Hidden, !FrameRate.CanBeUnlimited);
             resolution = page.Q("resolution");
             resolutionStrokes = new InkStrokes(resolution, SetResolution);
             resolutionShare = page.Q<Label>("resolutionShare");
