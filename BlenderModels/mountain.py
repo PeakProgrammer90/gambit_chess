@@ -9,14 +9,17 @@ import random
 import bmesh
 import bpy
 from mathutils import Vector, noise
+from mathutils.bvhtree import BVHTree
 
-from carving import BLACK, GLOW, PLANK, SHADE, SNOW, WOOD, Carving, old_piece
+from carving import BLACK, GLOW, PLANK, SHADE, SNOW, WOOD, Carving
 from shapes import TEX, group
 from textures import Canvas
 
 MOUNTAIN = []
 TOP = 4.0  # how far the summit is level around the middle of the cabin
 MIDDLE = Vector((0, 2.3))
+PATH = 1.45  # how wide the level ground on each side of the steps is
+SHOULDER = 3.6  # and how far from there to the steep rock
 
 
 def made(build):
@@ -28,8 +31,8 @@ def made(build):
     return build
 
 
-def ground(x, y):
-    """Height of the snow. It falls steeply on all sides, except for a path towards the camera."""
+def wild(x, y):
+    """Height of the snow without the path. It falls steeply on all sides, except towards the camera."""
     p = Vector((x, y)) - MIDDLE
     r, a = p.length, math.atan2(p.x, -p.y)  # 0 points to the camera
     ridge = .5 + .5 * math.cos(a * 5 + 1.3 + .05 * r) + .6 * noise.noise((math.cos(a) * 2.2, math.sin(a) * 2.2, r * .05))
@@ -39,6 +42,17 @@ def ground(x, y):
     fall = max(0, r - TOP)
     out = -steep * fall * min(1, .35 + fall / 7)
     return out + min(1, fall / 4) * (2.3 * noise.noise((x * .16, y * .16, 4)) * (1 - .7 * path) + .75 * (1 - .8 * path) * noise.noise((x * .6, y * .6, 9))) + .05 * noise.noise((x, y, 2))
+
+
+def ground(x, y):
+    """Height of the snow. The path lies on a broad back of the mountain, so there is ground next to the steps."""
+    if y > MIDDLE.y:
+        return wild(x, y)
+    edge = PATH + 1.5 * noise.noise((y * .45, 3.3 if x > 0 else 8.3, 1.5))
+    beside = min(1, max(0, (abs(x) - edge) / SHOULDER))
+    beside *= beside * (3 - 2 * beside)
+    level = wild(0, y) - .12 * max(0, abs(x) - .8) + .55 * noise.noise((x * .55, y * .55, 6)) * min(1, max(0, abs(x) - .8))
+    return level + (wild(x, y) - level) * beside
 
 
 def lie_open(mesh):
@@ -83,12 +97,18 @@ def mountain(root, rnd):
         index = {j: i for i, j in enumerate(used)}
         s.add([points[i] for i in used], [tuple(index[i] for i in f) for f in faces], ink)
     lie_open(s.finish("Mountain_Mesh", parent=root).data)
-    # Steps up to the door.
+    # Steps up to the door. Each one lies in the snow with its whole length.
+    snow_cover = BVHTree.FromPolygons(points, middle + snow + rock)
+    height = lambda x, y: snow_cover.ray_cast(Vector((x, y, 50)), Vector((0, 0, -1)))[0].z
     s = Carving(.1)
     for i in range(13):
         y = -3.0 - i * .95
         x = .35 * math.sin(i * .55)
-        s.block((x, y, ground(x, y) + .02), (1.25 - .02 * i, .30, .16), SHADE if i % 3 else PLANK, (rnd.uniform(-3, 3), rnd.uniform(-3, 3), rnd.uniform(-8, 8)))
+        long = 1.25 - .02 * i
+        left, right = (height(x + side * long / 2, y) for side in (-1, 1))
+        top, deep = max(left, right, height(x, y)) + .07, .42
+        lean = math.degrees(math.atan2(right - left, long)) * .5
+        s.block((x, y, top - deep / 2), (long, .34, deep), SHADE if i % 3 else PLANK, (rnd.uniform(-2, 2), -lean, rnd.uniform(-8, 8)))
     s.finish("Mountain_Steps", parent=root)
 
 
@@ -144,7 +164,6 @@ def cabin_outside(root, rnd):
     for i in range(3):
         for k in range(5 - i):
             s.rod([(-2.35 + k * .17 + i * .085, -.28, .10 + i * .15, .08), (-2.35 + k * .17 + i * .085, .08, .10 + i * .15, .08)], WOOD if (i + k) % 3 else SHADE, 7)
-    old_piece(s, "P", (.86, -.38, .0), .7, WOOD)  # somebody was put outside
     s.finish("CabinOutside_Mesh", parent=root, rough=.01, grain=2)
 
     # Three parts of their own for the game: the door, what one sees behind it, and somebody at the window.
