@@ -25,6 +25,9 @@ Ideas and open ends, most useful first. Tick things off as they get done.
   | Mira | Odile, next door |
   | Brandt | The Brandts |
   | The Champion | The Landlord |
+- [ ] Rename Tobias to "The Child Prodigy" and make him behave like one: his lines, and how he sits and reacts
+- [ ] Rename The Landlord to "The Grandmaster", also in his boss "The Landlord's King" and in the other texts that mention him
+- [ ] Find new names for Odile and The Brandts (the user is still thinking about them)
 
 ## Look
 - [x] Enemy pieces: solid black with a light outline, so they stand apart from yours at a glance
