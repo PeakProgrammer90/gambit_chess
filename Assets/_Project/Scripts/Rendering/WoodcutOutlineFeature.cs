@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 
-namespace GambitDefense.Rendering
+namespace YourMoveStranger.Rendering
 {
     /// <summary>
     /// Draws the outlines over the finished picture. It does the same as Unity's full-screen pass, but for less:

@@ -1,0 +1,6 @@
+{
+    "name": "YourMoveStranger.Common",
+    "rootNamespace": "YourMoveStranger.Common",
+    "references": ["YourMoveStranger.Core", "YourMoveStranger.Rendering"],
+    "autoReferenced": true
+}

@@ -1,8 +1,8 @@
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>One place in the box next to the board. The piece in it rises when the player points at it or picks it.</summary>
     [RequireComponent(typeof(Collider))]

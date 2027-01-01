@@ -1,7 +1,7 @@
-using GambitDefense.Common;
+using YourMoveStranger.Common;
 using UnityEngine;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>The mountain in front of the cabin: the door starts the game, the signpost has the rest.</summary>
     public sealed class MenuController : MonoBehaviour

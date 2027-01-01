@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     public interface IDamageable
     {

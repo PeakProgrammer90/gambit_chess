@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>
     /// The Woodcut shader cuts every object in another direction, which it takes from the place of the object.

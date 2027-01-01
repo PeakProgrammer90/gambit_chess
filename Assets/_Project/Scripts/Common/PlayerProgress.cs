@@ -1,12 +1,12 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>What the player has achieved. Kept between sessions.</summary>
     public static class PlayerProgress
     {
-        private const string BeatenKey = "GambitDefense.BeatenTables";
+        private const string BeatenKey = "YourMoveStranger.BeatenTables";
 
         /// <summary>How many tables have been beaten. The table with this index is the next open one.</summary>
         public static int BeatenTables => SavedValues.GetInt(BeatenKey, 0);

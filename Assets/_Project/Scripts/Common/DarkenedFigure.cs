@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Lets somebody disappear in the dark and come out of it again. Needs materials with the Woodcut shader.</summary>
     public sealed class DarkenedFigure

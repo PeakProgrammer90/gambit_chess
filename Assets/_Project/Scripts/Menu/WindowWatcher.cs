@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>Somebody who stands at the window for a while, and is gone as soon as the mouse comes near.</summary>
     public sealed class WindowWatcher : MonoBehaviour

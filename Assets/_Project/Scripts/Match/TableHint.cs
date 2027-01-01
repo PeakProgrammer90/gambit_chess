@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     public enum HintSubject
     {

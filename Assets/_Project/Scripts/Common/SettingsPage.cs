@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using GambitDefense.Rendering;
+using YourMoveStranger.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Everything the player can set. The same page on the title screen and in every pause, so new settings only have to be added here.</summary>
     public sealed class SettingsPage

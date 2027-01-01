@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     public enum MarkShape
     {

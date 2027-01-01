@@ -65,7 +65,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25ed366ff23dd4394aba6241f5892738, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ShopSlot
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ShopSlot
   price: {fileID: 4650957023371206738}
 --- !u!1 &2335823083168971544
 GameObject:
@@ -132,7 +132,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25ed366ff23dd4394aba6241f5892738, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ShopSlot
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ShopSlot
   price: {fileID: 692004324930361313}
 --- !u!1 &4228476430003809528
 GameObject:
@@ -199,7 +199,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25ed366ff23dd4394aba6241f5892738, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ShopSlot
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ShopSlot
   price: {fileID: 4184075651419594540}
 --- !u!1 &4813631284889483685
 GameObject:
@@ -258,7 +258,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbffce37601d145df908efbe19e02d22, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHud
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHud
   texts: {fileID: 628025301340035072}
   slots:
   - {fileID: 8846428201800492046}
@@ -353,7 +353,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25ed366ff23dd4394aba6241f5892738, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ShopSlot
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ShopSlot
   price: {fileID: 6348696953106711838}
 --- !u!1 &6704023942165288222
 GameObject:
@@ -571,7 +571,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25ed366ff23dd4394aba6241f5892738, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ShopSlot
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ShopSlot
   price: {fileID: 4223727285464286761}
 --- !u!1 &8976503467410046812
 GameObject:
@@ -640,7 +640,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2bd98c0db067416cb105ab0a1711280, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableTexts
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableTexts
 --- !u!1001 &1871206874331307586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -720,7 +720,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 0
 --- !u!65 &1974885333754200379
 BoxCollider:
@@ -931,7 +931,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7c3d21916bd043fe998f2e84f6ffcc4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.IronCrown
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.IronCrown
   whole: {fileID: 921185671839413290}
   broken: {fileID: 750180891114228960}
 --- !u!114 &7079460167926809678
@@ -945,7 +945,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 2
 --- !u!65 &2175111630368353407
 BoxCollider:
@@ -1064,7 +1064,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7c3d21916bd043fe998f2e84f6ffcc4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.IronCrown
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.IronCrown
   whole: {fileID: 7472655002610304939}
   broken: {fileID: 6995687628455460705}
 --- !u!114 &4605917626218838301
@@ -1078,7 +1078,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 2
 --- !u!65 &1390116491339561170
 BoxCollider:
@@ -1190,7 +1190,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecb53f610a7f34480bfea2450937eb8c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.PaperTag
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.PaperTag
   thread: {fileID: 3190647922179867858}
   nearest: 8.3
   farthest: 9.7
@@ -1333,7 +1333,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 1
 --- !u!65 &3816399281575423407
 BoxCollider:
@@ -1477,7 +1477,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7c3d21916bd043fe998f2e84f6ffcc4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.IronCrown
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.IronCrown
   whole: {fileID: 8473367862194363117}
   broken: {fileID: 8302082285163962919}
 --- !u!114 &8220760311323727754
@@ -1491,7 +1491,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 2
 --- !u!65 &9096500508917499496
 BoxCollider:
@@ -1608,7 +1608,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 1
 --- !u!65 &5236391830406984471
 BoxCollider:

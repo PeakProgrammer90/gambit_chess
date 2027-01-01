@@ -147,7 +147,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57a733a1a1736447490d041e3092b98a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.FaceStage
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.FaceStage
   view: {fileID: 1416864923}
   lamp: {fileID: 1408001490}
   room: {fileID: 1652004624}
@@ -426,7 +426,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25da09b5ca6ba44d6bc15b2dd84e7bb8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.MatchHud
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.MatchHud
 --- !u!114 &270181909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,7 +494,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 589c6c82821ad46b9b7f53c7e6218706, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.MatchSounds
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.MatchSounds
   player: {fileID: 288374451}
   sounds: {fileID: 11400000, guid: 22ed6b2868f2746f2ad2be6e4a137ba2, type: 2}
   clock: {fileID: 705239974}
@@ -509,7 +509,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b73c10c74dd94973933b37e74ce5a6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SoundPlayer
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SoundPlayer
 --- !u!4 &288374452
 Transform:
   m_ObjectHideFlags: 0
@@ -658,7 +658,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34846ca75ef484902b5d266e5f05a73d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.BoardMarks
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.BoardMarks
   view: {fileID: 443749070}
   theme: {fileID: 11400000, guid: 0d5d10406b0ee4c07b56e2f6acdf6f23, type: 2}
 --- !u!114 &443749070
@@ -672,7 +672,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75130e78e18054fe5af814d5579cde8b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.HighlightView
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.HighlightView
   board: {fileID: 443749074}
   fill: {fileID: 2100000, guid: 76a55d98c25fb488fb993a0dc5c8bcc4, type: 2}
   frame: {fileID: 2100000, guid: 08b6027bfe0054ad5a143d4203eb6362, type: 2}
@@ -688,7 +688,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56a7eacaad8ef4dfd9c95028392a16bc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.BurstEffects
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.BurstEffects
   chips: {fileID: 1862831351}
   dust: {fileID: 1928068652}
 --- !u!4 &443749072
@@ -719,7 +719,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96ed2e33761a34191ae953ab3c5520bc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ProjectileView
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ProjectileView
   material: {fileID: 2100000, guid: 5cc89d644c6384303b69c9c85977c4db, type: 2}
 --- !u!114 &443749074
 MonoBehaviour:
@@ -732,7 +732,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d3cf446e6f25a48589b9fe0af6b39c4d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.BoardView
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.BoardView
   tileMesh: {fileID: 6249940451712304963, guid: 3970851dded8f437db516ac5050c5402, type: 3}
   lightTile: {fileID: 2100000, guid: 24197bd6174da4fd38722e3d0ef257a3, type: 2}
   darkTile: {fileID: 2100000, guid: d815b1e54a78746c8b5e048d70975963, type: 2}
@@ -768,7 +768,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e8c4228641f8479b9358f97b280c374, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.CapturedPieces
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.CapturedPieces
   rowDirection: {x: -1, y: 0, z: 0}
   maxRows: 1
 --- !u!4 &464579580
@@ -818,7 +818,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 4
 --- !u!1 &597843452
 GameObject:
@@ -850,7 +850,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed32b1f253432412aac07a097a10664d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableMood
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableMood
   tableLamp: {fileID: 772139241}
   roomLights:
   - {fileID: 375999729}
@@ -869,7 +869,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39aaee35f464e478aa7a93686ff4a7bd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.MatchController
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.MatchController
   table: {fileID: 11400000, guid: d5661683541cc47118a8d1e9d00e4f69, type: 2}
   input: {fileID: 597843455}
   board: {fileID: 443749074}
@@ -894,7 +894,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 28d0a5e4d19684cbdabec7dcd62e3869, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.MatchInput
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.MatchInput
   point: {fileID: 1411704173985127087, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   select: {fileID: 8283873207906367487, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   sell: {fileID: -5209556828225071394, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
@@ -946,7 +946,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e8c4228641f8479b9358f97b280c374, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.CapturedPieces
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.CapturedPieces
   rowDirection: {x: 1, y: 0, z: 0}
   maxRows: 1
 --- !u!4 &661334304
@@ -996,7 +996,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 5
 --- !u!1001 &705239968
 PrefabInstance:
@@ -1115,7 +1115,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16c489500f9a84911b9b6cca0df5699a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.ChessClock
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.ChessClock
   playerButton: {fileID: 705239972}
   opponentButton: {fileID: 705239971}
   playerHand: {fileID: 705239970}
@@ -1693,7 +1693,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbffce37601d145df908efbe19e02d22, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHud
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHud
 --- !u!1 &1342286215
 GameObject:
   m_ObjectHideFlags: 0
@@ -2096,7 +2096,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.TableHint
   subject: 3
 --- !u!1 &1584685396
 GameObject:
@@ -2126,7 +2126,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d2f5afede512e4cf499f7b015537793b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.UnitViews
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.UnitViews
   board: {fileID: 443749074}
   boardCamera: {fileID: 1652004628}
   projectiles: {fileID: 443749073}
@@ -2298,7 +2298,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 38809afb28f7d43288d9c0b2f3705e4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.BoardCamera
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.BoardCamera
   seatedTilt: 50
   leaningTilt: 60
   boardArea:
@@ -12249,7 +12249,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 097842e2dbbad45fc9ccc615e744a013, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.HouseNoises
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.HouseNoises
   sounds: {fileID: 11400000, guid: 22ed6b2868f2746f2ad2be6e4a137ba2, type: 2}
   source: {fileID: 2026293380}
   breaks: {x: 11, y: 34}
@@ -12378,7 +12378,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 116d7f171a8334b3aa68164a15ad7ee7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.OpponentSeat
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.OpponentSeat
   boredLooks:
   - {x: -66, y: -4}
   - {x: -38, y: -26}

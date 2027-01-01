@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Picks what somebody says next. A line comes back only after the others have been heard, also in later matches.</summary>
     public static class LinePicker

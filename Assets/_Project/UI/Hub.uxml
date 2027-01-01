@@ -7,7 +7,7 @@
             <ui:Label name="roomName" class="room-name quiet" picking-mode="Ignore" />
             <ui:VisualElement name="talk" class="talk fading quiet" picking-mode="Ignore">
                 <ui:VisualElement class="talk-words" picking-mode="Ignore">
-                    <GambitDefense.Common.CutDarkness class="talk-dark" />
+                    <YourMoveStranger.Common.CutDarkness class="talk-dark" />
                     <ui:Label name="speaker" class="carved speaker" picking-mode="Ignore" />
                     <ui:Label name="line" class="spoken line" picking-mode="Ignore" />
                 </ui:VisualElement>

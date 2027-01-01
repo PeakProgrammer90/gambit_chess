@@ -1,0 +1,11 @@
+{
+    "name": "YourMoveStranger.Menu",
+    "rootNamespace": "YourMoveStranger.Menu",
+    "references": [
+        "YourMoveStranger.Core",
+        "YourMoveStranger.Common",
+        "YourMoveStranger.Rendering",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}

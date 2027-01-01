@@ -1,0 +1,12 @@
+{
+    "name": "YourMoveStranger.Demo",
+    "rootNamespace": "YourMoveStranger.Demo",
+    "references": [
+        "YourMoveStranger.Core",
+        "YourMoveStranger.Common",
+        "YourMoveStranger.Match",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": ["DEMO_BUILD"]
+}

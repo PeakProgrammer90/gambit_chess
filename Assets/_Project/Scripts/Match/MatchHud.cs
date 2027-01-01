@@ -1,10 +1,10 @@
 using System;
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>What does not lie on the table: the mirror with the opponent, spoken lines, messages, the pause and the end screens.</summary>
     [RequireComponent(typeof(UIDocument))]

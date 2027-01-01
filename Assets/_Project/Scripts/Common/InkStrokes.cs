@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Ten scratches for an amount between nothing and everything, and a red one that the player drags along them.</summary>
     public sealed class InkStrokes

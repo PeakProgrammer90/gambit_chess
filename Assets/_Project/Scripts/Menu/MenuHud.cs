@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
-using GambitDefense.Common;
-using GambitDefense.Rendering;
+using YourMoveStranger.Common;
+using YourMoveStranger.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>
     /// The title on the landscape. For the settings, darkness comes in from the left instead.

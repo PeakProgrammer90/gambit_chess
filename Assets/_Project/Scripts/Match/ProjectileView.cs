@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Pooled shots. They are only decoration: the hit has already happened in the rules.</summary>
     public sealed class ProjectileView : MonoBehaviour

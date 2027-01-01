@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     public enum PieceType
     {

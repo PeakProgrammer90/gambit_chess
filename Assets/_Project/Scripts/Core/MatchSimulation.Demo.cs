@@ -1,5 +1,5 @@
 #if DEMO_BUILD
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     /// <summary>Shortcuts for showing and testing the game. They are only in a demo build.</summary>
     public sealed partial class MatchSimulation

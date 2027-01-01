@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Keeps one piece on screen for every unit in the rules, with its hits, landings and falls.</summary>
     public sealed class UnitViews : MonoBehaviour

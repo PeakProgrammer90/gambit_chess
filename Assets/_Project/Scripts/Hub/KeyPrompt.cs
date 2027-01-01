@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>
     /// A key in a ring, next to the thing it is for, and what it does there. It stays at its place in the room while the camera moves.

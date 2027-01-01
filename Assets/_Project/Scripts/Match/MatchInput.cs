@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Translates the input actions into what the player wants to do. Keys are set in GameControls.inputactions.</summary>
     public sealed class MatchInput : MonoBehaviour

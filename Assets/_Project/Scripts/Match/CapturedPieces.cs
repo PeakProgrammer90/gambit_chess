@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Lines up beaten pieces on the table next to the board, as in a real chess game.</summary>
     public sealed class CapturedPieces : MonoBehaviour

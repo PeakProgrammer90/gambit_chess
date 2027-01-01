@@ -1,10 +1,10 @@
 using System;
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>The opponent on the other side of the board, who watches the match and comments on it.</summary>
     public sealed class OpponentSeat : MonoBehaviour

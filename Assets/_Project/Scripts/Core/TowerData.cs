@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     public enum AttackMode
     {
@@ -18,7 +18,7 @@ namespace GambitDefense.Core
     }
 
     /// <summary>One of the player's pieces.</summary>
-    [CreateAssetMenu(menuName = "Gambit Defense/Tower")]
+    [CreateAssetMenu(menuName = "Your Move, Stranger/Tower")]
     public sealed class TowerData : PieceData
     {
         [Header("Shop")]

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e32f00951af4f422d95a76bddce3ea13, type: 3}
   m_Name: Tournament
-  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TournamentData
+  m_EditorClassIdentifier: YourMoveStranger.Core::YourMoveStranger.Core.TournamentData
   tables:
   - {fileID: 11400000, guid: d5661683541cc47118a8d1e9d00e4f69, type: 2}
   - {fileID: 11400000, guid: 30c322b8458084630b07591b8291f6b0, type: 2}

@@ -1,8 +1,8 @@
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     public enum TableState
     {

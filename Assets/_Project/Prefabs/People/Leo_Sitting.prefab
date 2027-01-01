@@ -81,7 +81,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.PersonView
   body: {fileID: 150369766343495086}
   head: {fileID: 7895854935042829671}
   leftArm: {fileID: 7304964280738592349}

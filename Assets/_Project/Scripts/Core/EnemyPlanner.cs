@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     /// <summary>
     /// Decides the next move of each enemy with a breadth-first search over that enemy's own chess moves.

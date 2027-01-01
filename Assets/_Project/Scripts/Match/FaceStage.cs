@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>The opponent's face alone in the dark, for the screens at the end of a match.</summary>
     public sealed class FaceStage : MonoBehaviour

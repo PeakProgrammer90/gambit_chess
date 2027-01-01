@@ -1,7 +1,7 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Builds the 3D board in the size the table asks for. a1 lies at this object's position.</summary>
     public sealed class BoardView : MonoBehaviour

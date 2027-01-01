@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>
     /// The walls of an opponent's room with everything in it that is not part of the table.

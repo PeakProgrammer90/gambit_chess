@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Makes a light breathe like a fire.</summary>
     [RequireComponent(typeof(Light))]

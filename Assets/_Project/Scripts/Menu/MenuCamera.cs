@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>Stands in the wind below the cabin, leans after the mouse, and climbs the steps to the door.</summary>
     public sealed class MenuCamera : MonoBehaviour

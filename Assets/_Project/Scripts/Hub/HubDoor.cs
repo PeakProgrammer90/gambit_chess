@@ -1,7 +1,7 @@
-using GambitDefense.Common;
+using YourMoveStranger.Common;
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>A door of a room. It leads to another room or outside.</summary>
     public sealed class HubDoor : HubPlace

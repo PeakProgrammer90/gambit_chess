@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>One sound with its variations, so that repeated actions never sound exactly the same.</summary>
     [Serializable]
@@ -18,7 +18,7 @@ namespace GambitDefense.Common
     }
 
     /// <summary>Every sound of the game. The clips are cut out of real recordings by AudioSources/make_sounds.py.</summary>
-    [CreateAssetMenu(menuName = "Gambit Defense/Sound Set")]
+    [CreateAssetMenu(menuName = "Your Move, Stranger/Sound Set")]
     public sealed class SoundSet : ScriptableObject
     {
         [Header("Pieces")]

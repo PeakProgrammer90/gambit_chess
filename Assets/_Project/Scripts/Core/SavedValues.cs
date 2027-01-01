@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     /// <summary>
     /// Progress and settings that are kept between sessions. They usually go where Unity keeps them, in <see cref="PlayerPrefs"/>.
@@ -16,6 +16,8 @@ namespace GambitDefense.Core
         private const string FolderName = "Progress";
         private const string FileName = "progress.txt";
         private const char Separator = '=';
+        private const string Title = "YourMoveStranger.";
+        private const string OldTitle = "GambitDefense."; // The game was called that once. What was saved under it still counts.
 
         private static readonly Dictionary<string, string> Values = new Dictionary<string, string>();
         private static readonly string FilePath = FindFile();
@@ -34,13 +36,13 @@ namespace GambitDefense.Core
             }
         }
 
-        public static bool Has(string key) => UsesUnity ? PlayerPrefs.HasKey(key) : Values.ContainsKey(key);
+        public static bool Has(string key) => UsesUnity ? PlayerPrefs.HasKey(key) || PlayerPrefs.HasKey(OldName(key)) : Values.ContainsKey(key);
 
         public static int GetInt(string key, int fallback)
         {
             if (UsesUnity)
             {
-                return PlayerPrefs.GetInt(key, fallback);
+                return PlayerPrefs.GetInt(key, PlayerPrefs.GetInt(OldName(key), fallback));
             }
 
             return Values.TryGetValue(key, out string text)
@@ -51,7 +53,7 @@ namespace GambitDefense.Core
         {
             if (UsesUnity)
             {
-                return PlayerPrefs.GetFloat(key, fallback);
+                return PlayerPrefs.GetFloat(key, PlayerPrefs.GetFloat(OldName(key), fallback));
             }
 
             return Values.TryGetValue(key, out string text)
@@ -85,6 +87,7 @@ namespace GambitDefense.Core
             if (UsesUnity)
             {
                 PlayerPrefs.DeleteKey(key);
+                PlayerPrefs.DeleteKey(OldName(key));
                 return;
             }
 
@@ -133,6 +136,8 @@ namespace GambitDefense.Core
             }
         }
 
+        private static string OldName(string key) => key.Replace(Title, OldTitle);
+
         private static void Read()
         {
             try
@@ -148,7 +153,7 @@ namespace GambitDefense.Core
 
                     if (end > 0)
                     {
-                        Values[line.Substring(0, end)] = line.Substring(end + 1);
+                        Values[line.Substring(0, end).Replace(OldTitle, Title)] = line.Substring(end + 1);
                     }
                 }
             }

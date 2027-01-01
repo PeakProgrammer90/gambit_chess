@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>The points on the king's crown, one for each time he can still strike.</summary>
     public sealed class KingCrown : MonoBehaviour

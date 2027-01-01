@@ -156,7 +156,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8035ee64592cd46fc9de9406df475c17, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.KingCrown
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.KingCrown
   points:
   - {fileID: 3369691427583034178}
   - {fileID: 3566338705879383318}

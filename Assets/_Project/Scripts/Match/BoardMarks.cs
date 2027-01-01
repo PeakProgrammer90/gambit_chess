@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Decides which squares are marked: where the player can build and move, and what the enemies will do next.</summary>
     public sealed class BoardMarks : MonoBehaviour

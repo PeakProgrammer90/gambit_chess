@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>Something in a room the player can walk up to and use.</summary>
     public abstract class HubPlace : MonoBehaviour

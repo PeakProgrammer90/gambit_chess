@@ -1,8 +1,8 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Moves between the menu, the rooms of the cabin and a match.</summary>
     public static class SceneFlow

@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>Leads the player through the rooms of the cabin: which doors are open, who talks and when a match starts.</summary>
     public sealed class HubController : MonoBehaviour

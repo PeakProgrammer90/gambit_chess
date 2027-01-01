@@ -1,9 +1,9 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-namespace GambitDefense.Rendering
+namespace YourMoveStranger.Rendering
 {
     /// <summary>
     /// How many pixels the 3D picture is drawn with before it is stretched to the size of the window. Kept between sessions.
@@ -11,7 +11,7 @@ namespace GambitDefense.Rendering
     /// </summary>
     public static class PictureDetail
     {
-        private const string DetailKey = "GambitDefense.Detail";
+        private const string DetailKey = "YourMoveStranger.Detail";
         /// <summary>With fewer lines than this, the writing on the table is hard to read.</summary>
         private const float FewestLines = 720f;
 

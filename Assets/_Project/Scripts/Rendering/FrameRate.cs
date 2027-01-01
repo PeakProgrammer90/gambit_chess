@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace GambitDefense.Rendering
+namespace YourMoveStranger.Rendering
 {
     /// <summary>How many pictures the game draws in a second at most. Kept between sessions.</summary>
     public static class FrameRate
@@ -18,7 +18,7 @@ namespace GambitDefense.Rendering
         /// </summary>
         public static bool CanBeUnlimited => Application.platform != RuntimePlatform.OSXPlayer && Application.platform != RuntimePlatform.OSXEditor;
 
-        private const string LimitKey = "GambitDefense.FrameRate";
+        private const string LimitKey = "YourMoveStranger.FrameRate";
         /// <summary>Unity cannot leave out more of the screen's pictures than this.</summary>
         private const int LongestWait = 4;
         /// <summary>A 59.94 Hz screen counts as one with 60.</summary>

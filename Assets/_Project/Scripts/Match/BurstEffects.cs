@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Short particle bursts for hits, landings and beaten pieces.</summary>
     public sealed class BurstEffects : MonoBehaviour

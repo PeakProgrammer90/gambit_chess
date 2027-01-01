@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fb7ffcf9e0424889ab97beb53b637c4, type: 3}
   m_Name: Sounds
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SoundSet
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SoundSet
   move:
     clips:
     - {fileID: 8300000, guid: a502d5a625d4b422592bd17a74cc7483, type: 3}

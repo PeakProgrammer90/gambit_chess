@@ -18,7 +18,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] Your own move every 4 seconds instead of DESIGN's 8 (`ownMoveCooldown` in `Data/Tables`), so there is more to do during a wave
 - [x] Difficulty: every opponent should be beaten after 2 to 3 attempts. Waves and bosses are set with simulated players who get about as far at Leo's table as the user did
 - [x] One room for each opponent instead of DESIGN's hub with four tables in one room. Beating an opponent unlocks the door to the next room
-- [x] The game is called "Your Move, Stranger" instead of DESIGN's working title "Gambit Defense". Shaders and menu entries in Unity keep the old name
+- [x] The game is called "Your Move, Stranger" instead of DESIGN's working title "Gambit Defense". The code, the shaders and the menu entries in Unity use the new name too
 - [x] New names for the opponents. Files and code still use the old ones, and so do the notes below:
 
   | In the files | In the game       |
@@ -148,7 +148,8 @@ These replace the colour, piece and player points above.
 
 - [x] Fix the pole on the title screen not standing on mountain
   The pole was placed by the formula of the mountain, not by its finished surface. Everything outside now stands on `surface` in `BlenderModels/mountain.py`
-- Change the game name in all its files everywhere
+- [x] Change the game name in all its files everywhere
+  "Gambit Defense" is gone from the code, assemblies, shaders, menus, saved values, README and DESIGN. What was saved under the old name still counts. The folder and the repository are still called `gambit_chess`
 - [x] The house on the mountain seems to have a gap between the mountain and its floor. Check the project for other model inconsitencies and possible clipping scenarios too. Those are the kind of things, that make it look polished Those are the kind of things, that make it look polished.
   The ground is level around the house now, and the walls stand on beams with snow against them. Every model in all scenes was checked for gaps and clipping: the Grandmaster's masks and antlers hung 11 to 14 cm in front of the wall, and the wood basket at the Arbiters' stove stuck in it
 - [x] The unlitmited fps mode seems to feel laggier than the screen option. I have like 30 fps.

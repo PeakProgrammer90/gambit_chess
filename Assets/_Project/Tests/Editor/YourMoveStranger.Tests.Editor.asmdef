@@ -1,7 +1,7 @@
 {
-    "name": "GambitDefense.Tests.Editor",
-    "rootNamespace": "GambitDefense.Tests",
-    "references": ["GambitDefense.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "name": "YourMoveStranger.Tests.Editor",
+    "rootNamespace": "YourMoveStranger.Tests",
+    "references": ["YourMoveStranger.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],

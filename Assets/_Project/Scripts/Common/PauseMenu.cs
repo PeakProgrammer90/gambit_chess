@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>The pause with the settings behind it. The same in the cabin and in a match.</summary>
     public sealed class PauseMenu

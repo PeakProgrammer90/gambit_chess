@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>
     /// Darkness at the bottom of the screen for words to stand in. To the sides and upwards it ends in cuts, like the one behind the menus.

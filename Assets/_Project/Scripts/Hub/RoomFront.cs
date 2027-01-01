@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>
     /// The room goes on towards the camera here, which only screens wider than 16:9 can see.

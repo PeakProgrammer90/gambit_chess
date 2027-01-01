@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>Pointing and clicking on the mountain. Keys are set in GameControls.inputactions.</summary>
     public sealed class MenuInput : MonoBehaviour

@@ -1,4 +1,4 @@
-Shader "Gambit Defense/Woodcut Outline"
+Shader "Your Move, Stranger/Woodcut Outline"
 {
     // Full-screen pass: draws the outlines around every shape and prints everything on rough paper.
     Properties

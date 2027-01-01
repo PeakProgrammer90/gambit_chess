@@ -1,12 +1,12 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>How loud the game is. Kept between sessions.</summary>
     public static class SoundVolume
     {
-        private const string VolumeKey = "GambitDefense.Volume";
+        private const string VolumeKey = "YourMoveStranger.Volume";
         private const float DefaultLevel = 0.8f;
 
         /// <summary>From 0 for silent to 1 for full.</summary>

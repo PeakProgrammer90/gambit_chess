@@ -1,12 +1,12 @@
-using GambitDefense.Common;
-using GambitDefense.Core;
-using GambitDefense.Match;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
+using YourMoveStranger.Match;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Demo
+namespace YourMoveStranger.Demo
 {
     /// <summary>
     /// Keys for showing and testing the game, and a list of them. This assembly only exists in a demo build,

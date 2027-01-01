@@ -1,0 +1,10 @@
+{
+    "name": "YourMoveStranger.Match",
+    "rootNamespace": "YourMoveStranger.Match",
+    "references": [
+        "YourMoveStranger.Core",
+        "YourMoveStranger.Common",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}

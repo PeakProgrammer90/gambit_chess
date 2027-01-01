@@ -1,8 +1,8 @@
 using System.Threading;
-using GambitDefense.Common;
+using YourMoveStranger.Common;
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>The player's own character in the cabin.</summary>
     [RequireComponent(typeof(CharacterController))]

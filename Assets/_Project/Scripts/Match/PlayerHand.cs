@@ -1,8 +1,8 @@
 using System;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>What the player has picked up, and what a click on a square does with it.</summary>
     public sealed class PlayerHand

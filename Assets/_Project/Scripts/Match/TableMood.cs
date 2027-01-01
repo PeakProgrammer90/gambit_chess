@@ -1,8 +1,8 @@
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Gives each table its own room, light, paper colour and things lying next to the board.</summary>
     public sealed class TableMood : MonoBehaviour

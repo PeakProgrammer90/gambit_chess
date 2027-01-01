@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     /// <summary>Which unit stands on which square. A square holds at most one unit.</summary>
     public sealed class Board

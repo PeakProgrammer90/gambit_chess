@@ -1,7 +1,7 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>
     /// Looks at the board from the player's chair. Bent over it, the board fills the window next to the HUD.

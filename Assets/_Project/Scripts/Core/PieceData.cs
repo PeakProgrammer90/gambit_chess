@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     /// <summary>What the player's pieces and the enemies have in common.</summary>
     public abstract class PieceData : ScriptableObject

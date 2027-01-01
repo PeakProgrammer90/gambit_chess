@@ -1,8 +1,8 @@
 using System.Collections;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Plays sounds from a fixed number of sources, and lets the opponents whisper what they say.</summary>
     public sealed class SoundPlayer : MonoBehaviour

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 437c4a8500c4c4db994645fce9295329, type: 3}
   m_Name: Enemy_Rook
-  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.EnemyData
+  m_EditorClassIdentifier: YourMoveStranger.Core::YourMoveStranger.Core.EnemyData
   type: 3
   displayName: Rook
   icon: {fileID: 2800000, guid: 676b3e67784be49ebad4ba99996e75b5, type: 3}

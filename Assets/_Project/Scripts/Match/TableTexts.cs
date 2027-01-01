@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>
     /// Writes on the slates, the price plates and the paper tag. The panel draws into a texture, and every

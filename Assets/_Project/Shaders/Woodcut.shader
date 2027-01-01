@@ -1,4 +1,4 @@
-Shader "Gambit Defense/Woodcut"
+Shader "Your Move, Stranger/Woodcut"
 {
     // A colour woodcut: light falls in a few printed steps, and fine cuts darken the shadows.
     // The outlines come from WoodcutOutline.shader.

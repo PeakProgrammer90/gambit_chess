@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>One of the king's strikes. It lies on the table whole, and broken once he has used it.</summary>
     public sealed class IronCrown : MonoBehaviour

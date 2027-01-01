@@ -4887,7 +4887,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 088e1d8d7f9e2493ea1cf3399d1fdbf0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.RoomView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.RoomView
   seat: {x: 0, y: 0, z: 2.23}
   cabinLights:
   - {fileID: 5737745292163345255}

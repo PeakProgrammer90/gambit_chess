@@ -63,7 +63,7 @@ My project/
 ## Loslegen
 
 1. Projekt im **Unity Hub** mit Version **6000.3.24f1** öffnen.
-2. Menü **Gambit Defense → Build Chess Prefabs** ausführen. Das erzeugt Figuren-Prefabs, Brett und Materialien.
+2. Menü **Your Move, Stranger → Build Chess Prefabs** ausführen. Das erzeugt Figuren-Prefabs, Brett und Materialien.
 3. Szene `Assets/Scenes/Match` öffnen und das `ChessBoard`-Prefab hineinziehen.
 
 ## Fertiges Spiel testen (macOS)

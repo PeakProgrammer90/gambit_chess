@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>One opponent's room. Only the room the player is in exists, the others are switched off.</summary>
     public sealed class HubRoom : MonoBehaviour

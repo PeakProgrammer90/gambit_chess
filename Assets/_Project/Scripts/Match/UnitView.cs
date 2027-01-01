@@ -1,8 +1,8 @@
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>One piece on the board: drops in, moves, stomps, shows its health and topples when beaten.</summary>
     public sealed class UnitView : MonoBehaviour

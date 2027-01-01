@@ -113,7 +113,7 @@ sed -i '' -e "s/^  companyName: .*/  companyName: $company/" \
 
 build=(-quit -buildOSXUniversalPlayer "$game")
 if [ $record = 1 ]; then
-    build=(-executeMethod GambitDefense.Editor.ShaderRecordingBuild.Run -recorder "$game")
+    build=(-executeMethod YourMoveStranger.Editor.ShaderRecordingBuild.Run -recorder "$game")
 fi
 
 start=$SECONDS

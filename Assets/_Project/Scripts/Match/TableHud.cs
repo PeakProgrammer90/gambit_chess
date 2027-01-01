@@ -1,7 +1,7 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Everything on the table that shows how the match stands: the box of pieces, the coins, the slates, the crowns and the tag.</summary>
     public sealed class TableHud : MonoBehaviour

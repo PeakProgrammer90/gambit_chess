@@ -1,7 +1,7 @@
-using GambitDefense.Common;
+using YourMoveStranger.Common;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>The paper with the description of a piece. A string ties it to the piece it describes.</summary>
     public sealed class PaperTag : MonoBehaviour

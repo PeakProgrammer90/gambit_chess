@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace GambitDefense.Tests
+namespace YourMoveStranger.Tests
 {
     /// <summary>Checks the rules from DESIGN.md on small hand-made tables, independent of the balancing data.</summary>
     public sealed class MatchSimulationTests

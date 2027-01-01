@@ -1,4 +1,4 @@
-# Game-Design-Dokument: Gambit Defense (Arbeitstitel)
+# Game-Design-Dokument: Your Move, Stranger
 \---
 
 ## 1\. Pitch

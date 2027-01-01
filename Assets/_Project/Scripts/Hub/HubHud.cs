@@ -1,9 +1,9 @@
 using System;
-using GambitDefense.Common;
+using YourMoveStranger.Common;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>Whose room this is, what is said at the place next to the player, and the key that does something there.</summary>
     [RequireComponent(typeof(UIDocument))]

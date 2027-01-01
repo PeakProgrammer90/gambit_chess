@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
   m_Name: Table3_Brandt
-  m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
+  m_EditorClassIdentifier: YourMoveStranger.Core::YourMoveStranger.Core.TableData
   opponentName: The Arbiters
   opponentPrefab: {fileID: 3909962780554878068, guid: 313c6098ecf9343a19ba4eb1c572ae8a, type: 3}
   lines:

@@ -1,8 +1,8 @@
-using GambitDefense.Common;
-using GambitDefense.Core;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Runs a match: creates the rules, connects them with the views, and passes on what the player does.</summary>
     public sealed class MatchController : MonoBehaviour

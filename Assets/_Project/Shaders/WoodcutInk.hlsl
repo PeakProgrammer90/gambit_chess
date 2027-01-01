@@ -1,5 +1,5 @@
-#ifndef GAMBIT_WOODCUT_INK
-#define GAMBIT_WOODCUT_INK
+#ifndef WOODCUT_INK
+#define WOODCUT_INK
 
 // Every surface is printed in its own colour. These inks are the ones all surfaces share.
 #define PAPER half3(0.725, 0.603, 0.392)

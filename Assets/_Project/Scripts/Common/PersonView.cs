@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>
     /// Brings a character to life: breathing, blinking, walking and small gestures.

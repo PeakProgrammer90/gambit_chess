@@ -2,7 +2,7 @@ using Unity.Jobs;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
-namespace GambitDefense.Rendering
+namespace YourMoveStranger.Rendering
 {
     /// <summary>
     /// Has the graphics chip prepare every shader at the start, which would otherwise hold up the game whenever something is seen for the first time.

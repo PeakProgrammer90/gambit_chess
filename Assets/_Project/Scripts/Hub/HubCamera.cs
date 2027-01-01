@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>Follows the player softly through the cabin and glides to a chair when the player sits down.</summary>
     public sealed class HubCamera : MonoBehaviour

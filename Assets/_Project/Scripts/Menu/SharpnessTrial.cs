@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using GambitDefense.Common;
-using GambitDefense.Rendering;
+using YourMoveStranger.Common;
+using YourMoveStranger.Rendering;
 using UnityEngine;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>
     /// Times the title screen when the game is played for the first time, and lowers the sharpness if matches would clearly be too slow.

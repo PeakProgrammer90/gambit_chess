@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>The chess clock on the table. Pressing it starts the next wave. During a wave its left face shows when the player may move again.</summary>
     public sealed class ChessClock : MonoBehaviour

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>Walking and using things in the cabin. Keys are set in GameControls.inputactions.</summary>
     public sealed class HubInput : MonoBehaviour

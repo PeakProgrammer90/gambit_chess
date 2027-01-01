@@ -1,6 +1,6 @@
-using GambitDefense.Core;
+using YourMoveStranger.Core;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>What the paper tag says about everything on the table that is not a piece.</summary>
     public static class HintTexts

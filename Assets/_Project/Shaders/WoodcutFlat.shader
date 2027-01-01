@@ -1,4 +1,4 @@
-Shader "Gambit Defense/Woodcut Flat"
+Shader "Your Move, Stranger/Woodcut Flat"
 {
     // One flat colour with a cut-out shape, for marks on the board, health bars and chips.
     Properties

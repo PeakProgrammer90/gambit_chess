@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1092a2071d5d44050919a2adc85eca87, type: 3}
   m_Name: Woodcut Outline
-  m_EditorClassIdentifier: GambitDefense.Rendering::GambitDefense.Rendering.WoodcutOutlineFeature
+  m_EditorClassIdentifier: YourMoveStranger.Rendering::YourMoveStranger.Rendering.WoodcutOutlineFeature
   m_Active: 1
   outline: {fileID: 2100000, guid: 0d2e8cdda24d04f3d9459f6de0fee58a, type: 2}
 --- !u!114 &11400000

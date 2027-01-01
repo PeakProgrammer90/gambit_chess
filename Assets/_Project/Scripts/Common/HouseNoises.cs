@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>Lets the house be heard now and then: boards, a knock, steps overhead. Long and uneven breaks, so nobody gets used to it.</summary>
     public sealed class HouseNoises : MonoBehaviour

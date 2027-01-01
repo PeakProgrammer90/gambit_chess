@@ -565,7 +565,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 144368867}
   fullAngle: 96
   settleTime: 0.45
@@ -718,7 +718,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ac06d136b44e4b46a74c2e90fd038fd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuCamera
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuCamera
   reach: {x: 0.9, y: 0.35}
   lookPoint: {fileID: 772139241}
   footprints: {fileID: 1802166697}
@@ -925,7 +925,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1120e256da1504d26993a0cc9551b5ad, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.FlickeringLight
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.FlickeringLight
   strength: 0.45
   speed: 5
 --- !u!108 &443749071
@@ -1058,7 +1058,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76d60439f57aa446ab31bb9254e2f033, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuTarget
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuTarget
   moving: {fileID: 0}
   hoverTurn: {x: 0, y: 0, z: 3.5}
   hoverShift: {x: 0, y: 0, z: 0.06}
@@ -6201,7 +6201,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76d60439f57aa446ab31bb9254e2f033, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuTarget
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuTarget
   moving: {fileID: 705239972}
   hoverTurn: {x: 0, y: 0, z: 3.5}
   hoverShift: {x: 0, y: 0, z: 0.06}
@@ -6217,7 +6217,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76d60439f57aa446ab31bb9254e2f033, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuTarget
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuTarget
   moving: {fileID: 705239970}
   hoverTurn: {x: 0, y: 0, z: 3.5}
   hoverShift: {x: 0, y: 0, z: 0.06}
@@ -6328,7 +6328,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1120e256da1504d26993a0cc9551b5ad, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.FlickeringLight
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.FlickeringLight
   strength: 0.45
   speed: 5
 --- !u!108 &777803406
@@ -6457,7 +6457,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54e9d6ab1d39f4f018b74f3e71de4815, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuController
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuController
   input: {fileID: 1222777913}
   hud: {fileID: 1342286216}
   walker: {fileID: 172584133}
@@ -6480,7 +6480,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 049976bb34e3b4030be922ec6d9f4323, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.WindowWatcher
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.WindowWatcher
   figure: {fileID: 144368866}
   stay: {x: 6, y: 15}
   away: {x: 9, y: 24}
@@ -6496,7 +6496,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86a1ef0034ed24b778ca1cf1c41b35ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuInput
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuInput
   point: {fileID: -1053153386675858888, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   select: {fileID: -3399435666026250168, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   goInside: {fileID: 696927661599754477, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
@@ -6590,7 +6590,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fcc100e2da85c49c6bf539a534b5b17e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Menu::GambitDefense.Menu.MenuHud
+  m_EditorClassIdentifier: YourMoveStranger.Menu::YourMoveStranger.Menu.MenuHud
 --- !u!114 &1342286217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6785,7 +6785,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b73c10c74dd94973933b37e74ce5a6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SoundPlayer
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SoundPlayer
 --- !u!4 &1443230036
 Transform:
   m_ObjectHideFlags: 0

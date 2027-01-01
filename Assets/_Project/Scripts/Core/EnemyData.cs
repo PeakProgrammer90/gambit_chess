@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     public enum EnemyBehaviour
     {
@@ -12,7 +12,7 @@ namespace GambitDefense.Core
     }
 
     /// <summary>One enemy piece or boss.</summary>
-    [CreateAssetMenu(menuName = "Gambit Defense/Enemy")]
+    [CreateAssetMenu(menuName = "Your Move, Stranger/Enemy")]
     public sealed class EnemyData : PieceData
     {
         [Header("Strength")]

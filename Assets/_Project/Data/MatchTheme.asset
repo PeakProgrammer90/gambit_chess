@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ec60f603515b432da355e95d997d56f, type: 3}
   m_Name: MatchTheme
-  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.MatchTheme
+  m_EditorClassIdentifier: YourMoveStranger.Match::YourMoveStranger.Match.MatchTheme
   build: {r: 0.3372549, g: 0.42352942, b: 0.5019608, a: 1}
   attack: {r: 0.5176471, g: 0.59607846, b: 0.65882355, a: 1}
   ownMove: {r: 0.3372549, g: 0.42352942, b: 0.5019608, a: 1}

@@ -1,7 +1,7 @@
-using GambitDefense.Common;
+using YourMoveStranger.Common;
 using UnityEngine;
 
-namespace GambitDefense.Hub
+namespace YourMoveStranger.Hub
 {
     /// <summary>Footsteps and voices in the rooms of the cabin.</summary>
     public sealed class HubSounds : MonoBehaviour

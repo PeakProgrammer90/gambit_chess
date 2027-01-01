@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Common
+namespace YourMoveStranger.Common
 {
     /// <summary>A door leaf that swings on its hinge.</summary>
     public sealed class SwingDoor : MonoBehaviour

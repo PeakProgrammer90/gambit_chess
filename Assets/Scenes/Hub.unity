@@ -1544,7 +1544,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 144368866}
   fullAngle: 78
   settleTime: 0.45
@@ -1559,7 +1559,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 144368868}
   spot: {fileID: 1413225393}
   lamp: {fileID: 0}
@@ -1705,7 +1705,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff742d59bbb2245ccb0a8476cb0d3551, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.RoomFront
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.RoomFront
   hubCamera: {fileID: 172584133}
 --- !u!1 &163536671
 GameObject:
@@ -2109,7 +2109,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfed159cf88654a2bbbe45b8c2c042ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubCamera
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubCamera
   player: {fileID: 705239970}
   offset: {x: 0, y: 2.95, z: -5.9}
   settleTime: 0.45
@@ -2583,7 +2583,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 773fad5649d584e6ca9dd6546910ff71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubRoom
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubRoom
   table: {fileID: 1689492557}
   entry: {fileID: 1457381277}
   exit: {fileID: 1826894393}
@@ -4500,7 +4500,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 450660593}
   spot: {fileID: 592501056}
   lamp: {fileID: 1801159710}
@@ -4516,7 +4516,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 450660590}
   fullAngle: 78
   settleTime: 0.45
@@ -5327,7 +5327,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 773fad5649d584e6ca9dd6546910ff71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubRoom
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubRoom
   table: {fileID: 1758099290}
   entry: {fileID: 904890196}
   exit: {fileID: 1374349537}
@@ -6629,7 +6629,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 691891761}
   spot: {fileID: 870728847}
   lamp: {fileID: 12624172}
@@ -6645,7 +6645,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 691891758}
   fullAngle: 78
   settleTime: 0.45
@@ -6725,7 +6725,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.PersonView
 --- !u!4 &705239970 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1368156772209607075, guid: ee9cca308670c48d696615af22d3e3a5, type: 3}
@@ -6747,7 +6747,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1aae2a36c532f4fcf95b40af2c9344b2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubPlayer
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubPlayer
   speed: 3.2
   acceleration: 14
   turnSpeed: 720
@@ -7468,7 +7468,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 773144482}
   fullAngle: 78
   settleTime: 0.45
@@ -7483,7 +7483,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 773144484}
   spot: {fileID: 1643246699}
   lamp: {fileID: 0}
@@ -8229,7 +8229,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.PersonView
 --- !u!1001 &869620402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8302,7 +8302,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.PersonView
 --- !u!1 &870728846
 GameObject:
   m_ObjectHideFlags: 0
@@ -8801,7 +8801,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 904890193}
   fullAngle: 78
   settleTime: 0.45
@@ -8816,7 +8816,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 904890195}
   spot: {fileID: 635034160}
   lamp: {fileID: 0}
@@ -9005,7 +9005,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff742d59bbb2245ccb0a8476cb0d3551, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.RoomFront
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.RoomFront
   hubCamera: {fileID: 172584133}
 --- !u!1001 &925378756
 PrefabInstance:
@@ -9157,7 +9157,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.PersonView
 --- !u!1 &954698638
 GameObject:
   m_ObjectHideFlags: 0
@@ -9286,7 +9286,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff742d59bbb2245ccb0a8476cb0d3551, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.RoomFront
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.RoomFront
   hubCamera: {fileID: 172584133}
 --- !u!1001 &976652248
 PrefabInstance:
@@ -9986,7 +9986,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff742d59bbb2245ccb0a8476cb0d3551, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.RoomFront
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.RoomFront
   hubCamera: {fileID: 172584133}
 --- !u!1 &1087550026
 GameObject:
@@ -10585,7 +10585,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 773fad5649d584e6ca9dd6546910ff71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubRoom
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubRoom
   table: {fileID: 1455270177}
   entry: {fileID: 144368869}
   exit: {fileID: 450660592}
@@ -11851,7 +11851,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc98ec7703e214efd9a1aa15906e2ed8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubTable
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubTable
   opponent: {fileID: 860531938}
   lamp: {fileID: 1786614235}
   emptyChair: {fileID: 874867992}
@@ -12222,7 +12222,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 1374349538}
   spot: {fileID: 1926040640}
   lamp: {fileID: 1931816044}
@@ -12238,7 +12238,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 1374349535}
   fullAngle: 78
   settleTime: 0.45
@@ -12789,7 +12789,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70c295ddbfeee41c1886214118118f72, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubSounds
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubSounds
   player: {fileID: 1421055097}
   sounds: {fileID: 11400000, guid: 22ed6b2868f2746f2ad2be6e4a137ba2, type: 2}
   walker: {fileID: 705239969}
@@ -12804,7 +12804,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b73c10c74dd94973933b37e74ce5a6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SoundPlayer
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SoundPlayer
 --- !u!4 &1421055098
 Transform:
   m_ObjectHideFlags: 0
@@ -13087,7 +13087,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc98ec7703e214efd9a1aa15906e2ed8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubTable
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubTable
   opponent: {fileID: 2115976382}
   lamp: {fileID: 1818103574}
   emptyChair: {fileID: 561871485}
@@ -13189,7 +13189,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 1457381274}
   fullAngle: 78
   settleTime: 0.45
@@ -13204,7 +13204,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 1457381276}
   spot: {fileID: 1219191549}
   lamp: {fileID: 0}
@@ -13815,7 +13815,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ff6351cf4c3f4ff0be699aa961beeed, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubInput
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubInput
   move: {fileID: -5102803767310753225, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   interact: {fileID: -4030942488831217453, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
   pause: {fileID: -3512911291278384445, guid: ecc3c45e82e9a42d7997bb64d65b2606, type: 3}
@@ -13830,7 +13830,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0882f5a15d7484396b9540d99f151965, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubController
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubController
   tournament: {fileID: 11400000, guid: 35b0e3ee45e354472a4ccb556bb1e5ff, type: 2}
   rooms:
   - {fileID: 203601511}
@@ -14663,7 +14663,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 29c5a11d7a40e4f24947261bf48cb67f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubHud
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubHud
 --- !u!114 &1642809655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14868,7 +14868,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc98ec7703e214efd9a1aa15906e2ed8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubTable
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubTable
   opponent: {fileID: 869620404}
   lamp: {fileID: 1844588092}
   emptyChair: {fileID: 189555281}
@@ -15315,7 +15315,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc98ec7703e214efd9a1aa15906e2ed8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubTable
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubTable
   opponent: {fileID: 925435065}
   lamp: {fileID: 684959511}
   emptyChair: {fileID: 2117417188}
@@ -16073,7 +16073,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5846bbe8100b4769b9f3affa5e720ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubDoor
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubDoor
   door: {fileID: 1826894394}
   spot: {fileID: 226440383}
   lamp: {fileID: 1087550027}
@@ -16089,7 +16089,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34f6c48a9bfce4db48b36620c2e778f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.SwingDoor
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.SwingDoor
   leaf: {fileID: 1826894391}
   fullAngle: 78
   settleTime: 0.45
@@ -18114,7 +18114,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 773fad5649d584e6ca9dd6546910ff71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Hub::GambitDefense.Hub.HubRoom
+  m_EditorClassIdentifier: YourMoveStranger.Hub::YourMoveStranger.Hub.HubRoom
   table: {fileID: 1322804110}
   entry: {fileID: 773144485}
   exit: {fileID: 691891760}
@@ -19307,7 +19307,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7dfd83133294492abdd55cd78844eb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.PersonView
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.PersonView
 --- !u!1001 &2117417186
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19584,7 +19584,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 097842e2dbbad45fc9ccc615e744a013, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: GambitDefense.Common::GambitDefense.Common.HouseNoises
+  m_EditorClassIdentifier: YourMoveStranger.Common::YourMoveStranger.Common.HouseNoises
   sounds: {fileID: 11400000, guid: 22ed6b2868f2746f2ad2be6e4a137ba2, type: 2}
   source: {fileID: 2137550946}
   breaks: {x: 11, y: 34}

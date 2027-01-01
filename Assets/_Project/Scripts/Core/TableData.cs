@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace GambitDefense.Core
+namespace YourMoveStranger.Core
 {
     [Serializable]
     public sealed class WaveGroup
@@ -83,7 +83,7 @@ namespace GambitDefense.Core
     }
 
     /// <summary>One opponent: the board, the economy and all waves.</summary>
-    [CreateAssetMenu(menuName = "Gambit Defense/Table")]
+    [CreateAssetMenu(menuName = "Your Move, Stranger/Table")]
     public sealed class TableData : ScriptableObject
     {
         public string opponentName;

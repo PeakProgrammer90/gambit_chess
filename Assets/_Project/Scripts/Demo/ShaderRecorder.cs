@@ -2,13 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using GambitDefense.Common;
-using GambitDefense.Core;
-using GambitDefense.Match;
+using YourMoveStranger.Common;
+using YourMoveStranger.Core;
+using YourMoveStranger.Match;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
-namespace GambitDefense.Demo
+namespace YourMoveStranger.Demo
 {
     /// <summary>
     /// Plays through the whole game by itself and writes down everything the graphics chip has to prepare for it.

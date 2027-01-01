@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace GambitDefense.Match
+namespace YourMoveStranger.Match
 {
     /// <summary>Every colour the match uses on the board. Blue belongs to the player, red is danger, gold is the enemy's next move.</summary>
-    [CreateAssetMenu(menuName = "Gambit Defense/Match Theme")]
+    [CreateAssetMenu(menuName = "Your Move, Stranger/Match Theme")]
     public sealed class MatchTheme : ScriptableObject
     {
         [Header("Player")]

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GambitDefense.Menu
+namespace YourMoveStranger.Menu
 {
     /// <summary>Something on the mountain that can be clicked. It moves a little while the mouse is over it.</summary>
     [RequireComponent(typeof(Collider))]

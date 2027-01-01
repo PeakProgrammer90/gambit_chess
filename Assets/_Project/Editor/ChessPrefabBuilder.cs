@@ -26,7 +26,7 @@ public static class ChessPrefabBuilder
         ("King", 1.0f)
     };
 
-    [MenuItem("Gambit Defense/Build Chess Prefabs")]
+    [MenuItem("Your Move, Stranger/Build Chess Prefabs")]
     public static void BuildAll()
     {
         EnsureFolder(MaterialFolder);
