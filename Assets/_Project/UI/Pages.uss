@@ -18,7 +18,7 @@
 .choice { margin: 0 24px 0 0; padding: 0 4px 6px 4px; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); font-size: 46px; color: var(--faded); }
 .choice:hover { background-color: rgba(0, 0, 0, 0); color: var(--bone); }
 .choice.chosen { color: var(--bright); background-image: url("Pictures/rule.png"); background-size: 100% 12px; background-position: left bottom; background-repeat: no-repeat; -unity-background-image-tint-color: var(--red); }
-.sharpness-share { font-size: 46px; min-width: 110px; padding-left: 4px; color: var(--bright); }
+.resolution-share { font-size: 46px; min-width: 110px; padding-left: 4px; color: var(--bright); }
 .note { font-size: 32px; width: 340px; color: var(--faded); }
 .note.small { font-size: 32px; width: 460px; padding-left: 4px; }
 .start-over { font-size: 62px; width: 290px; align-self: center; background-size: 210px 12px; color: var(--bone); }

@@ -8,10 +8,10 @@ using UnityEngine;
 namespace YourMoveStranger.Menu
 {
     /// <summary>
-    /// Times the title screen when the game is played for the first time, and lowers the sharpness if matches would clearly be too slow.
+    /// Times the title screen when the game is played for the first time, and lowers the resolution if matches would clearly be too slow.
     /// Nobody sees the title in the meantime, but it is still drawn in full behind the black of <see cref="MenuHud"/>, so the times are right.
     /// </summary>
-    public sealed class SharpnessTrial : MonoBehaviour
+    public sealed class ResolutionTrial : MonoBehaviour
     {
         /// <summary>Right after loading everything is slower than usual, and the computer still compiles the shaders.</summary>
         private const float Settling = 2f;
@@ -43,7 +43,7 @@ namespace YourMoveStranger.Menu
         public static bool IsNeeded => !PictureDetail.IsChosen && !SceneFlow.IsComingOut && !Application.isEditor && PictureDetail.GetLowest(Screen.height) < 1f;
 #endif
 
-        /// <summary>Pictures in a second that a match should reach with every pixel, and then with the chosen sharpness.</summary>
+        /// <summary>Pictures in a second that a match should reach with every pixel, and then with the chosen resolution.</summary>
         public event Action<float, float> Finished;
 
         private IEnumerator Start()

@@ -78,7 +78,7 @@ namespace YourMoveStranger.Menu
 
         private void Open()
         {
-            if (!SharpnessTrial.IsNeeded)
+            if (!ResolutionTrial.IsNeeded)
             {
                 Reveal();
                 return;
@@ -89,7 +89,7 @@ namespace YourMoveStranger.Menu
             noticeText.text = "On the first start, the game checks how fast this computer is. It takes a few seconds.";
             noticeClose.visible = false;
             notice.RemoveFromClassList(Quiet);
-            gameObject.AddComponent<SharpnessTrial>().Finished += ShowResult;
+            gameObject.AddComponent<ResolutionTrial>().Finished += ShowResult;
         }
 
         /// <summary>The landscape has been moving behind the black all the time, so nothing jumps when it appears.</summary>
@@ -105,13 +105,13 @@ namespace YourMoveStranger.Menu
         private void ShowResult(float framesBefore, float framesAfter)
         {
             string share = $"{PictureDetail.Share * 100f:0}%";
-            string result = framesBefore >= SharpnessTrial.GoodEnough
-                ? $"Matches should run at {InWords(framesBefore)} frames per second here. Nothing was changed."
+            string result = framesBefore >= ResolutionTrial.GoodEnough
+                ? $"The game should run at {InWords(framesBefore)} frames per second here. Nothing was changed."
                 : PictureDetail.Share < 1f
-                    ? $"Matches would only run at {InWords(framesBefore)} frames per second here. Sharpness is now {share} instead of 100%, which makes it {InWords(framesAfter)}."
-                    : $"Matches may only run at {InWords(framesBefore)} frames per second here. Lowering the sharpness did not help, so nothing was changed.";
+                    ? $"The game would only run at {InWords(framesBefore)} frames per second here. Resolution is now {share} instead of 100%, which makes it {InWords(framesAfter)}."
+                    : $"The game may only run at {InWords(framesBefore)} frames per second here. Lowering the resolution did not help, so nothing was changed.";
             noticeTitle.text = "All set";
-            noticeText.text = result + "\n\nYou can change Sharpness and Frame rate in the settings.";
+            noticeText.text = result + "\n\nYou can change Resolution and Frame rate in the settings.";
             noticeClose.visible = true;
             hasResult = true;
         }

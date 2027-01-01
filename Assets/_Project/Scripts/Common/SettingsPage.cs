@@ -19,10 +19,10 @@ namespace YourMoveStranger.Common
         private readonly Button fullscreenOn;
         private readonly Button fullscreenOff;
         private readonly Dictionary<Button, int> frameRates = new Dictionary<Button, int>();
-        private readonly VisualElement sharpness;
-        private readonly InkStrokes sharpnessStrokes;
-        private readonly Label sharpnessShare;
-        private readonly Label sharpnessNote;
+        private readonly VisualElement resolution;
+        private readonly InkStrokes resolutionStrokes;
+        private readonly Label resolutionShare;
+        private readonly Label resolutionNote;
         private readonly Button startOver;
         private readonly Label startOverNote;
         private bool isSure;
@@ -49,10 +49,10 @@ namespace YourMoveStranger.Common
             AddFrameRate("framesScreen", FrameRate.MatchScreen);
             AddFrameRate("framesUnlimited", FrameRate.Unlimited);
             page.Q("framesUnlimited").EnableInClassList(Hidden, !FrameRate.CanBeUnlimited);
-            sharpness = page.Q("sharpness");
-            sharpnessStrokes = new InkStrokes(sharpness, SetSharpness);
-            sharpnessShare = page.Q<Label>("sharpnessShare");
-            sharpnessNote = page.Q<Label>("sharpnessNote");
+            resolution = page.Q("resolution");
+            resolutionStrokes = new InkStrokes(resolution, SetResolution);
+            resolutionShare = page.Q<Label>("resolutionShare");
+            resolutionNote = page.Q<Label>("resolutionNote");
             startOver = page.Q<Button>("startOver");
             startOver.clicked += OnStartOver;
             startOverNote = page.Q<Label>("startOverNote");
@@ -67,7 +67,7 @@ namespace YourMoveStranger.Common
             volume.Show(SoundVolume.Level);
             ShowFullscreen(Screen.fullScreen);
             ShowFrameRate();
-            ShowSharpness();
+            ShowResolution();
             ShowStartOver();
             pages.Show(page);
         }
@@ -127,32 +127,32 @@ namespace YourMoveStranger.Common
             }
         }
 
-        // How far down the sharpness may go depends on the window, which can change at any time.
+        // How far down the resolution may go depends on the window, which can change at any time.
         private void WatchWindow()
         {
             if (IsOpen && Screen.height != shownHeight)
             {
-                ShowSharpness();
+                ShowResolution();
             }
         }
 
-        /// <param name="place">0 is the lowest sharpness this window allows, 1 is every pixel.</param>
-        private void SetSharpness(float place)
+        /// <param name="place">0 is the lowest resolution this window allows, 1 is every pixel.</param>
+        private void SetResolution(float place)
         {
             PictureDetail.Share = Mathf.Lerp(PictureDetail.GetLowest(shownHeight), 1f, place);
-            ShowSharpness();
+            ShowResolution();
         }
 
-        private void ShowSharpness()
+        private void ShowResolution()
         {
             shownHeight = Screen.height;
             float lowest = PictureDetail.GetLowest(shownHeight);
             float share = PictureDetail.GetShare(shownHeight);
             bool hasChoice = lowest < 1f;
-            sharpness.EnableInClassList(Hidden, !hasChoice);
-            sharpnessStrokes.Show(Mathf.InverseLerp(lowest, 1f, share));
-            sharpnessShare.text = $"{share * 100f:0}%";
-            sharpnessNote.text = hasChoice ? "Less is faster, but blurry." : "No lower in this window.";
+            resolution.EnableInClassList(Hidden, !hasChoice);
+            resolutionStrokes.Show(Mathf.InverseLerp(lowest, 1f, share));
+            resolutionShare.text = $"{share * 100f:0}%";
+            resolutionNote.text = hasChoice ? "Less is faster, but blurry." : "No lower in this window.";
         }
 
         private void OnStartOver()

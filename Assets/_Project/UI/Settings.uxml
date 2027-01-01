@@ -22,13 +22,13 @@
                 <ui:Button name="framesUnlimited" text="unlimited" class="choice" focusable="false" />
             </ui:VisualElement>
             <ui:VisualElement class="row setting tall" picking-mode="Ignore">
-                <ui:Label text="Sharpness" class="carved setting-name" picking-mode="Ignore" />
+                <ui:Label text="Resolution" class="carved setting-name" picking-mode="Ignore" />
                 <ui:VisualElement picking-mode="Ignore">
                     <ui:VisualElement class="row" picking-mode="Ignore">
-                        <ui:VisualElement name="sharpness" class="strokes" />
-                        <ui:Label name="sharpnessShare" class="spoken sharpness-share" picking-mode="Ignore" />
+                        <ui:VisualElement name="resolution" class="strokes" />
+                        <ui:Label name="resolutionShare" class="spoken resolution-share" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:Label name="sharpnessNote" class="spoken note small" picking-mode="Ignore" />
+                    <ui:Label name="resolutionNote" class="spoken note small" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="startOverRow" class="row setting" picking-mode="Ignore">
