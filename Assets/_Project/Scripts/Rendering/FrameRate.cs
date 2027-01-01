@@ -12,6 +12,12 @@ namespace GambitDefense.Rendering
         public const int MatchScreen = 0;
         public const int Unlimited = -1;
 
+        /// <summary>
+        /// False on a Mac. macOS never shows more pictures than the screen has, and a game that draws as fast as it can keeps it so busy
+        /// that it shows fewer: 120 in a second with the limit of the screen, 50 and less without one.
+        /// </summary>
+        public static bool CanBeUnlimited => Application.platform != RuntimePlatform.OSXPlayer && Application.platform != RuntimePlatform.OSXEditor;
+
         private const string LimitKey = "GambitDefense.FrameRate";
         /// <summary>Unity cannot leave out more of the screen's pictures than this.</summary>
         private const int LongestWait = 4;
@@ -51,6 +57,7 @@ namespace GambitDefense.Rendering
         private static void Start()
         {
             limit = SavedValues.GetInt(LimitKey, MatchScreen);
+            limit = limit == Unlimited && !CanBeUnlimited ? MatchScreen : limit;
             isFree = false;
             nextLook = 0f;
             Apply();

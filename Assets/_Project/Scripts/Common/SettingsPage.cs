@@ -48,6 +48,7 @@ namespace GambitDefense.Common
             AddFrameRate("frames60", 60);
             AddFrameRate("framesScreen", FrameRate.MatchScreen);
             AddFrameRate("framesUnlimited", FrameRate.Unlimited);
+            page.Q("framesUnlimited").EnableInClassList(Hidden, !FrameRate.CanBeUnlimited);
             sharpness = page.Q("sharpness");
             sharpnessStrokes = new InkStrokes(sharpness, SetSharpness);
             sharpnessShare = page.Q<Label>("sharpnessShare");
