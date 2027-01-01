@@ -68,7 +68,7 @@ My project/
 
 ## Fertiges Spiel testen (macOS)
 
-`./play.sh` baut das Spiel und startet es mit Apples Leistungsanzeige. Unity darf dabei offen sein, im Build landet nur, was gespeichert ist. Spielstand und Einstellungen liegen in `Builds/Progress`. Löschen von `Builds` entfernt alles.
+`./play.sh` baut das Spiel und startet es. Unity darf dabei offen sein, im Build landet nur, was gespeichert ist. Spielstand und Einstellungen liegen in `Builds/Progress`. Löschen von `Builds` entfernt alles.
 
 `./play.sh demo` baut eine Version zum Vorführen und Testen: Alle Türen sind offen, gespeichert wird nichts. Die Taste H zeigt im Spiel diese Kürzel an:
 
@@ -79,6 +79,14 @@ My project/
 | M | 100 Material |
 | V | Match gewinnen |
 | L | Match verlieren |
+
+Beide starten mit `--hud` zusätzlich Apples Leistungsanzeige, zum Beispiel `./play.sh demo --hud full`:
+
+| Stufe | Zeigt |
+|---|---|
+| `fps` | Nur die Bilder pro Sekunde |
+| `normal` | Dazu Auflösung, Speicher und Zeit pro Bild. Gilt auch ohne Angabe |
+| `full` | Alles, was Apple messen kann. Das kostet selbst etwas Leistung |
 
 ## Assets und Lizenzen
 

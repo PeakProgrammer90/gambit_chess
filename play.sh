@@ -1,6 +1,10 @@
 #!/bin/bash
-# play.sh       builds the game the way players get it and starts it with Apple's performance HUD.
-# play.sh demo  builds it for showing and testing: every door is open, nothing is saved, and H lists extra keys.
+# play.sh [demo] [--hud [fps|normal|full]]
+#
+# Without demo it builds the game the way players get it. With demo it builds a version for showing and testing:
+# every door is open, nothing is saved, and H lists extra keys.
+# --hud starts it with Apple's performance HUD: only the frame rate (fps), Apple's usual selection (normal),
+# or everything it can measure (full), which takes a little time in every frame itself. Without a level it is normal.
 # Both wait until the game is closed, and both run as fast as the finished game.
 # Everything stays in the folder Builds next to this file. Works while the project is open in Unity.
 set -euo pipefail
@@ -15,11 +19,44 @@ name=$(sed -n 's/^  productName: //p' "$project/ProjectSettings/ProjectSettings.
 version=$(sed -n 's/^m_EditorVersion: //p' "$project/ProjectSettings/ProjectVersion.txt")
 unity="/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity"
 
-case "${1:-}" in
-    "") game="$builds/$name.app"; id="test.your-move-stranger"; hud=1; symbols="{}" ;;
-    demo) game="$builds/$name Demo.app"; id="test.your-move-stranger.demo"; hud=0; symbols='\n    Standalone: DEMO_BUILD' ;;
-    *) echo "Use play.sh or play.sh demo."; exit 1 ;;
+show_usage() {
+    echo "Use: play.sh [demo] [--hud [fps|normal|full]]"
+    exit 1
+}
+
+demo=0
+hud=0
+level=normal
+while [ $# -gt 0 ]; do
+    case "$1" in
+        demo) demo=1 ;;
+        --hud)
+            hud=1
+            case "${2:-}" in
+                fps|normal|full) level=$2; shift ;;
+            esac ;;
+        *) show_usage ;;
+    esac
+    shift
+done
+
+# The names of the metrics are in "man MetalPerformanceHUD". Its named layouts, such as Full, leave the HUD empty on macOS 27.2.
+metrics=device,layersize,memory,gamemode,fps,gputime,frameinterval,frameintervalgraph
+timeline=0
+case $level in
+    fps) metrics=fps ;;
+    full)
+        metrics=device,rosetta,layersize,layerscale,memory,refreshrate,thermal,gamemode,framenumber,fps,fpsgraph
+        metrics=$metrics,gputime,presentdelay,frameinterval,frameintervalgraph,frameintervalhistogram,metalcpu
+        metrics=$metrics,shaders,disk,gputimeline,toplabeledcommandbuffers,toplabeledencoders
+        timeline=1 ;;
 esac
+
+if [ $demo = 1 ]; then
+    game="$builds/$name Demo.app"; id="test.your-move-stranger.demo"; symbols='\n    Standalone: DEMO_BUILD'
+else
+    game="$builds/$name.app"; id="test.your-move-stranger"; symbols="{}"
+fi
 
 # Unity and macOS name the files they leave outside this folder after the company and the id above.
 # With names of its own, this build never touches what the Unity editor or another build of the game has saved.
@@ -71,7 +108,7 @@ if ! "$unity" -batchmode -quit -projectPath "$copy" -buildOSXUniversalPlayer "$g
     exit 1
 fi
 echo "Built in $((SECONDS - start)) seconds."
-if [ "${1:-}" = demo ]; then
+if [ $demo = 1 ]; then
     echo "Nothing is saved. Press H in the game for the extra keys."
 else
     echo "Progress is kept in $progress"
@@ -80,4 +117,5 @@ fi
 if [ -d "$shaders" ] && [ ! -d "$system_shaders" ]; then
     mv "$shaders" "$system_shaders"
 fi
-open -W --env MTL_HUD_ENABLED=$hud "$game" --args -logFile "$builds/game.log"
+open -W --env MTL_HUD_ENABLED=$hud --env MTL_HUD_ELEMENTS=$metrics --env MTL_HUD_ENCODER_TIMING_ENABLED=$timeline \
+    "$game" --args -logFile "$builds/game.log"
