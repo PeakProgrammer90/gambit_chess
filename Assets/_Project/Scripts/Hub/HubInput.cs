@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Utilities;
 
 namespace GambitDefense.Hub
 {
@@ -9,6 +10,11 @@ namespace GambitDefense.Hub
     {
         [SerializeField] private InputActionReference move;
         [SerializeField] private InputActionReference interact;
+
+        private IDisposable anyButton;
+
+        /// <summary>Any key or button at all.</summary>
+        public event Action Pressed;
 
         public event Action Interacted;
 
@@ -21,10 +27,12 @@ namespace GambitDefense.Hub
         {
             interact.action.performed += OnInteract;
             move.action.actionMap.Enable();
+            anyButton = InputSystem.onAnyButtonPress.Call(_ => Pressed?.Invoke());
         }
 
         private void OnDisable()
         {
+            anyButton.Dispose();
             move.action.actionMap.Disable();
             interact.action.performed -= OnInteract;
         }

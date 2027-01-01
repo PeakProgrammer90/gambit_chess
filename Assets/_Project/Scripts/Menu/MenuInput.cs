@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Utilities;
 
 namespace GambitDefense.Menu
 {
@@ -11,6 +12,11 @@ namespace GambitDefense.Menu
         [SerializeField] private InputActionReference select;
         [SerializeField] private InputActionReference goInside;
         [SerializeField] private InputActionReference back;
+
+        private IDisposable anyButton;
+
+        /// <summary>Any key or button at all.</summary>
+        public event Action Pressed;
 
         public event Action Selected;
         public event Action WentInside;
@@ -24,10 +30,12 @@ namespace GambitDefense.Menu
             goInside.action.performed += OnGoInside;
             back.action.performed += OnBack;
             point.action.actionMap.Enable();
+            anyButton = InputSystem.onAnyButtonPress.Call(_ => Pressed?.Invoke());
         }
 
         private void OnDisable()
         {
+            anyButton.Dispose();
             point.action.actionMap.Disable();
             select.action.performed -= OnSelect;
             goInside.action.performed -= OnGoInside;

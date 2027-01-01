@@ -69,6 +69,9 @@ namespace GambitDefense.Hub
         public void Open() => door.Target = 1f;
         public void Close() => door.Target = 0f;
 
+        /// <summary>Closes the door without the movement.</summary>
+        public void Shut() => door.Snap(0f);
+
         /// <summary>Opens the door without the movement, for somebody who comes in.</summary>
         public void StandOpen() => door.Snap(1f);
 

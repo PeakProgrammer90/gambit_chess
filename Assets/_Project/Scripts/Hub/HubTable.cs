@@ -16,10 +16,12 @@ namespace GambitDefense.Hub
     public sealed class HubTable : HubPlace
     {
         private const float EyeHeight = 1.5f;
+        private const float BesideChair = 0.5f;
 
         [SerializeField] private PersonView opponent;
         [SerializeField] private Light lamp;
         [SerializeField] private GameObject emptyChair;
+        [Tooltip("Never shown. Its head is where the player's head goes.")]
         [SerializeField] private GameObject seatedPlayer;
         [Tooltip("Where the camera goes when the player sits down.")]
         [SerializeField] private Transform seatView;
@@ -68,18 +70,21 @@ namespace GambitDefense.Hub
             opponent.Watch(visitor, EyeHeight);
         }
 
-        public void SitDown()
+        /// <summary>Where somebody stands before sitting down, next to the chair on the side they come from.</summary>
+        public Vector3 GetPlaceBeside(Vector3 visitor)
         {
-            seatedPlayer.SetActive(true);
-            opponent.Watch(null);
-            opponent.LookAt(seatedPlayer.transform.position + Vector3.up * EyeHeight, 60f);
+            float side = visitor.x < Position.x ? -1f : 1f;
+            return Position + new Vector3(side * BesideChair, 0f, 0f);
         }
+
+        /// <summary>The player's head when sitting.</summary>
+        public Vector3 SeatedHead => seatedPlayer.GetComponent<PersonView>().Head.position;
 
         private void Update()
         {
-            // Old bulbs flicker now and then.
+            // Old bulbs get weaker now and then.
             float noise = Mathf.PerlinNoise(Time.time * 3f, transform.position.x * 7.3f);
-            lamp.intensity = Glow * (noise > 0.9f ? fullLight * 0.5f : fullLight);
+            lamp.intensity = Glow * fullLight * (1f - 0.45f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.84f, 0.96f, noise)));
         }
     }
 }

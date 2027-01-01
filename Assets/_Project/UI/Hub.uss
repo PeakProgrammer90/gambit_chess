@@ -12,7 +12,8 @@
 .room-name { position: absolute; left: 0; right: 0; top: 70px; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 60px; color: var(--paper); -unity-text-align: upper-center; transition-property: opacity; transition-duration: 1.2s; }
 .room-name.quiet { opacity: 0; }
 
-.keys { position: absolute; left: 28px; bottom: 24px; padding: 6px 14px; font-size: 24px; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); }
+.keys { position: absolute; left: 28px; bottom: 24px; padding: 6px 14px; font-size: 24px; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); transition-property: opacity; transition-duration: 0.35s; }
+.keys.quiet { opacity: 0; }
 .talk { position: absolute; left: 29%; width: 42%; bottom: 44px; padding: 24px 36px; rotate: -0.4deg; }
 .speaker { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 38px; padding: 0; margin: 0; color: rgb(168, 62, 50); }
 .line { font-size: 36px; min-height: 76px; }

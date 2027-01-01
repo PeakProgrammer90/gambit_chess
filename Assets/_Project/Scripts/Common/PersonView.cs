@@ -113,6 +113,7 @@ namespace GambitDefense.Common
             leftArmRotation = leftArm.localRotation;
             rightArmRotation = rightArm.localRotation;
             hasLegs = leftLeg != null && rightLeg != null;
+            SteadyInk.Hold(this);
 
             if (hasLegs)
             {

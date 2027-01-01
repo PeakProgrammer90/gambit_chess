@@ -15,6 +15,7 @@ namespace GambitDefense.Common
         private readonly Renderer[] parts;
         private readonly List<Material> materials = new List<Material>();
         private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+        private readonly MaterialPropertyBlock usual = new MaterialPropertyBlock();
         private float shown = 1f;
 
         public DarkenedFigure(Component figure)
@@ -37,6 +38,7 @@ namespace GambitDefense.Common
             foreach (Renderer part in parts)
             {
                 part.GetSharedMaterials(materials);
+                part.GetPropertyBlock(usual);
 
                 for (int i = 0; i < materials.Count; i++)
                 {
@@ -44,6 +46,7 @@ namespace GambitDefense.Common
 
                     if (light < 1f)
                     {
+                        block.SetFloat(SteadyInk.Seed, usual.HasFloat(SteadyInk.Seed) ? usual.GetFloat(SteadyInk.Seed) : -1f);
                         block.SetColor(BaseColor, materials[i].GetColor(BaseColor) * light);
                         block.SetFloat(Halo, light < HaloFrom ? 0f : materials[i].GetFloat(Halo));
                     }

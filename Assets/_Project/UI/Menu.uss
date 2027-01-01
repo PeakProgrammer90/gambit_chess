@@ -2,6 +2,7 @@
 .title-line { position: absolute; left: 84px; top: 36px; font-size: 158px; color: var(--bright); }
 .title-line.second { left: 176px; top: 150px; }
 .title-rule { position: absolute; left: 100px; top: 372px; }
+.keys { position: absolute; left: 40px; bottom: 26px; padding: 0; margin: 0; font-size: 26px; color: var(--faded); transition-property: opacity; transition-duration: 0.5s; }
 
 /* On the title screen only the edge of the darkness is there. It closes in when the settings open. */
 .title-shade { width: 1160px; translate: -490px 0; transition-property: translate; transition-duration: 0.5s; transition-timing-function: ease-out; }

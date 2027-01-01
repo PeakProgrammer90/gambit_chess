@@ -15,6 +15,7 @@ Shader "Gambit Defense/Woodcut"
         _CutSize ("Pixels Between Cuts", Range(4, 24)) = 9
         _CutAngle ("Cut Angle", Range(0, 180)) = 90
         _AngleSpread ("Angle Spread Between Objects", Range(0, 180)) = 30
+        [HideInInspector] _Seed ("Set By SteadyInk", Float) = -1
     }
     SubShader
     {
@@ -35,6 +36,7 @@ Shader "Gambit Defense/Woodcut"
             float _CutSize;
             float _CutAngle;
             float _AngleSpread;
+            float _Seed;
         CBUFFER_END
         ENDHLSL
 
@@ -124,7 +126,8 @@ Shader "Gambit Defense/Woodcut"
             {
                 half3 normalWS = normalize(input.normalWS) * (isFront ? 1.0 : -1.0);
                 float3 origin = float3(UNITY_MATRIX_M._m03, UNITY_MATRIX_M._m13, UNITY_MATRIX_M._m23);
-                float random = Hash(origin.xz * 7.13 + origin.y * 3.7 + 11.0);
+                // Every object is cut in its own direction. Things that move keep the one they started with.
+                float random = _Seed >= 0.0 ? _Seed : Hash(origin.xz * 7.13 + origin.y * 3.7 + 11.0);
                 // Carved models number their parts, so each one gets its own cuts and outline.
                 random = _Parts > 0.5 ? frac(random + input.uv.x) : random;
 

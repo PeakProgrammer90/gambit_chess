@@ -13,10 +13,12 @@ namespace GambitDefense.Menu
         private const string Open = "open";
         private const string Quiet = "quiet";
         private const string Chosen = "chosen";
+        private const float FirstFade = 0.9f;
 
         private VisualElement root;
         private VisualElement title;
         private VisualElement settings;
+        private VisualElement keys;
         private Button fullscreenOn;
         private Button fullscreenOff;
         private Button startOver;
@@ -33,6 +35,7 @@ namespace GambitDefense.Menu
             root = GetComponent<UIDocument>().rootVisualElement;
             title = root.Q("title");
             settings = root.Q("settings");
+            keys = root.Q("keys");
             fade = new ScreenFade(root.Q("fade"));
             _ = new VolumeStrokes(root.Q("volume"));
             fullscreenOn = root.Q<Button>("fullscreenOn");
@@ -44,7 +47,7 @@ namespace GambitDefense.Menu
             startOverNote = root.Q<Label>("startOverNote");
             root.Q<Button>("close").clicked += HideSettings;
             HideSettings();
-            fade.In();
+            fade.In(FirstFade);
         }
 
         public void ShowSettings()
@@ -67,8 +70,10 @@ namespace GambitDefense.Menu
             settings.SetEnabled(false);
         }
 
-        /// <summary>Clears the view for the walk to the door.</summary>
+        /// <summary>Clears the view for the way to the door or back from it.</summary>
         public void HideTitle() => title.AddToClassList(Quiet);
+        public void ShowTitle() => title.RemoveFromClassList(Quiet);
+        public void ShowKeys(bool isShown) => keys.EnableInClassList(Quiet, !isShown);
 
         public void FadeOut(Action finished, float seconds) => fade.Out(finished, seconds);
 

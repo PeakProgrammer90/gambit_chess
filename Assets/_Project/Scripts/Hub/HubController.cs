@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using GambitDefense.Common;
 using GambitDefense.Core;
 using UnityEngine;
@@ -8,15 +9,21 @@ namespace GambitDefense.Hub
     /// <summary>Leads the player through the rooms of the cabin: which doors are open, who talks and when a match starts.</summary>
     public sealed class HubController : MonoBehaviour
     {
-        private const float SitLength = 1.7f;
+        private const float SeatPace = 0.6f;
+        private const float LowerLength = 0.55f;
+        /// <summary>The picture goes dark while the camera still moves towards the board, and the match goes on with the same movement.</summary>
+        private const float SitFadeAt = 1.45f;
+        private const float SitFade = 0.5f;
         /// <summary>How long the door swings before the player starts to walk.</summary>
         private const float DoorLength = 0.55f;
         private const float DoorPace = 0.62f;
         private const float AsidePace = 0.45f;
         private const float EntryPace = 0.5f;
         /// <summary>How long the open door stays empty when the player comes in from outside, counted from the black screen.</summary>
-        private const float EmptyDoorLength = 1.9f;
-        private const float EntryFade = 0.9f;
+        private const float EmptyDoorLength = 0.45f;
+        private const float EntryFade = 0.7f;
+        private const float SkipFade = 0.25f;
+        private const string SkipKeys = "Any key: skip";
         private const float LeaveFade = 0.7f;
         private const float UsualFade = 0.4f;
         /// <summary>How much closer the camera comes while that door is empty, in metres.</summary>
@@ -41,6 +48,7 @@ namespace GambitDefense.Hub
         private int current;
         private HubPlace near;
         private bool isBusy;
+        private CancellationTokenSource entry;
 
         private HubRoom Room => rooms[current];
 
@@ -56,8 +64,17 @@ namespace GambitDefense.Hub
             }
         }
 
-        private void OnEnable() => input.Interacted += OnInteracted;
-        private void OnDisable() => input.Interacted -= OnInteracted;
+        private void OnEnable()
+        {
+            input.Interacted += OnInteracted;
+            input.Pressed += SkipEntry;
+        }
+
+        private void OnDisable()
+        {
+            input.Interacted -= OnInteracted;
+            input.Pressed -= SkipEntry;
+        }
 
         private void Start()
         {
@@ -79,8 +96,16 @@ namespace GambitDefense.Hub
             else
             {
                 current = Mathf.Min(PlayerProgress.BeatenTables, rooms.Length - 1);
-                ComeIn(rooms[current].Entry);
-                hud.FadeIn(EntryFade);
+
+                if (SceneFlow.IsInHurry)
+                {
+                    StandInside();
+                }
+                else
+                {
+                    ComeIn(Room.Entry);
+                    hud.FadeIn(EntryFade);
+                }
             }
         }
 
@@ -143,14 +168,30 @@ namespace GambitDefense.Hub
         private async void SitDown(HubTable table)
         {
             BeBusy();
-            player.gameObject.SetActive(false);
-            table.SitDown();
-            sounds.SitDown();
+            hud.HideRoom();
+            hud.HideKeys();
+            SceneFlow.PrepareMatch();
             hubCamera.GlideTo(table.SeatView);
+            FadeIntoMatch(table);
 
-            if (await Wait(SitLength))
+            try
             {
-                hud.FadeOut(() => SceneFlow.EnterMatch(table.Table, current), UsualFade);
+                await player.WalkTo(table.GetPlaceBeside(player.transform.position), SeatPace, destroyCancellationToken);
+                await player.WalkTo(table.Position, SeatPace, destroyCancellationToken, table.transform.position);
+                sounds.SitDown();
+                await player.LowerTo(table.SeatedHead, LowerLength, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // The match has started.
+            }
+        }
+
+        private async void FadeIntoMatch(HubTable table)
+        {
+            if (await Wait(SitFadeAt))
+            {
+                hud.FadeOut(() => SceneFlow.EnterMatch(table.Table, current), SitFade);
             }
         }
 
@@ -174,6 +215,8 @@ namespace GambitDefense.Hub
 
                 if (next < 0 || next >= rooms.Length)
                 {
+                    hud.HideKeys();
+                    SceneFlow.PrepareOutside();
                     await player.WalkTo(door.Behind, DoorPace, destroyCancellationToken);
                     player.Stand();
                     hud.FadeOut(SceneFlow.GoOutside, LeaveFade);
@@ -212,18 +255,52 @@ namespace GambitDefense.Hub
             sounds.Creak();
             nightLight.transform.SetParent(door.transform, false);
             nightLight.enabled = true;
+            hud.ShowKeys(SkipKeys);
+            entry = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
 
             try
             {
-                await Awaitable.WaitForSecondsAsync(EmptyDoorLength, destroyCancellationToken);
-                await player.WalkTo(door.Inside, EntryPace, destroyCancellationToken);
+                while (hud.IsDark)
+                {
+                    await Awaitable.NextFrameAsync(entry.Token);
+                }
+
+                await Awaitable.WaitForSecondsAsync(EmptyDoorLength, entry.Token);
+                await player.WalkTo(door.Inside, EntryPace, entry.Token);
+                entry = null;
+                hud.ShowKeys();
                 Arrive(door);
                 await ShutOutNight();
             }
             catch (OperationCanceledException)
             {
-                // The scene was left in the meantime.
+                // Skipped, or the scene was left in the meantime.
             }
+        }
+
+        private void SkipEntry()
+        {
+            if (entry == null || hud.IsDark)
+            {
+                return;
+            }
+
+            entry.Cancel();
+            entry = null;
+            player.Stand();
+            hud.FadeOut(StandInside, SkipFade);
+        }
+
+        /// <summary>Starts in the room, with the door closed already.</summary>
+        private void StandInside()
+        {
+            HubDoor door = Room.Entry;
+            Enter(current, door.Inside, door.Spot.eulerAngles.y);
+            door.Shut();
+            nightLight.enabled = false;
+            hud.ShowKeys();
+            Settle();
+            hud.FadeIn(UsualFade);
         }
 
         private async Awaitable ShutOutNight()
@@ -252,6 +329,12 @@ namespace GambitDefense.Hub
         {
             door.Close();
             sounds.CloseDoor();
+            Settle();
+        }
+
+        /// <summary>The player can walk around again.</summary>
+        private void Settle()
+        {
             player.Passing = null;
             hubCamera.IsPassing = false;
             hud.ShowRoom(Room.Table.Speaker);
