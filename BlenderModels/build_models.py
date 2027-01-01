@@ -4,8 +4,8 @@
 
 Writes textures and FBX files into Assets/_Project/Art and all models into BlenderModels/models.blend.
 people.py builds the player, opponents.py the carved opponents,
-props.py the things on the tables, cabin.py the rooms and mountain.py the
-mountain of the menu. carving.py and shapes.py are the tools.
+props.py the things on the tables, table_things.py everything beside the playing
+board that shows how the match stands, cabin.py the rooms and mountain.py the mountain of the menu. carving.py and shapes.py are the tools.
 Characters look along -Y.
 """
 import math
@@ -24,6 +24,7 @@ from opponents import OPPONENTS, opponent
 from people import person
 from props import PROPS
 from shapes import ART, HERE, TEX
+from table_things import TABLE
 
 # Unity's up is Y. The parts are turned before the export, so that joints have no rotation of their own in Unity.
 TO_UNITY = Matrix.Rotation(math.radians(-90), 4, "X")
@@ -60,7 +61,7 @@ def main():
         cast.append(opponent(name))
     for seated in (True, False):
         cast.append(person("Player", seated))
-    for make in PROPS + CABIN + MOUNTAIN + CROWN:
+    for make in PROPS + CABIN + MOUNTAIN + CROWN + TABLE:
         props.append(make())
     for folder, roots in (("Characters", cast), ("Props", props)):
         os.makedirs(os.path.join(ART, folder), exist_ok=True)
