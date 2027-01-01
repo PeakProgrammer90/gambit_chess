@@ -129,7 +129,7 @@ namespace GambitDefense.Match
             {
                 if (captured && tower.Owner == null)
                 {
-                    ShowMessage($"Your {tower.Data.displayName.ToLowerInvariant()} was captured!");
+                    ShowMessage($"Your {tower.Data.displayName.ToLowerInvariant()} was captured.");
                 }
             };
             match.EnemyRemoved += (enemy, exit) =>
@@ -144,11 +144,11 @@ namespace GambitDefense.Match
 
                 if (match.Lives > 0)
                 {
-                    ShowMessage("Check! You lost a life.");
+                    ShowMessage("Check. You lost a life.");
                 }
             };
-            match.EnemyPromoted += (_, promoted) => ShowMessage($"A pawn became a {promoted.Data.displayName.ToLowerInvariant()}!");
-            match.RowStunned += row => ShowMessage($"\"Check!\" Your pieces on row {row + 1} freeze.");
+            match.EnemyPromoted += (_, promoted) => ShowMessage($"A pawn became a {promoted.Data.displayName.ToLowerInvariant()}.");
+            match.RowStunned += row => ShowMessage($"Check. Your pieces on row {row + 1} freeze.");
             ShowWave(match);
         }
 
@@ -292,7 +292,7 @@ namespace GambitDefense.Match
             float ready = cooldown > 0f ? 1f - match.OwnMoveCooldown / cooldown : 1f;
             ownMoveFill.style.height = Length.Percent(inWave ? ready * 100f : 0f);
             ownMove.text = !inWave ? "Once the wave runs"
-                : match.CanMakeOwnMove ? "Ready! Pick a piece"
+                : match.CanMakeOwnMove ? "Ready, pick a piece"
                 : $"Ready in {Mathf.CeilToInt(match.OwnMoveCooldown)}";
             ownMoveCard.EnableInClassList("ready", match.CanMakeOwnMove);
         }

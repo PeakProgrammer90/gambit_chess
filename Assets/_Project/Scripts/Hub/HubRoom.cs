@@ -34,7 +34,7 @@ namespace GambitDefense.Hub
         {
             table.Setup(data, isBeaten);
             entry.Setup(false, string.Empty, false);
-            exit.Setup(!isBeaten, next != null ? next.lines.locked : "Locked. There is snow on the floor in front of it.", true);
+            exit.Setup(!isBeaten, next != null ? next.lines.locked : "Locked. There's snow on the floor in front of it.", true);
         }
 
         /// <summary>The point the camera should follow while the player stands at the given position.</summary>

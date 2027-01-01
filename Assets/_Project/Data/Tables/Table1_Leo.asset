@@ -16,32 +16,32 @@ MonoBehaviour:
   opponentPrefab: {fileID: 484730548803524333, guid: ccd44630b07754cd6840a1dcd467a327, type: 3}
   lines:
     locked: 
-    open: Oh. You are early this time.
-    beaten: You can go on. I will stay here.
+    open: Oh, you're early this time.
+    beaten: You can go on, I'll stay here.
     unfinished: 
     greeting:
-    - You can be white. I am always black.
-    - I set up your side already. I hope it is right.
+    - You can be white. I'm always black.
+    - I set up your side already, I hope it's right.
     waveStart:
-    - I will start then.
+    - I'll start then.
     - They know the way.
-    - You are sitting very still.
+    - You're sitting very still.
     - Like last time.
     tookPiece:
-    - I will keep it safe.
-    - You had that one for a long time.
+    - I'll keep it safe.
+    - You had that one for ages.
     - Sorry.
     gaveCheck:
     - Check. Is that how you say it?
     - Check. I think he saw it too late.
     gotStomped:
     - Oh.
-    - That is all right. I have more.
+    - That's all right, I've got more.
     - You did that quickly.
     won:
-    - That was nice. Shall we start again?
+    - That was nice. Can we start again?
     lost:
-    - You may go through now. Please close the door.
+    - You can go through now. Please close the door.
   voice:
   - {fileID: 8300000, guid: 5aaee5b7296134d85aaf6ed969f188dd, type: 3}
   - {fileID: 8300000, guid: 7020aa05f7b024028af6333c0e642d47, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
     paper: {r: 0, g: 0, b: 0, a: 0}
     lampStrength: 1
     roomStrength: 1
-  victoryText: The next door is unlocked. From now on you may use bishops.
+  victoryText: The next door is unlocked, and you can buy bishops now.
   columns: 8
   rows: 16
   buildRows: 8
@@ -100,7 +100,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 0
       columns: 
-  - infoText: 'New: knights. They jump over your pieces.'
+  - infoText: Knights are new here. They jump over your pieces.
     toughness: 1.75
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
@@ -168,7 +168,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 3
       columns: 
-  - infoText: 'Boss: the Great Rook. It must not reach your king.'
+  - infoText: The Great Rook is the last one. It must not reach your king.
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: b95897f50836c4eb0a68d9365a4bb7cf, type: 2}

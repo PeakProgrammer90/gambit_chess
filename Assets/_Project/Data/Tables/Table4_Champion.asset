@@ -15,16 +15,16 @@ MonoBehaviour:
   opponentName: The World Champion
   opponentPrefab: {fileID: 2434213852862563105, guid: 53b9036cef5514240b8a79f7706015a4, type: 3}
   lines:
-    locked: Locked. You do not hear anything at all.
+    locked: Locked. You can't hear a thing in there.
     open: You took the long way.
     beaten: It is snowing again. You should wait.
-    unfinished: One moment, I still have to set up my pieces. Come back later!
+    unfinished: I'm still setting up. Come back later.
     greeting:
     - I know this game.
     - You have sat here before.
     waveStart:
     - Now.
-    - Look at the board, not at me.
+    - Look at the board.
     - Nobody is behind you.
     - Again.
     tookPiece:
@@ -296,7 +296,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 1.5
       columns: 
-  - infoText: 'Boss: the Champion King. When he calls check, a row of yours freezes.'
+  - infoText: The Champion King comes last. When he calls check, a row of yours freezes.
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 4c04a984a49ad46dea2e6f5cf3197ccb, type: 2}
