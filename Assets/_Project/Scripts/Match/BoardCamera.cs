@@ -10,7 +10,12 @@ namespace GambitDefense.Match
     [RequireComponent(typeof(Camera))]
     public sealed class BoardCamera : MonoBehaviour
     {
-        private const float ArrivalLength = 1.6f;
+        private const float ArrivalLength = 2f;
+        /// <summary>Where the camera of the cabin stops, seen from the chair. The movement goes on from there.</summary>
+        private static readonly Vector3 ArrivalOffset = new Vector3(0f, 2f, -9f);
+        private const float ArrivalTilt = -8f;
+        /// <summary>The first frames after loading are slow, and the view may not jump in them.</summary>
+        private const float LongestStep = 1f / 30f;
         /// <summary>Narrower screens show the same things from left to right, and more above and below them.</summary>
         private const float NarrowestAspect = 16f / 9f;
 
@@ -88,11 +93,11 @@ namespace GambitDefense.Match
                 Fit();
             }
 
-            arrival = Mathf.Min(ArrivalLength, arrival + Time.deltaTime);
+            arrival = Mathf.Min(ArrivalLength, arrival + Mathf.Min(Time.deltaTime, LongestStep));
             shake = Mathf.MoveTowards(shake, 0f, Time.deltaTime * 1.2f);
             float remaining = Mathf.Pow(1f - arrival / ArrivalLength, 3f);
-            transform.rotation = Quaternion.Euler(Tilt - 14f * remaining, 0f, 0f);
-            transform.position = seat + new Vector3(0f, 2f, -9f) * remaining
+            transform.rotation = Quaternion.Euler(Tilt + ArrivalTilt * remaining, 0f, 0f);
+            transform.position = seat + ArrivalOffset * remaining
                                       + new Vector3(Mathf.Sin(Time.time * 61f), Mathf.Sin(Time.time * 73f), 0f) * shake;
         }
 

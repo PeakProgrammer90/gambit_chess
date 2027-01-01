@@ -9,11 +9,19 @@ namespace GambitDefense.Menu
         private const float EyeHeight = 1.62f;
         /// <summary>How long the gaze takes to settle on a new point.</summary>
         private const float GazeTime = 0.35f;
+        /// <summary>The last steps get slower.</summary>
+        private const float SlowFrom = 1.4f;
+        private const float SlowestPace = 0.12f;
+        private const float BackLength = 4.6f;
+        private const float Hurry = 4f;
+        private const float RiseOnWayBack = 0.5f;
+        /// <summary>The first frames after loading are slow, and the view may not jump in them.</summary>
+        private const float LongestStep = 1f / 30f;
 
         [Tooltip("How far the camera moves when the mouse is at the edge of the screen.")]
         [SerializeField] private Vector2 reach = new Vector2(0.9f, 0.35f);
         [SerializeField] private Transform lookPoint;
-        [Tooltip("Its children are the places a foot touches, from the first step to behind the door.")]
+        [Tooltip("Its children are the places a foot touches, from the first step to the doorstep.")]
         [SerializeField] private Transform footprints;
         [Tooltip("How many steps through the snow lead to the first footprint.")]
         [SerializeField] private int stepsInSnow = 4;
@@ -32,6 +40,8 @@ namespace GambitDefense.Menu
         private float walked;
         private float pace;
         private bool isWalking;
+        private Vector3 backFrom;
+        private float backSpeed = 1f;
 
         /// <summary>A foot comes down. True on a step, false in the snow.</summary>
         public event Action<bool> Stepped;
@@ -39,8 +49,21 @@ namespace GambitDefense.Menu
         /// <summary>From 0 at the centre to 1 at the edge of the screen, in both directions.</summary>
         public Vector2 Pointer { get; set; }
 
-        /// <summary>Footprints between the camera and the last one, which lies behind the door.</summary>
+        /// <summary>How much of the way back from the door is done, from 0 to 1.</summary>
+        public float WayBack { get; private set; } = 1f;
+
+        /// <summary>Footprints between the camera and the last one, which lies on the doorstep.</summary>
         public float FootprintsLeft => feet.Length - 1 - walked;
+
+        /// <summary>Starts in front of the open door and moves away from it, to the usual place.</summary>
+        public void ComeBack()
+        {
+            WayBack = 0f;
+            backFrom = feet[feet.Length - 2] + Vector3.up * EyeHeight;
+            Retreat();
+        }
+
+        public void HurryBack() => backSpeed = Hurry;
 
         public void WalkToDoor()
         {
@@ -76,16 +99,32 @@ namespace GambitDefense.Menu
                 return;
             }
 
+            if (WayBack < 1f)
+            {
+                WayBack = Mathf.Min(1f, WayBack + Mathf.Min(Time.deltaTime, LongestStep) * backSpeed / BackLength);
+                Retreat();
+                return;
+            }
+
             Vector3 wind = new Vector3(Mathf.PerlinNoise(Time.time * 0.25f, 1f) - 0.5f, Mathf.PerlinNoise(Time.time * 0.3f, 7f) - 0.5f, 0f) * 0.22f;
             lean = Vector3.SmoothDamp(lean, new Vector3(Pointer.x * reach.x, Pointer.y * reach.y, 0f), ref leanSpeed, 0.6f);
             transform.position = origin + lean + wind;
             transform.LookAt(lookPoint);
         }
 
+        private void Retreat()
+        {
+            // Hardly moves at first, and comes to rest slowly.
+            float part = WayBack * WayBack * WayBack * (WayBack * (WayBack * 6f - 15f) + 10f);
+            Vector3 door = feet[feet.Length - 1] + Vector3.up * 1.2f + Vector3.forward * 1.5f;
+            transform.position = Vector3.Lerp(backFrom, origin, part) + Vector3.up * (Mathf.Sin(part * Mathf.PI) * RiseOnWayBack);
+            transform.LookAt(Vector3.Lerp(door, lookPoint.position, part));
+        }
+
         private void Walk()
         {
             float before = walked;
-            pace = Mathf.MoveTowards(pace, 1f, Time.deltaTime / 0.9f);
+            pace = Mathf.MoveTowards(pace, Mathf.Clamp(FootprintsLeft / SlowFrom, SlowestPace, 1f), Time.deltaTime / 0.9f);
             walked = Mathf.Min(feet.Length - 1.001f, walked + Time.deltaTime * stepsPerSecond * pace);
 
             if (Mathf.Floor(walked) > Mathf.Floor(before))

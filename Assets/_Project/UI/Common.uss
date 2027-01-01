@@ -22,8 +22,7 @@
 .spoken { -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); padding: 0; margin: 0; white-space: normal; }
 .rule { flex-shrink: 0; height: 12px; width: 620px; background-image: url("Pictures/rule.png"); -unity-background-image-tint-color: var(--faded); }
 
-.fade { background-color: var(--black); transition-property: opacity; transition-duration: 0.4s; }
-.fade.clear { opacity: 0; }
+.fade { background-color: var(--black); }
 
 /* Darkness that closes in from the left. */
 .shade { position: absolute; left: 0; top: 0; bottom: 0; width: 1060px; background-image: url("Pictures/shade.png"); -unity-background-scale-mode: stretch-to-fill; }

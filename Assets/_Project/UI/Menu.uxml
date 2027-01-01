@@ -8,6 +8,7 @@
             <ui:Label text="Stranger" class="carved title-line second" picking-mode="Ignore" />
             <ui:VisualElement class="rule title-rule" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:Label name="keys" text="Any key: skip" class="keys fading quiet" picking-mode="Ignore" />
         <ui:VisualElement name="settings" class="cover settings away">
             <ui:VisualElement class="row setting" picking-mode="Ignore">
                 <ui:Label text="Volume" class="carved setting-name" picking-mode="Ignore" />

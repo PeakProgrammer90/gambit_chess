@@ -8,10 +8,16 @@ namespace GambitDefense.Menu
     {
         private const float FarthestTarget = 200f;
         private const float Ajar = 0.45f;
-        /// <summary>Counted in footprints before the last one, which lies behind the door.</summary>
-        private const float DoorOpensAt = 7.6f;
-        private const float DarkAt = 2.7f;
-        private const float DarkLength = 0.65f;
+        /// <summary>Counted in footprints before the last one, which lies on the doorstep.</summary>
+        private const float DoorOpensAt = 6.6f;
+        private const float DarkAt = 1.8f;
+        private const float DarkLength = 0.6f;
+        private const float SkipLength = 0.35f;
+        /// <summary>The click that starts the walk may not skip it as well.</summary>
+        private const float SkipAfter = 0.4f;
+        /// <summary>On the way back from the cabin, as a part of that way.</summary>
+        private const float DoorClosesAt = 0.16f;
+        private const float TitleAt = 0.6f;
 
         [SerializeField] private MenuInput input;
         [SerializeField] private MenuHud hud;
@@ -28,12 +34,15 @@ namespace GambitDefense.Menu
         private MenuTarget hovered;
         private bool isWalking;
         private bool isInside;
+        private bool isLeaving;
+        private float walkStart;
 
         private void OnEnable()
         {
             input.Selected += OnSelected;
             input.WentInside += GoInside;
             input.WentBack += OnBack;
+            input.Pressed += Skip;
             walker.Stepped += OnStepped;
             hud.StartedOver += PlayerProgress.Reset;
         }
@@ -43,8 +52,20 @@ namespace GambitDefense.Menu
             input.Selected -= OnSelected;
             input.WentInside -= GoInside;
             input.WentBack -= OnBack;
+            input.Pressed -= Skip;
             walker.Stepped -= OnStepped;
             hud.StartedOver -= PlayerProgress.Reset;
+        }
+
+        private void Start()
+        {
+            if (SceneFlow.IsComingOut)
+            {
+                isLeaving = true;
+                hud.HideTitle();
+                door.Snap(1f);
+                walker.ComeBack();
+            }
         }
 
         private void Update()
@@ -52,6 +73,10 @@ namespace GambitDefense.Menu
             if (isWalking)
             {
                 Walk();
+            }
+            else if (isLeaving)
+            {
+                Leave();
             }
             else
             {
@@ -73,16 +98,47 @@ namespace GambitDefense.Menu
 
             if (walker.FootprintsLeft < DarkAt)
             {
-                Enter();
+                Enter(false, DarkLength);
             }
         }
 
-        private void Enter()
+        /// <summary>The view goes back to its place, while the door falls shut and the title returns.</summary>
+        private void Leave()
+        {
+            if (door.Target > 0f && walker.WayBack > DoorClosesAt)
+            {
+                door.Target = 0f;
+                player.Play(sounds.doorClose);
+            }
+
+            if (walker.WayBack > TitleAt)
+            {
+                hud.ShowTitle();
+            }
+
+            isLeaving = walker.WayBack < 1f;
+        }
+
+        private void Enter(bool isInHurry, float seconds)
         {
             if (!isInside)
             {
                 isInside = true;
-                hud.FadeOut(SceneFlow.EnterCabin, DarkLength);
+                hud.ShowKeys(false);
+                hud.FadeOut(() => SceneFlow.EnterCabin(isInHurry), seconds);
+            }
+        }
+
+        /// <summary>Whoever knows the way does not have to climb it every time.</summary>
+        private void Skip()
+        {
+            if (isWalking && Time.time > walkStart + SkipAfter)
+            {
+                Enter(true, SkipLength);
+            }
+            else if (isLeaving)
+            {
+                walker.HurryBack();
             }
         }
 
@@ -119,14 +175,7 @@ namespace GambitDefense.Menu
 
         private void OnSelected()
         {
-            if (isWalking)
-            {
-                // Whoever knows the way does not have to climb it every time.
-                Enter();
-                return;
-            }
-
-            if (hovered == null)
+            if (isWalking || isLeaving || hovered == null)
             {
                 return;
             }
@@ -148,14 +197,16 @@ namespace GambitDefense.Menu
 
         private void GoInside()
         {
-            if (isWalking || hud.IsShowingSettings)
+            if (isWalking || isLeaving || hud.IsShowingSettings)
             {
                 return;
             }
 
             Hover(null);
             isWalking = true;
+            walkStart = Time.time;
             hud.HideTitle();
+            hud.ShowKeys(true);
             walker.WalkToDoor();
             SceneFlow.PrepareCabin();
         }

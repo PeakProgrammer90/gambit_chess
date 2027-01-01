@@ -10,7 +10,7 @@ namespace GambitDefense.Hub
         [SerializeField] private float settleTime = 0.45f;
         [Tooltip("The same while somebody walks through a door.")]
         [SerializeField] private float passingTime = 0.8f;
-        [SerializeField] private float glideLength = 1.5f;
+        [SerializeField] private float glideLength = 2.6f;
         [Tooltip("How slowly the camera comes closer when somebody enters the cabin.")]
         [SerializeField] private float approachTime = 1.5f;
 

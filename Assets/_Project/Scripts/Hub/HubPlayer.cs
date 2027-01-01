@@ -73,6 +73,23 @@ namespace GambitDefense.Hub
             }
         }
 
+        /// <summary>Lets the body down into a chair.</summary>
+        /// <param name="head">Where the head is in the end.</param>
+        public async Awaitable LowerTo(Vector3 head, float seconds, CancellationToken stop)
+        {
+            Stand();
+            Vector3 from = transform.position;
+            Vector3 way = head - person.Head.position;
+
+            for (float age = 0f; age < seconds; age += Time.deltaTime)
+            {
+                transform.position = from + way * Mathf.SmoothStep(0f, 1f, age / seconds);
+                await Awaitable.NextFrameAsync(stop);
+            }
+
+            transform.position = from + way;
+        }
+
         /// <summary>Stops walking.</summary>
         public void Stand()
         {

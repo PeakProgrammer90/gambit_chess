@@ -19,6 +19,8 @@ namespace GambitDefense.Hub
         private Label speaker;
         private Label line;
         private Label hint;
+        private Label keys;
+        private string usualKeys;
         private TypedText speech;
         private IVisualElementScheduledItem showName;
         private IVisualElementScheduledItem hideName;
@@ -31,6 +33,8 @@ namespace GambitDefense.Hub
             speaker = root.Q<Label>("speaker");
             line = root.Q<Label>("line");
             hint = root.Q<Label>("hint");
+            keys = root.Q<Label>("keys");
+            usualKeys = keys.text;
             speech = new TypedText(root.Q("talk"), line);
         }
 
@@ -65,6 +69,19 @@ namespace GambitDefense.Hub
         }
 
         public void HideTalk() => speech.Hide();
+
+        /// <summary>Tells what the keys do. Without a text it is the usual note.</summary>
+        public void ShowKeys(string text = null)
+        {
+            keys.text = text ?? usualKeys;
+            keys.RemoveFromClassList(Quiet);
+        }
+
+        public void HideKeys() => keys.AddToClassList(Quiet);
+
+        /// <summary>True until the first part of the room can be seen.</summary>
+        public bool IsDark => fade.IsDark;
+
         public void FadeIn(float seconds) => fade.In(seconds);
         public void FadeOut(Action finished, float seconds) => fade.Out(finished, seconds);
 
