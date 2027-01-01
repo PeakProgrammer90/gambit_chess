@@ -22,7 +22,6 @@ namespace YourMoveStranger.Common
         private readonly VisualElement resolution;
         private readonly InkStrokes resolutionStrokes;
         private readonly Label resolutionShare;
-        private readonly Label resolutionNote;
         private readonly Button startOver;
         private readonly Label startOverNote;
         private bool isSure;
@@ -51,7 +50,6 @@ namespace YourMoveStranger.Common
             resolution = page.Q("resolution");
             resolutionStrokes = new InkStrokes(resolution, SetResolution);
             resolutionShare = page.Q<Label>("resolutionShare");
-            resolutionNote = page.Q<Label>("resolutionNote");
             startOver = page.Q<Button>("startOver");
             startOver.clicked += OnStartOver;
             startOverNote = page.Q<Label>("startOverNote");
@@ -147,11 +145,10 @@ namespace YourMoveStranger.Common
             shownHeight = Screen.height;
             float lowest = PictureDetail.GetLowest(shownHeight);
             float share = PictureDetail.GetShare(shownHeight);
-            bool hasChoice = lowest < 1f;
-            resolution.EnableInClassList(Hidden, !hasChoice);
+            // A small window has no pixels to spare, so there is nothing to choose.
+            resolution.EnableInClassList(Hidden, lowest >= 1f);
             resolutionStrokes.Show(Mathf.InverseLerp(lowest, 1f, share));
             resolutionShare.text = $"{share * 100f:0}%";
-            resolutionNote.text = hasChoice ? "Less is faster, but blurry." : "No lower in this window.";
         }
 
         private void OnStartOver()
