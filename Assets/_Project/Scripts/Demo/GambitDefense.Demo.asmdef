@@ -1,0 +1,12 @@
+{
+    "name": "GambitDefense.Demo",
+    "rootNamespace": "GambitDefense.Demo",
+    "references": [
+        "GambitDefense.Core",
+        "GambitDefense.Common",
+        "GambitDefense.Match",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": ["DEMO_BUILD"]
+}

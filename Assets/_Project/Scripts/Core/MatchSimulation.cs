@@ -24,7 +24,7 @@ namespace GambitDefense.Core
     /// The complete rules of a match without any visuals. Views listen to its events,
     /// tests run it directly at any speed.
     /// </summary>
-    public sealed class MatchSimulation
+    public sealed partial class MatchSimulation
     {
         public const float BeatLength = 0.5f;
         private const int StepsPerBeat = 10;

@@ -35,8 +35,13 @@ namespace GambitDefense.Menu
 
         private readonly List<float> times = new List<float>();
 
+#if DEMO_BUILD
+        /// <summary>A demo forgets the result, so it would measure at every start.</summary>
+        public static bool IsNeeded => false;
+#else
         /// <summary>In the editor the times would be those of the editor.</summary>
         public static bool IsNeeded => !PictureDetail.IsChosen && !SceneFlow.IsComingOut && !Application.isEditor && PictureDetail.GetLowest(Screen.height) < 1f;
+#endif
 
         /// <summary>Pictures in a second that a match should reach with every pixel, and then with the chosen sharpness.</summary>
         public event Action<float, float> Finished;

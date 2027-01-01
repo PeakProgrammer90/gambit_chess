@@ -59,7 +59,7 @@ namespace GambitDefense.Hub
             for (int i = 0; i < rooms.Length; i++)
             {
                 TableData next = i + 1 < rooms.Length ? tournament.tables[i + 1] : null;
-                rooms[i].Setup(tournament.tables[i], next, i < PlayerProgress.BeatenTables, i == SceneFlow.SelectedIndex);
+                rooms[i].Setup(tournament.tables[i], next, i < PlayerProgress.BeatenTables, PlayerProgress.IsExitOpen(i), i == SceneFlow.SelectedIndex);
                 rooms[i].gameObject.SetActive(false);
             }
         }
@@ -86,7 +86,7 @@ namespace GambitDefense.Hub
                 Enter(played, rooms[played].Table.Position + new Vector3(0.2f, 0f, -0.9f), 180f);
                 hud.ShowRoom(Room.Table.Speaker);
 
-                if (!Room.Exit.IsLocked)
+                if (played < PlayerProgress.BeatenTables)
                 {
                     Invoke(nameof(Unlock), UnlockDelay);
                 }

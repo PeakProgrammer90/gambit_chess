@@ -9,6 +9,7 @@ namespace GambitDefense.Core
     /// <summary>
     /// Progress and settings that are kept between sessions. They usually go where Unity keeps them, in <see cref="PlayerPrefs"/>.
     /// If a folder called Progress lies next to a built game, they go into a text file in there instead.
+    /// A demo build forgets them when it is closed.
     /// </summary>
     public static class SavedValues
     {
@@ -18,6 +19,11 @@ namespace GambitDefense.Core
 
         private static readonly Dictionary<string, string> Values = new Dictionary<string, string>();
         private static readonly string FilePath = FindFile();
+#if DEMO_BUILD
+        private static readonly bool UsesUnity = false;
+#else
+        private static readonly bool UsesUnity = FilePath == null;
+#endif
 
         static SavedValues()
         {
@@ -28,11 +34,11 @@ namespace GambitDefense.Core
             }
         }
 
-        public static bool Has(string key) => FilePath == null ? PlayerPrefs.HasKey(key) : Values.ContainsKey(key);
+        public static bool Has(string key) => UsesUnity ? PlayerPrefs.HasKey(key) : Values.ContainsKey(key);
 
         public static int GetInt(string key, int fallback)
         {
-            if (FilePath == null)
+            if (UsesUnity)
             {
                 return PlayerPrefs.GetInt(key, fallback);
             }
@@ -43,7 +49,7 @@ namespace GambitDefense.Core
 
         public static float GetFloat(string key, float fallback)
         {
-            if (FilePath == null)
+            if (UsesUnity)
             {
                 return PlayerPrefs.GetFloat(key, fallback);
             }
@@ -54,7 +60,7 @@ namespace GambitDefense.Core
 
         public static void SetInt(string key, int value)
         {
-            if (FilePath == null)
+            if (UsesUnity)
             {
                 PlayerPrefs.SetInt(key, value);
                 return;
@@ -65,7 +71,7 @@ namespace GambitDefense.Core
 
         public static void SetFloat(string key, float value)
         {
-            if (FilePath == null)
+            if (UsesUnity)
             {
                 PlayerPrefs.SetFloat(key, value);
                 return;
@@ -76,7 +82,7 @@ namespace GambitDefense.Core
 
         public static void Delete(string key)
         {
-            if (FilePath == null)
+            if (UsesUnity)
             {
                 PlayerPrefs.DeleteKey(key);
                 return;
@@ -88,9 +94,14 @@ namespace GambitDefense.Core
         /// <summary>Writes everything down now. Without this it happens when the game is closed.</summary>
         public static void Save()
         {
-            if (FilePath == null)
+            if (UsesUnity)
             {
                 PlayerPrefs.Save();
+                return;
+            }
+
+            if (FilePath == null)
+            {
                 return;
             }
 
@@ -150,6 +161,9 @@ namespace GambitDefense.Core
         /// <returns>The file next to the built game, or null if there is no folder for it.</returns>
         private static string FindFile()
         {
+#if DEMO_BUILD
+            return null;
+#else
             if (Application.isEditor)
             {
                 return null;
@@ -159,6 +173,7 @@ namespace GambitDefense.Core
             string beside = Application.platform == RuntimePlatform.OSXPlayer ? "../.." : "..";
             string folder = Path.GetFullPath(Path.Combine(Application.dataPath, beside, FolderName));
             return Directory.Exists(folder) ? Path.Combine(folder, FileName) : null;
+#endif
         }
     }
 }

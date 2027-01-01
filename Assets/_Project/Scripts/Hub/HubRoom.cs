@@ -46,15 +46,16 @@ namespace GambitDefense.Hub
         }
 
         /// <param name="next">The opponent behind the exit, or null if it leads outside.</param>
+        /// <param name="isExitOpen">The player can go on to the next room.</param>
         /// <param name="wasPlayed">The player has just come back from a match in this room.</param>
-        public void Setup(TableData data, TableData next, bool isBeaten, bool wasPlayed)
+        public void Setup(TableData data, TableData next, bool isBeaten, bool isExitOpen, bool wasPlayed)
         {
             // The lamp and the fire change their brightness on their own.
             lights = Array.FindAll(GetComponentsInChildren<Light>(true), light => light != table.Lamp && !light.TryGetComponent(out FlickeringLight _));
             fullLights = Array.ConvertAll(lights, light => light.intensity);
             table.Setup(data, isBeaten, wasPlayed);
             entry.Setup(false, string.Empty, false);
-            exit.Setup(!isBeaten, next != null ? next.lines.locked : "Locked. There's snow on the floor in front of it.", true);
+            exit.Setup(!isExitOpen, next != null ? next.lines.locked : "Locked. There's snow on the floor in front of it.", true);
         }
 
         /// <summary>The point the camera should follow while the player stands at the given position.</summary>

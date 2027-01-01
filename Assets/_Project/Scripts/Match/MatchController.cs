@@ -31,6 +31,7 @@ namespace GambitDefense.Match
 
         public MatchSimulation Match { get; private set; }
         public PlayerHand Hand { get; private set; }
+        public bool IsPaused => paused;
 
         private void Start()
         {

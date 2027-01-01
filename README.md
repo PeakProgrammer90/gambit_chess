@@ -70,6 +70,16 @@ My project/
 
 `./play.sh` baut das Spiel und startet es mit Apples Leistungsanzeige. Unity darf dabei offen sein, im Build landet nur, was gespeichert ist. Spielstand und Einstellungen liegen in `Builds/Progress`. Löschen von `Builds` entfernt alles.
 
+`./play.sh demo` baut eine Version zum Vorführen und Testen: Alle Türen sind offen, gespeichert wird nichts. Die Taste H zeigt im Spiel diese Kürzel an:
+
+| Taste | Wirkung |
+|---|---|
+| 1 bis 4 | Zum Raum dieses Gegners |
+| N | Nächste Welle |
+| M | 100 Material |
+| V | Match gewinnen |
+| L | Match verlieren |
+
 ## Assets und Lizenzen
 
 Alle Modelle, Texturen und Bilder sind **selbst erstellt**. Die Musik fehlt noch.
