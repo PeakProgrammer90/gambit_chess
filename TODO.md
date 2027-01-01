@@ -128,3 +128,5 @@ These replace the colour, piece and player points above.
 - [x] The frame rate follows the screen (`vSyncCount` in the quality settings). Before, the game drew as many frames as it could
 - [ ] Try the game on a real low-end Windows laptop. Everything outside this Mac is an estimate
 - [x] "Sharpness" in the settings: the 3D picture is drawn with fewer pixels and stretched to the window, in steps of 5%, never with fewer than 720 lines. Writing over the picture stays sharp. 50% at 1920x1080 takes about 43% less time per frame. To adjust: `Step` and `FewestLines` in `PictureDetail`
+- [x] "Frame rate" in the settings: 30, 60, the screen's own rate or unlimited (`FrameRate`)
+- [x] On the first start the game times the title screen, lowers the sharpness to 60% at the least if matches would stay under 45 frames per second, and tells the player what it did. The editor skips this, and so does a window with 720 lines or fewer. A wave is taken to be twice as heavy as the title. To adjust: the numbers at the top of `SharpnessTrial`

@@ -84,7 +84,7 @@ namespace GambitDefense.Menu
                 Vector2 part = view.ScreenToViewportPoint(pointer);
                 walker.Pointer = new Vector2(Mathf.Clamp(part.x * 2f - 1f, -1f, 1f), Mathf.Clamp(part.y * 2f - 1f, -1f, 1f));
                 watcher.Tick(pointer, view);
-                Hover(hud.IsShowingSettings ? null : FindTarget(pointer));
+                Hover(hud.IsBusy ? null : FindTarget(pointer));
             }
         }
 
@@ -197,7 +197,7 @@ namespace GambitDefense.Menu
 
         private void GoInside()
         {
-            if (isWalking || isLeaving || hud.IsShowingSettings)
+            if (isWalking || isLeaving || hud.IsBusy)
             {
                 return;
             }
@@ -216,6 +216,10 @@ namespace GambitDefense.Menu
             if (hud.IsShowingSettings)
             {
                 hud.HideSettings();
+            }
+            else
+            {
+                hud.CloseNotice();
             }
         }
 

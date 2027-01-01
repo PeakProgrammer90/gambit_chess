@@ -7,10 +7,16 @@
 /* On the title screen only the edge of the darkness is there. It closes in when the settings open. */
 .title-shade { width: 1160px; translate: -490px 0; transition-property: translate; transition-duration: 0.5s; transition-timing-function: ease-out; }
 .open .title-shade { translate: 0 0; }
+/* What opens reaches further to the right than the title. */
+.wide-shade { width: 1500px; opacity: 0; transition-property: opacity; transition-duration: 0.5s; }
+.open .wide-shade { opacity: 1; }
 
 .settings { padding: 396px 0 0 100px; transition-property: opacity, translate; transition-duration: 0.35s; transition-delay: 0.12s; }
 .settings.away { opacity: 0; translate: -30px 0; transition-delay: 0s; }
+.settings .setting { height: 90px; }
+.settings .setting.tall { height: 112px; }
 .choice { margin: 0 40px 0 0; padding: 0 4px 6px 4px; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); font-size: 52px; color: var(--off); }
+.choice.close { margin-right: 26px; font-size: 46px; }
 .choice:hover { background-color: rgba(0, 0, 0, 0); color: var(--bone); }
 .choice.chosen { color: var(--bright); }
 .sharpness-share { font-size: 46px; padding-left: 4px; color: var(--bright); }
@@ -19,3 +25,6 @@
 .start-over { font-size: 62px; width: 290px; align-self: center; background-size: 210px 12px; color: var(--bone); }
 .note { font-size: 32px; width: 340px; color: var(--faded); }
 .back { margin-top: 20px; }
+
+.notice-title { font-size: 84px; color: var(--bright); margin: 6px 0 14px 0; }
+.notice-text { font-size: 40px; width: 720px; min-height: 120px; margin-bottom: 24px; }

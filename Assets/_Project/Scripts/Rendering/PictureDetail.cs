@@ -25,10 +25,17 @@ namespace GambitDefense.Rendering
             get => share;
             set
             {
-                share = Mathf.Clamp01(Mathf.Round(value / Step) * Step);
+                Try(value);
+                IsChosen = true;
                 PlayerPrefs.SetFloat(DetailKey, share);
             }
         }
+
+        /// <summary>False until a share has been set for the first time.</summary>
+        public static bool IsChosen { get; private set; }
+
+        /// <summary>Draws with this share of pixels, but does not keep it for the next session.</summary>
+        public static void Try(float value) => share = Mathf.Clamp01(Mathf.Round(value / Step) * Step);
 
         /// <summary>The smallest share that still leaves a picture of this height enough lines. 1 if it has none to spare.</summary>
         public static float GetLowest(int height)
@@ -45,6 +52,7 @@ namespace GambitDefense.Rendering
         private static void Start()
         {
             share = PlayerPrefs.GetFloat(DetailKey, 1f);
+            IsChosen = PlayerPrefs.HasKey(DetailKey);
             RenderPipelineManager.beginCameraRendering -= OnCamera;
             RenderPipelineManager.beginCameraRendering += OnCamera;
             Application.quitting -= Stop;
