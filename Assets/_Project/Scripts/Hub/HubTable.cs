@@ -1,92 +1,71 @@
-using GambitDefense.Core;
 using GambitDefense.Common;
+using GambitDefense.Core;
 using UnityEngine;
 
 namespace GambitDefense.Hub
 {
     public enum TableState
     {
-        Locked,
         Open,
         Beaten,
-        /// <summary>The player has earned it, but the table has no waves yet.</summary>
+        /// <summary>The table has no waves yet.</summary>
         Unfinished
     }
 
-    /// <summary>One table in the tournament cabin with its opponent, lamp and barrier.</summary>
-    public sealed class HubTable : MonoBehaviour
+    /// <summary>The table of a room with its lamp and the opponent, who keeps looking at the player.</summary>
+    public sealed class HubTable : HubPlace
     {
-        private const float DimmedLight = 0.5f;
+        private const float EyeHeight = 1.5f;
 
         [SerializeField] private PersonView opponent;
         [SerializeField] private Light lamp;
-        [SerializeField] private GameObject barrier;
         [SerializeField] private GameObject emptyChair;
         [SerializeField] private GameObject seatedPlayer;
         [Tooltip("Where the camera goes when the player sits down.")]
         [SerializeField] private Transform seatView;
-        [SerializeField] private Transform nameAnchor;
 
         private float fullLight;
 
         public TableData Table { get; private set; }
-        public string OpponentName => Table.opponentName;
         public Transform SeatView => seatView;
-        public Vector3 NamePosition => nameAnchor.position;
-        public Vector3 Chair => emptyChair.transform.position;
         public TableState State { get; private set; }
-        public bool CanPlay => State == TableState.Open || State == TableState.Beaten;
+        public bool CanPlay => State != TableState.Unfinished;
+        public override Vector3 Position => emptyChair.transform.position;
+        public override string Speaker => Table.opponentName;
+        public override string Action => CanPlay ? "Sit down" : string.Empty;
 
-        public string Line => State switch
+        public override string Line => State switch
         {
-            TableState.Locked => Table.lines.locked,
             TableState.Open => Table.lines.open,
             TableState.Beaten => Table.lines.beaten,
             _ => Table.lines.unfinished
         };
 
-        public void Setup(TableData table, int index, int beatenTables)
+        public void Setup(TableData table, bool isBeaten)
         {
             Table = table;
-            State = index > beatenTables ? TableState.Locked
-                : !table.IsPlayable ? TableState.Unfinished
-                : index < beatenTables ? TableState.Beaten
-                : TableState.Open;
-
+            State = !table.IsPlayable ? TableState.Unfinished : isBeaten ? TableState.Beaten : TableState.Open;
             fullLight = lamp.intensity;
-            lamp.intensity = State == TableState.Locked ? fullLight * DimmedLight : fullLight;
-            lamp.shadows = State == TableState.Locked ? LightShadows.None : LightShadows.Soft;
-            barrier.SetActive(State == TableState.Locked);
             seatedPlayer.SetActive(false);
         }
 
-        public void Greet(Transform visitor)
+        public void Watch(Transform visitor)
         {
-            opponent.LookAt(visitor.position + Vector3.up * 1.4f, 3f);
-
-            if (State == TableState.Locked)
-            {
-                opponent.ShakeHead();
-            }
-            else
-            {
-                opponent.Nod();
-            }
+            opponent.Watch(visitor, EyeHeight);
         }
 
         public void SitDown()
         {
             seatedPlayer.SetActive(true);
-            opponent.Reach();
+            opponent.Watch(null);
+            opponent.LookAt(seatedPlayer.transform.position + Vector3.up * EyeHeight, 60f);
         }
 
         private void Update()
         {
-            // Old bulbs flicker now and then, those over locked tables more often.
-            float limit = State == TableState.Locked ? 0.72f : 0.93f;
+            // Old bulbs flicker now and then.
             float noise = Mathf.PerlinNoise(Time.time * 3f, transform.position.x * 7.3f);
-            float target = State == TableState.Locked ? fullLight * DimmedLight : fullLight;
-            lamp.intensity = noise > limit ? target * 0.55f : target;
+            lamp.intensity = noise > 0.9f ? fullLight * 0.5f : fullLight;
         }
     }
 }

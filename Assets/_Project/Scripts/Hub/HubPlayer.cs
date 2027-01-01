@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace GambitDefense.Hub
 {
-    /// <summary>The player's own character in the hall.</summary>
+    /// <summary>The player's own character in the cabin.</summary>
     [RequireComponent(typeof(CharacterController))]
     public sealed class HubPlayer : MonoBehaviour
     {
@@ -16,7 +16,7 @@ namespace GambitDefense.Hub
         private CharacterController body;
         private Vector3 velocity;
 
-        // Looked up on first use, because the hall may place the player before this object wakes up.
+        // Looked up on first use, because the cabin may place the player before this object wakes up.
         private CharacterController Body => body != null ? body : body = GetComponent<CharacterController>();
 
         public void Place(Vector3 position, float turn)
@@ -24,6 +24,7 @@ namespace GambitDefense.Hub
             Body.enabled = false;
             transform.SetPositionAndRotation(position, Quaternion.Euler(0f, turn, 0f));
             Body.enabled = true;
+            velocity = Vector3.zero;
         }
 
         private void Update()

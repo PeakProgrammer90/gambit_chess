@@ -1,6 +1,7 @@
-"""The cabin in the snow where the tournament takes place, and everything that hangs on its walls. Measures are metres.
+"""The inside of the cabin: its rooms, and everything that hangs on their walls. Measures are metres.
 
-The room is 17 wide, 9 deep and open towards the camera (-Y). Its back wall stands at y = 4.5.
+Every room is open towards the camera (-Y) and has its origin in the middle of the floor. The big one, Cabin, is 17 wide
+and 9 deep and lies behind the match. The smaller ones are the rooms of the opponents.
 """
 import math
 import random
@@ -29,9 +30,7 @@ def carved(rough=.006, grain=3.0):
     return wrap
 
 
-@carved(0)
-def cabin(s, rnd):
-    w, d, h = WIDTH, DEPTH, HEIGHT
+def planked(s, rnd, w, d, h, posts, rafters):
     # Floor boards run towards the back wall.
     x = -w / 2
     while x < w / 2:
@@ -64,12 +63,69 @@ def cabin(s, rnd):
         for z, thick in ((.12, .2), (1.32, .13), (h - .15, .24)):
             p = (start + end) / 2 - deep * .04
             s.block((p.x, p.y, z), (long, .16, thick), SHADE, (0, rnd.uniform(-.15, .15), turn))
-    for x in (-w / 2 + .1, -4.0, 0, 4.0, w / 2 - .1):
+    for x in (-w / 2 + .1, *posts, w / 2 - .1):
         s.block((x, d / 2 - .06, h / 2), (.24, .24, h), SHADE, (0, rnd.uniform(-.6, .6), 0))
-    for x in (-6, -2, 2, 6):  # rafters
+    for x in rafters:
         s.block((x, 0, h - .05), (.2, d, .24), SHADE, (0, 0, rnd.uniform(-1, 1)))
         s.rod([(x - .8, d / 2 - .1, h - .15, .07), (x, d / 2 - .1, h - .75, .07)], SHADE, 6)
         s.rod([(x + .8, d / 2 - .1, h - .15, .07), (x, d / 2 - .1, h - .75, .07)], SHADE, 6)
+
+
+@carved(0)
+def cabin(s, rnd):
+    planked(s, rnd, WIDTH, DEPTH, HEIGHT, (-4.0, 0, 4.0), (-6, -2, 2, 6))
+
+
+@carved(0)
+def room_leo(s, rnd):
+    planked(s, rnd, 7.4, 8.0, 3.7, (.9,), (-1.6, 1.9))
+
+
+@carved(0)
+def room_mira(s, rnd):
+    planked(s, rnd, 8.2, 8.6, 4.1, (1.1,), (-2.2, 2.2))
+
+
+@carved(0)
+def room_brandt(s, rnd):
+    planked(s, rnd, 8.8, 8.6, 4.4, (-1.5, 1.5), (-2.6, 0, 2.6))
+
+
+@carved(0)
+def room_champion(s, rnd):
+    """Twice as long as it has to be."""
+    planked(s, rnd, 7.8, 15.0, 4.8, (-1.4, 1.4), (-2.4, 2.4))
+    for y in (-5.6, -2.8, 0, 2.8):
+        s.block((0, y, 4.45), (7.8, .22, .26), SHADE, (0, rnd.uniform(-.4, .4), 0))
+
+
+def room_door():
+    """A narrow door with nothing but black behind it. The leaf hangs on its left side and opens into the room."""
+    root = group("RoomDoor")
+    rnd = random.Random("RoomDoor")
+    s = Carving(.1)
+    s.block((0, -.005, 1.10), (1.12, .05, 2.20), BLACK)
+    for side in (-1, 1):
+        s.block((side * .62, -.05, 1.14), (.17, .16, 2.28), SHADE, (0, side * .5, 0))
+    s.block((0, -.06, 2.33), (1.58, .20, .17), SHADE, (0, -.7, 0))
+    s.block((0, -.08, .02), (1.16, .22, .05), SHADE)
+    s.finish("RoomDoor_Frame", parent=root, rough=.006, grain=3)
+    leaf = Carving(.5)
+    x = -.535
+    for wide in (.20, .24, .19, .25, .19):
+        leaf.block((x + wide / 2, -.065, 1.115), (wide - .012, .05, 2.13 + rnd.uniform(-.02, .02)), PLANK if rnd.random() < .6 else WOOD, (0, rnd.uniform(-.3, .3), 0))
+        x += wide
+    for z in (.42, 1.72):
+        leaf.block((0, -.10, z), (1.00, .035, .13), SHADE, (0, rnd.uniform(-1, 1), 0))
+        leaf.rod([(-.53, -.125, z, .03), (-.18, -.125, z, .022), (-.10, -.125, z, .006)], BLACK, 6, .5)
+    leaf.hoop((.40, -.15, 1.06), .065, .013, BLACK, (80, 0, 0), 12)
+    leaf.ball((.40, -.115, 1.125), (.03, .03, .03), BLACK, seg=8)
+    leaf.slab([(-.018, -.05), (.018, -.05), (.012, .0), (.022, .03), (0, .05), (-.022, .03), (-.012, .0)], .01, BLACK, (.40, -.098, .88))
+    leaf.finish("RoomDoor_Leaf", (-.535, -.065, 0), root, rough=.004, grain=3)
+    return root
+
+
+CABIN.append(room_door)
 
 
 @carved(.004)

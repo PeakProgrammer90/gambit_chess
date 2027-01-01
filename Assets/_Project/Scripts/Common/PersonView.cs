@@ -6,15 +6,21 @@ namespace GambitDefense.Common
 {
     /// <summary>
     /// Brings a character to life: breathing, blinking, walking and small gestures.
-    /// Assign the joints of any model to use it. Legs are optional, carved opponents have none.
+    /// Assign the joints of any model to use it. Legs and eyes are optional.
+    /// The carved opponents are still: they do not breathe or blink, and only their head follows whoever they watch.
     /// </summary>
     public sealed class PersonView : MonoBehaviour
     {
         private const float GestureLength = 0.9f;
+        private const float StillGestureLength = 2.6f;
         private const float BlinkLength = 0.12f;
         private const float LeanAngle = 11f;
         private const float StepAngle = 28f;
         private const float LongestLookAside = 38f;
+        private const float LongestStillLookAside = 74f;
+        /// <summary>Degrees per second. Slow enough to miss the moment when it starts.</summary>
+        private const float StillTurnSpeed = 26f;
+        private const float StillTilt = 9f;
         /// <summary>People move in single pictures, like in an old hand-drawn film.</summary>
         private const float PicturesPerSecond = 12f;
 
@@ -33,6 +39,8 @@ namespace GambitDefense.Common
         [SerializeField] private Transform leftLeg;
         [SerializeField] private Transform rightLeg;
         [SerializeField] private Transform eyes;
+        [Tooltip("Sits without breathing or blinking.")]
+        [SerializeField] private bool isStill;
 
         private Vector3 bodyPosition;
         private Quaternion bodyRotation;
@@ -52,6 +60,13 @@ namespace GambitDefense.Common
         private float lookUntil;
         private float look;
         private float lean;
+        private Transform watched;
+        private float watchedHeight;
+        private float stillPitch;
+        private float stillYaw;
+        private float tilt;
+        private float wantedTilt;
+        private float nextTilt;
 
         /// <summary>A foot touches the ground.</summary>
         public event Action Stepped;
@@ -67,6 +82,13 @@ namespace GambitDefense.Common
         {
             lookPoint = point;
             lookUntil = Time.time + seconds;
+        }
+
+        /// <summary>Keeps the face turned to somebody whenever there is nothing else to look at. Null ends it.</summary>
+        public void Watch(Transform somebody, float height = 0f)
+        {
+            watched = somebody;
+            watchedHeight = height;
         }
 
         public void Nod() => Play(Gesture.Nod);
@@ -91,6 +113,7 @@ namespace GambitDefense.Common
             // People who start at different moments do not breathe in step.
             phase = Random.value * 10f;
             nextBlink = Time.time + Random.Range(1f, 4f);
+            nextTilt = Time.time + Random.Range(8f, 20f);
         }
 
         private void Update()
@@ -113,6 +136,13 @@ namespace GambitDefense.Common
             }
 
             nextPicture = Time.time + 1f / PicturesPerSecond;
+
+            if (isStill)
+            {
+                ShowStill();
+                return;
+            }
+
             float time = Time.time + phase;
             float swing = Mathf.Sin(stride) * StepAngle * Walk;
             // A slight forward lean and a little weight from foot to foot.
@@ -161,12 +191,82 @@ namespace GambitDefense.Common
                 rightLeg.localRotation = rightLegRotation * Quaternion.Euler(-swing, 0f, 0f);
             }
 
+            if (eyes == null)
+            {
+                return;
+            }
+
             if (Time.time >= nextBlink + BlinkLength)
             {
                 nextBlink = Time.time + Random.Range(2f, 5f);
             }
 
             eyes.localScale = new Vector3(1f, Time.time >= nextBlink ? 0.1f : 1f, 1f);
+        }
+
+        private void ShowStill()
+        {
+            const float Step = 1f / PicturesPerSecond;
+            float pitch = 0f;
+            float yaw = 0f;
+
+            if (Time.time < lookUntil)
+            {
+                GetAngles(lookPoint, out pitch, out yaw);
+            }
+            else if (watched != null)
+            {
+                GetAngles(watched.position + Vector3.up * watchedHeight, out pitch, out yaw);
+            }
+
+            // Every now and then the head comes to rest a little askew, and stays like that.
+            if (Time.time >= nextTilt)
+            {
+                nextTilt = Time.time + Random.Range(9f, 30f);
+                wantedTilt = Random.value < 0.4f ? 0f : Random.Range(-StillTilt, StillTilt);
+            }
+
+            stillPitch = Mathf.MoveTowards(stillPitch, Mathf.Clamp(pitch * 0.6f, -22f, 26f), StillTurnSpeed * Step);
+            stillYaw = Mathf.MoveTowards(stillYaw, Mathf.Clamp(yaw, -LongestStillLookAside, LongestStillLookAside), StillTurnSpeed * Step);
+            tilt = Mathf.MoveTowards(tilt, wantedTilt, StillTilt * 0.5f * Step);
+            float extraPitch = 0f;
+            float extraTilt = 0f;
+            float reach = 0f;
+
+            if (gesture != Gesture.None)
+            {
+                float progress = Mathf.Clamp01(gestureAge / StillGestureLength);
+                float strength = Mathf.SmoothStep(0f, 1f, Mathf.Sin(progress * Mathf.PI));
+
+                switch (gesture)
+                {
+                    case Gesture.Nod:
+                        extraPitch = 13f * strength;
+                        break;
+                    case Gesture.ShakeHead:
+                        extraTilt = 17f * strength;
+                        break;
+                    case Gesture.Reach:
+                        reach = strength;
+                        break;
+                }
+
+                if (progress >= 1f)
+                {
+                    gesture = Gesture.None;
+                }
+            }
+
+            body.localRotation = bodyRotation * Quaternion.Euler(LeanAngle * Mathf.SmoothStep(0f, 1f, lean), 0f, 0f);
+            head.localRotation = headRotation * Quaternion.Euler(stillPitch + extraPitch, stillYaw, tilt + extraTilt);
+            rightArm.localRotation = rightArmRotation * Quaternion.Euler(-16f * reach, 0f, 0f);
+        }
+
+        private void GetAngles(Vector3 point, out float pitch, out float yaw)
+        {
+            Vector3 direction = Quaternion.Inverse(head.parent.rotation * headRotation) * (point - head.position);
+            yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            pitch = -Mathf.Atan2(direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg;
         }
 
         private void TurnToLookPoint(ref float pitch, ref float yaw)
@@ -176,9 +276,7 @@ namespace GambitDefense.Common
                 return;
             }
 
-            Vector3 direction = Quaternion.Inverse(head.parent.rotation * headRotation) * (lookPoint - head.position);
-            float aside = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
-            float down = -Mathf.Atan2(direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg;
+            GetAngles(lookPoint, out float down, out float aside);
             yaw = Mathf.Lerp(yaw, Mathf.Clamp(aside, -LongestLookAside, LongestLookAside), look);
             // The whole face still has to be seen, so the head only drops part of the way.
             pitch = Mathf.Lerp(pitch, Mathf.Clamp(down * 0.45f, -15f, 20f), look);

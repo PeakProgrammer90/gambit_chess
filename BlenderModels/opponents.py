@@ -1,6 +1,7 @@
 """The four opponents: carved chess pieces that sit at the table and play for themselves.
 
-They are drawn in their own measure, with the table top at height 0, and look along -Y.
+They should never look like monsters. Each one is a plain, calm piece with one thing that belongs to a person,
+and that is what is wrong with them. They are drawn in their own measure, with the table top at height 0, and look along -Y.
 """
 import math
 import random
@@ -14,34 +15,25 @@ SCALE, TABLE = .30, .75
 PARTS = ("Body", "Head", "Eyes", "LeftArm", "RightArm")
 
 
-def hand(s, at, towards, ink=WOOD, size=.32, side=1, curl=.8):
-    """A small palm with four fingers that are far too long, and a thumb."""
+def hand(s, at, towards, ink=WOOD, size=.32, side=1, curl=.3):
+    """A well-made hand, resting. Only the fingers are a little longer than they should be."""
     p = Vector(at)
     ahead = (Vector(towards) - p).normalized()
     across = ahead.cross(Vector((0, 0, 1))).normalized()
     up = across.cross(ahead)
-    s.ball(p, (size * .52, size * .50, size * .34), ink, power=.85, seg=10)
+    with s.melted(ink, size * .085, .35):
+        for i in range(4):  # the back of the hand runs into the fingers
+            b = p + across * (i - 1.5) * size * .25
+            s.rod([(*(p - ahead * size * .42), size * .22), (*(b + ahead * size * .05), size * .19), (*(b + ahead * size * .40), size * .145)], seg=8)
     for i in range(4):
-        b = p + across * (i - 1.5) * size * .27 + ahead * size * .34
-        spread = across * (i - 1.5) * size * .16
-        long = size * (1.0, 1.18, 1.12, .9)[i]
-        knuckle = b + ahead * long * .55 + up * size * .34 + spread * .6
-        tip = b + ahead * long * 1.25 - up * size * (.10 + .30 * curl) + spread
-        s.rod([(*b, size * .13), (*b.lerp(knuckle, .9), size * .10)], ink, 6, round_it=False)
-        s.rod([(*knuckle, size * .10), (*knuckle.lerp(tip, .7), size * .075), (*tip, size * .015)], ink, 6, round_it=False)
-        s.ball(knuckle, size * .115, SHADE, seg=7)
-    b = p - across * side * size * .42
-    s.rod([(*b, size * .13), (*(b - across * side * size * .35 + ahead * size * .5 + up * size * .1), size * .10), (*(b - across * side * size * .2 + ahead * size * 1.0), size * .015)], ink, 6)
-
-
-def teeth(s, line, tall, ink=WOOD, seed=1, depth=.07, turn=0.0):
-    """A row of narrow, crooked teeth along (x, y, z) points. A negative height lets them hang down."""
-    rnd = random.Random(seed)
-    for a, b in zip(line, line[1:]):
-        a, b = Vector(a), Vector(b)
-        high = tall * rnd.uniform(.65, 1.2)
-        s.block((a + b) / 2 + Vector((0, 0, high / 2)), ((b - a).length * .84, depth, abs(high)), ink,
-                (rnd.uniform(-6, 6), rnd.uniform(-7, 7), turn + math.degrees(math.atan2(b.y - a.y, b.x - a.x))), .8 if high > 0 else 1)
+        b = p + across * (i - 1.5) * size * .27 + ahead * size * .36
+        spread = across * (i - 1.5) * size * .09
+        long = size * (1.02, 1.20, 1.14, .88)[i]
+        knuckle = b + ahead * long * .52 + up * size * (.05 + .22 * curl) + spread * .5
+        tip = b + ahead * long * 1.12 - up * size * (.07 + .22 * curl) + spread
+        s.rod([(*b, size * .125), (*b.lerp(knuckle, .55), size * .105), (*knuckle, size * .112), (*knuckle.lerp(tip, .6), size * .088), (*tip, size * .070)], ink, 8)
+    b = p - across * side * size * .40
+    s.rod([(*(b - ahead * size * .15), size * .13), (*(b - across * side * size * .28 + ahead * size * .28), size * .12), (*(b - across * side * size * .24 + ahead * size * .74), size * .08)], ink, 8)
 
 
 def arm(s, shoulder, elbow, wrist, ink=WOOD, r=.17, joint=SHADE):
@@ -53,46 +45,21 @@ def arm(s, shoulder, elbow, wrist, ink=WOOD, r=.17, joint=SHADE):
         s.ball(p, r * .95, joint, seg=10)
 
 
-def leo(p):
-    """A pawn who wants to be a queen. Somebody nailed the crown to his head, and he has not stopped smiling since."""
-    b, h, e = p["Body"], p["Head"], p["Eyes"]
-    b.lathe(smooth([(-.98, 1.22), (-.75, .95), (-.3, .66), (.25, .44), (.72, .40)], 4), WOOD, seg=20)
-    b.lathe([(-.98, 1.26), (-.80, 1.26), (-.76, 1.12)], SHADE, seg=20)
-    for i, z in enumerate((.50, .60, .70)):  # a rope, tied much too tight
-        b.hoop((0, 0, z), .45 + .03 * (i % 2), .060, SHADE, (4 - 3 * i, 3 * i - 3, 0), 20)
-    b.rod([(-.20, -.44, .60, .055), (-.26, -.60, .30, .05), (-.20, -.62, -.10, .05), (-.24, -.66, -.26, .075), (-.25, -.68, -.40, .02)], SHADE, 7)
-
-    h.ball((0, -.02, 1.76), (.98, .96, 1.06), WOOD, (0, 7, 0), 26)
-    # Two holes, and something small and pale at the bottom of each.
-    for x, z, w, t, lean in ((-.37, 1.96, .25, .34, 8), (.38, 2.02, .21, .28, -10)):
-        h.ball((x, -.80, z), (w, .17, t), BLACK, (0, lean, 0), 16)
-        h.rod([(x - w * .5, -.90, z - t * .8, .03), (x - w * .55, -.94, z - t * 1.5, .022), (x - w * .4, -.93, z - t * 2.2, .006)], BLACK, 5)
-        h.rod([(x + w * .4, -.90, z - t * .8, .025), (x + w * .5, -.94, z - t * 1.3, .018), (x + w * .5, -.93, z - t * 1.8, .006)], BLACK, 5)
-    for x, z, q in ((-.33, 1.90, .060), (.35, 2.08, .045)):
-        e.ball((x, -.97, z), (q, .035, q), GLOW, seg=10)
-    for side in (-1, 1):
-        h.ball((side * .055, -.97, 1.60), (.030, .05, .060), BLACK, (0, side * 18, 0), 8)
-    # The smile goes on where the face has already ended.
-    face = lambda x, z: -.02 - .965 * math.sqrt(max(.02, 1 - (x / .98) ** 2 - ((z - 1.76) / 1.06) ** 2))
-    span = [(-.82 + 1.64 * i / 18) for i in range(19)]
-    top, low = (lambda x: 1.22 + .46 * x * x), (lambda x: 1.00 + .78 * x * x)
-    for x0, x1 in zip(span, span[1:]):
-        x, z = (x0 + x1) / 2, (top((x0 + x1) / 2) + low((x0 + x1) / 2)) / 2
-        h.block((x, face(x, z) + .03, z), (x1 - x0 + .03, .12, top(x) - low(x) + .07), BLACK, (0, 0, math.degrees(math.atan2(face(x1, z) - face(x0, z), x1 - x0))))
-    teeth(h, [(x, face(x, top(x)) - .035, top(x) + .02) for x in span[1:-1]], -.15, WOOD, 3)
-    teeth(h, [(x, face(x, low(x)) - .035, low(x) - .02) for x in [v + .04 for v in span[1:-2]]], .12, WOOD, 5)
-    h.rod([(.30, -.86, 2.42, .03), (.16, -.93, 2.22, .022), (.24, -.97, 2.02, .018), (.10, -.99, 1.82, .006)], BLACK, 5, round_it=False)
-    crown(h, (.10, 0, 2.44), .76, .87, (.62, .46, .30, .22, .30, .46))
-    for a in (-2.5, -1.9, -1.25, -.6, .5, 2.2):
-        c, q = math.cos(a), math.sin(a)
-        h.rod([(.10 + c * 1.02, q * 1.02, 2.66, .030), (.10 + c * .70, q * .70, 2.58, .024)], BLACK, 6)
-        h.ball((.10 + c * 1.02, q * 1.02, 2.66), (.065, .065, .065), BLACK, seg=8)
-
-    arm(p["RightArm"], (-.66, -.1, .42), (-1.36, -.5, .05), (-.98, -1.2, .22))
-    hand(p["RightArm"], (-.92, -1.36, .20), (-.8, -2, .05), size=.32, side=-1, curl=.5)
-    arm(p["LeftArm"], (.66, -.1, .42), (1.5, -.35, .45), (1.32, -1.0, 1.05))
-    hand(p["LeftArm"], (1.28, -1.12, 1.2), (1.0, -1.5, 1.75), size=.32, side=1, curl=.9)
-    return dict(Head=(0, 0, .85), Eyes=(0, -.86, 1.95), LeftArm=(.66, -.1, .42), RightArm=(-.66, -.1, .42))
+def eye(h, e, at, size, turn=0.0, tilt=0.0, ink=WOOD, glint=.20):
+    """An open eye without any white, with a thin lid above and below. The light in it is very small."""
+    w, t = size
+    c, q = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    out = Vector((q, -c, 0))
+    along = Vector((c, q, 0))
+    at = Vector(at)
+    h.ball(at, (w, w * .42, t), BLACK, (0, tilt, turn), 18, .92)
+    for sign, thick in ((1, .20), (-1, .12)):
+        arc = []
+        for i in range(9):
+            k = -1 + i / 4
+            arc.append((*(at + along * w * 1.04 * k + out * w * (.40 * math.sqrt(max(0, 1 - k * k * .92))) + Vector((0, 0, sign * t * (1.02 * math.sqrt(max(0, 1 - k * k)) + .02) - k * w * math.sin(math.radians(tilt))))), t * thick * (1 - .6 * k * k)))
+        h.rod(arc, ink, 6, round_it=False)
+    e.ball(at + out * w * .41 + Vector((0, 0, t * .22)) - along * w * .1, (t * glint, t * glint * .5, t * glint), GLOW, seg=8)
 
 
 def crown(s, at, low, high, points, repeat=6, thick=.05):
@@ -109,149 +76,173 @@ def crown(s, at, low, high, points, repeat=6, thick=.05):
     s.add(verts, [(i * 4 + k, ((i + 1) % n) * 4 + k, ((i + 1) % n) * 4 + (k + 1) % 4, i * 4 + (k + 1) % 4) for i in range(n) for k in range(4)], GOLD)
 
 
-def mira(p):
-    """A knight. Most of the horse is gone, but she still counts your moves."""
+def leo(p):
+    """A pawn who wants to be a queen. He sits up straight, like a child that has been told to. His ears are real."""
     b, h, e = p["Body"], p["Head"], p["Eyes"]
-    b.lathe(smooth([(-.98, 1.18), (-.75, .9), (-.35, .68), (-.1, .70)], 4), WOOD, seg=20)
-    b.lathe([(-.98, 1.22), (-.80, 1.22), (-.76, 1.08)], SHADE, seg=20)
-    b.lathe(smooth([(-.14, .70), (-.02, .86), (.1, .74), (.14, .5)], 3), SHADE, seg=20)
-    with h.melted(WOOD, .045, .24):
-        h.rod([(0, .15, .02, .50), (.0, .30, .7, .34), (.0, .24, 1.5, .28), (0, .02, 2.15, .32)], seg=14)
-        h.ball((0, -.1, 2.42), (.38, .46, .42))
-        h.rod([(0, -.25, 2.36, .34), (0, -.80, 1.98, .22), (0, -1.26, 1.66, .20)], seg=14)
-        h.ball((0, -1.30, 1.62), (.23, .18, .17))
+    b.lathe(smooth([(-.98, 1.16), (-.75, .88), (-.3, .60), (.25, .42), (.66, .38)], 4), WOOD, seg=22)
+    b.lathe([(-.98, 1.20), (-.80, 1.20), (-.76, 1.06)], SHADE, seg=22)
+    b.lathe(smooth([(.56, .44), (.63, .66), (.70, .68), (.77, .44)], 3), SHADE, seg=22)  # the collar of a pawn, buttoned up to the top
+    b.ball((0, -.47, .40), (.045, .03, .045), BLACK, seg=8)
+    b.ball((0, -.53, .16), (.045, .03, .045), BLACK, seg=8)
+
+    # A child's face, carved by somebody who was very good at faces. It is a little too small for the head.
+    with h.melted(WOOD, .036, .42):
+        h.ball((0, 0, 1.74), (.90, .88, .98), seg=26)
+        h.ball((0, -.36, 1.34), (.44, .48, .36), seg=18)
+        h.rod([(0, -.84, 1.72, .04), (0, -.90, 1.54, .050), (0, -.93, 1.47, .058)], seg=8)
         for side in (-1, 1):
-            h.rod([(side * .30, -.10, 2.60, .11), (side * .36, -.46, 2.56, .10), (side * .28, -.74, 2.30, .07)], seg=8)
-    for i in range(9):  # bones show through the neck
-        t = i / 8
-        h.block((0, .62 - .22 * abs(t - .45), .35 + 1.75 * t), (.20, .18, .11), WOOD, (-20 + 30 * t, 0, 0), .7)
+            h.rod([(side * .09, -.84, 1.80, .04), (side * .27, -.83, 1.85, .05), (side * .44, -.74, 1.79, .04)], seg=8)
+            h.ball((side * .31, -.70, 1.42), (.17, .14, .15))
+            h.rod([(side * .00, -.875, 1.305, .030), (side * .09, -.845, 1.305, .020), (side * .16, -.80, 1.300, .006)], seg=6)
+        h.rod([(-.10, -.80, 1.245, .01), (0, -.845, 1.235, .038), (.10, -.80, 1.245, .01)], seg=6)
+        h.ball((0, -.76, 1.13), (.11, .09, .09))
     for side in (-1, 1):
-        for i in range(6):
-            z = .5 + i * .26
-            h.rod([(side * .10, -.06 - .02 * i, z, .012), (side * .24, .08, z + .05, .020), (side * .30, .26, z + .02, .010)], BLACK, 5)
-        h.lathe([(0, .11), (.28, .12), (.74, .01)], WOOD, (side * .24, .08, 2.72), 4, (-10, side * 16, 0))
-        # Hollow sockets with one cold point of light each.
-        h.ball((side * .295, -.50, 2.40), (.15, .20, .17), BLACK, (0, 0, side * -14), 14)
-        e.ball((side * .36, -.685, 2.385), (.040, .035, .040), GLOW, seg=8)
-        h.ball((side * .10, -1.46, 1.70), (.045, .05, .10), BLACK, (20, side * 22, 0), 8)
-        h.rod([(side * .24, -.72, 2.12, .01), (side * .22, -.95, 1.97, .035), (side * .19, -1.18, 1.82, .01)], BLACK, 5, .6)
-    # The lips are missing. The lower jaw hangs a little to one side.
-    with h.melted(WOOD, .04, .3):
-        h.rod([(.05, -.22, 1.98, .15), (.07, -.72, 1.60, .11), (.08, -1.18, 1.34, .11)], seg=10)
-    h.rod([(.03, -.45, 1.93, .10), (.04, -.85, 1.68, .09), (.04, -1.28, 1.47, .12)], BLACK, 8)
+        eye(h, e, (side * .255, -.825, 1.665), (.125, .088), side * 15, side * 4, glint=.17)
+        # Small ears with a proper rim, much too careful for a pawn.
+        with h.melted(WOOD, .03, .4):
+            h.rod([(side * .86, -.04, 1.52, .05), (side * 1.00, .03, 1.60, .05), (side * 1.06, .08, 1.80, .055), (side * .98, .02, 1.94, .05), (side * .88, -.05, 1.86, .04)], seg=8)
+            h.ball((side * .92, .03, 1.73), (.06, .10, .17))
+        h.ball((side * .985, -.045, 1.74), (.035, .05, .08), SHADE, seg=8)
+    # The mouth is closed, and the corners are not quite level.
+    h.rod([(-.165, -.800, 1.274, .005), (-.09, -.866, 1.272, .012), (0, -.893, 1.275, .013), (.09, -.866, 1.277, .012), (.185, -.790, 1.288, .005)], BLACK, 6)
+    crown(h, (.05, .03, 2.38), .60, .70, (.50, .36, .22, .16, .22, .36))
+
+    arm(p["RightArm"], (-.60, -.1, .36), (-1.16, -.42, .10), (-.56, -1.12, .18), r=.15)
+    hand(p["RightArm"], (-.46, -1.30, .11), (-.34, -2, .08), size=.31, side=-1, curl=.25)
+    arm(p["LeftArm"], (.60, -.1, .36), (1.16, -.42, .10), (.56, -1.12, .18), r=.15)
+    hand(p["LeftArm"], (.46, -1.30, .11), (.34, -2, .08), size=.31, side=1, curl=.25)
+    return dict(Head=(0, 0, .85), Eyes=(0, -.86, 1.665), LeftArm=(.60, -.1, .36), RightArm=(-.60, -.1, .36))
+
+
+def mira(p):
+    """A knight. The horse is carved very well. The eyes look straight ahead, as they do on people, and so does the hair."""
+    b, h, e = p["Body"], p["Head"], p["Eyes"]
+    b.lathe(smooth([(-.98, 1.14), (-.75, .86), (-.35, .64), (-.1, .66)], 4), WOOD, seg=22)
+    b.lathe([(-.98, 1.18), (-.80, 1.18), (-.76, 1.04)], SHADE, seg=22)
+    b.lathe(smooth([(-.14, .66), (-.02, .80), (.1, .70), (.14, .48)], 3), SHADE, seg=22)
+    with h.melted(WOOD, .042, .34):
+        h.rod([(0, .10, .02, .46), (.0, .24, .7, .33), (.0, .22, 1.5, .28), (0, .04, 2.25, .30)], seg=14)
+        h.ball((0, -.08, 2.56), (.37, .42, .40))
+        h.rod([(0, -.22, 2.50, .33), (0, -.62, 2.10, .235), (0, -.96, 1.72, .185), (0, -1.06, 1.58, .175)], seg=14)
+        h.ball((0, -1.07, 1.60), (.205, .17, .165))
+        for side in (-1, 1):
+            h.ball((side * .20, -.18, 2.16), (.15, .26, .24))
+            h.rod([(side * .08, -.46, 2.60, .05), (side * .22, -.46, 2.59, .05), (side * .33, -.32, 2.52, .04)], seg=8)
+            h.ball((side * .10, -1.18, 1.66), (.075, .06, .075))
     for side in (-1, 1):
-        up = [(side * (.17 - .02 * i / 7), -.80 - .075 * i, 1.79 - .048 * i) for i in range(8)]
-        down = [(.07 + side * .11, -.76 - .07 * i, 1.63 - .045 * i) for i in range(7)]
-        teeth(h, up, -.13, WOOD, 11 + side)
-        teeth(h, down, .11, WOOD, 21 + side)
-    teeth(h, [(-.17 + .068 * i, -1.42 + .25 * abs(i / 5 - .5) ** 2, 1.52) for i in range(6)], -.17, WOOD, 31)
-    teeth(h, [(-.06 + .055 * i, -1.30, 1.36) for i in range(6)], .15, WOOD, 32)
+        h.lathe([(0, .10), (.24, .11), (.62, .015)], WOOD, (side * .23, .06, 2.84), 6, (-8, side * 12, 0))
+        h.slab([(-.05, .02), (.05, .02), (.01, .42), (-.01, .42)], .03, BLACK, (side * .25, -.035, 2.94), (-8, side * 12, 0))
+        eye(h, e, (side * .215, -.565, 2.440), (.100, .068), side * 34, side * 8, glint=.20)
+        h.ball((side * .095, -1.235, 1.665), (.030, .03, .050), BLACK, (20, side * 24, 0), 8)
+        # A long closed mouth.
+        h.rod([(side * .035, -1.235, 1.525, .010), (side * .135, -1.165, 1.525, .014), (side * .195, -1.02, 1.585, .014), (side * .205, -.84, 1.72, .006)], BLACK, 6)
+    # Long straight hair, parted in the middle and combed.
     rnd = random.Random(9)
-    for i in range(26):  # long, wet hair
-        t = i / 25
-        q = Vector((.02 + rnd.uniform(-.10, .14), .02 + .44 * math.sin(t * 2.2), 2.86 - 1.5 * t))
-        side = 1 if rnd.random() < .72 else -1
-        fall = rnd.uniform(.9, 1.7)
-        h.rod([(*q, .07), (*(q + Vector((side * .26, .10, -.06))), .06), (*(q + Vector((side * .42, .02, -.45 * fall))), .04), (*(q + Vector((side * rnd.uniform(.34, .50), -.08, -fall))), .008)], BLACK if i % 4 else SHADE, 6, .6)
-    for x, end in ((-.14, -.30), (.02, -.06), (.13, .26)):
-        h.rod([(x, -.02, 2.84, .06), (x * 1.2, -.48, 2.74, .05), (end, -.78, 2.30, .03), (end * 1.1, -.86, 1.90, .006)], BLACK, 6, .6)
-    arm(p["RightArm"], (-.72, 0, 0), (-1.36, -.45, .06), (-.78, -1.15, .52), r=.15)
-    hand(p["RightArm"], (-.70, -1.28, .62), (-.2, -1.5, 1.1), size=.28, side=-1, curl=.3)
-    arm(p["LeftArm"], (.72, 0, 0), (1.42, -.55, .08), (.75, -1.35, .18), r=.15)
-    hand(p["LeftArm"], (.62, -1.45, .16), (.1, -1.9, .04), size=.28, side=1, curl=.7)
-    return dict(Head=(0, .15, .1), Eyes=(0, -.62, 2.34), LeftArm=(.72, 0, 0), RightArm=(-.72, 0, 0))
+    for side in (-1, 1):
+        for i in range(17):
+            t = i / 16
+            y = -.20 + .66 * t
+            out = .36 + .10 * math.sin(t * 3)
+            end = -.10 + rnd.uniform(-.16, .12) + .25 * t
+            wide = rnd.uniform(.060, .085)
+            h.rod([(side * .015, y * .55 + .02, 2.97 - .22 * t * t, wide * .7), (side * out * .62, y * .9, 2.84 - .22 * t, wide), (side * (out + .04), y, 2.36 - .1 * t, wide),
+                   (side * (out + .08), y + .02, 1.35, wide * .95), (side * (out + .10 + rnd.uniform(-.03, .05)), y - .03, end, .012)], SHADE if i % 6 == 4 else BLACK, 6, .55)
+    for x, end, low in ((-.05, -.15, 2.05), (-.11, -.24, 1.45), (-.16, -.36, 1.20), (.14, .40, 1.25)):
+        h.rod([(x * .4, -.05, 2.96, .05), (x, -.44, 2.80, .045), (end, -.66 + abs(end) * .5, 2.42, .036), (end * 1.06, -.70 + abs(end) * .8, low, .004)], BLACK, 6, .55)
+    arm(p["RightArm"], (-.68, 0, -.02), (-1.24, -.40, .05), (-.62, -1.10, .16), r=.14)
+    hand(p["RightArm"], (-.46, -1.24, .14), (.30, -1.52, .12), size=.28, side=-1, curl=.2)
+    arm(p["LeftArm"], (.68, 0, -.02), (1.24, -.40, .05), (.60, -1.06, .30), r=.14)
+    hand(p["LeftArm"], (.42, -1.20, .30), (-.40, -1.50, .24), size=.28, side=1, curl=.3)
+    return dict(Head=(0, .12, .1), Eyes=(0, -.55, 2.47), LeftArm=(.68, 0, -.02), RightArm=(-.68, 0, -.02))
 
 
 def brandt(p):
-    """A rook. Nobody has lived in this tower for a long time, and still there is somebody at every window."""
+    """A rook, old and well kept. The door is open a hand's width, because somebody inside is holding it."""
     rnd = random.Random(4)
     b, h, e = p["Body"], p["Head"], p["Eyes"]
-    b.lathe([(-.98, 1.46), (-.75, 1.42), (-.7, 1.28), (-.3, 1.20), (.34, 1.15)], WOOD, seg=16)
-    h.lathe([(.36, 1.15), (1.8, 1.06), (1.95, 1.30), (2.15, 1.34)], WOOD, seg=16)
-    h.lathe([(2.10, 1.0), (2.18, 1.0)], BLACK, seg=16)
-    for i in range(8):  # half of the battlements have broken off
+    b.lathe([(-.98, 1.42), (-.78, 1.40), (-.72, 1.26), (-.3, 1.16), (.34, 1.10)], WOOD, seg=18)
+    h.lathe([(.36, 1.10), (1.1, 1.03), (1.92, 1.00), (2.04, 1.22), (2.24, 1.26)], WOOD, seg=18)
+    h.lathe([(2.20, .96), (2.27, .96)], BLACK, seg=18)
+    h.lathe([(1.86, 1.06), (1.92, 1.06)], SHADE, seg=18)
+    for i in range(8):
         a = math.tau * (i + .5) / 8
-        tall = (.50, .22, .66, .12, .58, .34, .16, .62)[i]
-        h.block((math.cos(a) * 1.14, math.sin(a) * 1.14, 2.11 + tall / 2), (.42, .62, tall), WOOD, (rnd.uniform(-7, 7), rnd.uniform(-7, 7), math.degrees(a)), rnd.uniform(.65, 1))
-    for row in range(8):  # loose masonry
-        for i in range(14):
-            a, z = math.tau * (i + .5 * (row % 2)) / 14, -.2 + row * .27
-            q = 1.17 - .05 * (z + .3)
-            face = abs(math.cos(a)) < .86 and math.sin(a) < 0 and z > .3
-            if rnd.random() < .42 and not face:
-                (b if z < .3 else h).block((math.cos(a) * q, math.sin(a) * q, z), (.12, .46, .22), SHADE if rnd.random() < .3 else WOOD, (0, 0, math.degrees(a)))
-    wall = lambda x: -math.sqrt(1.085 ** 2 - x * x)
-    # Narrow windows at different heights. Something looks out of each one.
-    for x, z, w, t, q in ((-.42, 1.40, .15, .30, .062), (.40, 1.47, .13, .27, .050), (.02, 1.72, .07, .16, .030), (-.78, 1.68, .07, .15, .030), (.76, 1.10, .07, .16, .032)):
-        turn = math.degrees(math.asin(x / 1.085))
-        h.slab([(-w, -t), (w, -t), (w, t * .5), (w * .6, t * .86), (0, t), (-w * .6, t * .86), (-w, t * .5)], .16, BLACK, (x, wall(x) + .03, z), (0, 0, turn))
-        h.block((x, wall(x) - .05, z - t - .04), (w * 2.6, .16, .07), SHADE, (0, rnd.uniform(-7, 7), turn))
-        e.ball((x + q * .3, wall(x) - .065, z - t * .12), (q, .03, q), GLOW, seg=10)
-    # The gate is a mouth, and the grating has grown teeth.
-    for i in range(10):
-        x = -.475 + .105 * i
-        top = 1.02 - 1.25 * x * x
-        h.block((x, wall(x) + .01, (top + .42) / 2), (.125, .15, top - .42), BLACK, (0, 0, math.degrees(math.asin(x / 1.085))))
-        for z, long in ((top, -rnd.uniform(.20, .34)), (.42, rnd.uniform(.10, .22))):
-            h.lathe([(0, .052), (long * .5, .040), (long, .004)][::1 if long > 0 else -1], WOOD, (x, wall(x) - .085, z), 5)
-    h.hoop((0, -1.00, .70), .56, .065, SHADE, (90, 0, 0), 16)
-    for i in range(17):  # dead roots hang out of the cracks
-        a = -math.pi / 2 + rnd.uniform(-1.25, 1.25)
-        z, c, q = rnd.choice((2.02, 1.95, .44, .40)), math.cos(a), math.sin(a)
-        long = rnd.uniform(.5, 1.1) if z < 1 else rnd.uniform(.3, .75)
-        h.rod([(c * 1.10, q * 1.10, z, .045), (c * 1.24, q * 1.26, z - long * .3, .035), (c * 1.19 + rnd.uniform(-.08, .08), q * 1.21, z - long * .7, .022), (c * 1.22, q * 1.24, z - long, .004)], SHADE, 5)
-    h.rod([(.62, -.88, 2.10, .03), (.50, -1.00, 1.86, .026), (.60, -.94, 1.66, .022), (.52, -.97, 1.30, .006)], BLACK, 5, round_it=False)
+        tall = .30 if i == 6 else .46
+        h.block((math.cos(a) * 1.08, math.sin(a) * 1.08, 2.20 + tall / 2), (.36, .54, tall), WOOD, (0, 0, math.degrees(a)))
+    wall = lambda x, r=1.02: -math.sqrt(r * r - x * x)
+    for x, z in ((-.92, 1.52), (-.80, .74), (.86, .98), (.93, 1.62), (-.66, 1.70), (.70, .60), (-.95, 1.05), (.60, 1.74)):  # a few stones stand out
+        h.block((x, wall(min(.98, max(-.98, x)), 1.045) + .02, z), (.34, .10, .17), SHADE if rnd.random() < .3 else WOOD, (0, 0, math.degrees(math.asin(max(-.98, min(.98, x / 1.045))))))
+    # Two windows at the height where a face has its eyes. It is dark behind them, apart from two small lights that turn with him.
+    for x in (-.36, .36):
+        turn = math.degrees(math.asin(x / 1.02))
+        w, t = .125, .215
+        arch = lambda k: [(-w * k, -t * k), (w * k, -t * k), (w * k, t * .45 * k), (w * .72 * k, t * .82 * k), (0, t * 1.05 * k), (-w * .72 * k, t * .82 * k), (-w * k, t * .45 * k)]
+        h.slab(arch(1.38), .10, SHADE, (x, wall(x) + .015, 1.50), (0, 0, turn))
+        h.slab(arch(1), .12, BLACK, (x, wall(x) - .012, 1.50), (0, 0, turn))
+        h.block((x, wall(x) - .05, 1.50 - t - .05), (w * 3.0, .16, .06), WOOD, (0, 0, turn))
+        e.ball((x - .02, wall(x) - .074, 1.42), (.019, .012, .019), GLOW, seg=8)
+    # The door.
+    frame = lambda k: [(-.27 * k, .36), (.27 * k, .36), (.27 * k, .84), (.19 * k, .99 + .05 * (k - 1)), (0, 1.06 + .09 * (k - 1)), (-.19 * k, .99 + .05 * (k - 1)), (-.27 * k, .84)]
+    h.slab(frame(1.24), .12, SHADE, (0, -1.03, 0))
+    h.slab(frame(1), .14, BLACK, (0, -1.045, 0))
+    with_turn = (0, 0, -24)  # the leaf hangs on the left and stands a little open
+    hinge = Vector((-.26, -1.115, 0))
+    c, q = math.cos(math.radians(-24)), math.sin(math.radians(-24))
+    leaf = lambda x, y=0: hinge + Vector((x * c - y * q, x * q + y * c, 0))
+    for i in range(4):
+        x, top = .055 + i * .115, (.88, 1.00, 1.01, .90)[i]
+        m = leaf(x)
+        h.block((m.x, m.y, (.38 + top) / 2), (.108, .05, top - .38), WOOD, with_turn)
+    for z in (.50, .84):
+        m = leaf(.23, -.03)
+        h.block((m.x, m.y, z), (.44, .03, .045), BLACK, with_turn)
+    for i in range(4):  # four small fingers around the edge
+        z = .735 - i * .042
+        a, m, t = leaf(.475, .04), leaf(.485, -.035), leaf(.405, -.048)
+        h.rod([(a.x, a.y, z + .006, .019), (m.x, m.y, z, .021), (t.x, t.y, z - .006, .016)], WOOD, 7)
     for side, name in ((-1, "RightArm"), (1, "LeftArm")):
-        arm(p[name], (side * 1.12, -.1, .55), (side * 1.72, -.6, .20), (side * .85, -1.45, .24), r=.24)
-        hand(p[name], (side * .70, -1.58, .24), (side * .1, -1.85, .2), size=.40, side=side, curl=.9)
-    return dict(Head=(0, 0, .35), Eyes=(0, -1.07, 1.36), LeftArm=(1.12, -.1, .55), RightArm=(-1.12, -.1, .55))
+        arm(p[name], (side * 1.06, -.1, .50), (side * 1.62, -.55, .18), (side * .66, -1.50, .24), r=.21)
+        hand(p[name], (side * .46, -1.66, .20 if side < 0 else .34), (side * -.45, -1.95, .16 if side < 0 else .28), size=.37, side=side, curl=.25)
+    return dict(Head=(0, 0, .35), Eyes=(0, -1.0, 1.45), LeftArm=(1.06, -.1, .50), RightArm=(-1.06, -.1, .50))
 
 
 def champion(p):
-    """The king. Nobody knows what is behind the mask, and nobody has heard the mouth speak. Around his neck hang those who sat here before you."""
+    """The king. His face is a mask, and it is a good likeness. There is no mouth in it. Around his neck hang those who sat here before you."""
     b, h, e = p["Body"], p["Head"], p["Eyes"]
-    b.lathe(smooth([(-.98, 1.36), (-.75, 1.05), (-.2, .78), (.9, .55), (1.55, .50)], 5), BLACK, seg=20)
-    b.lathe(smooth([(1.47, .64), (1.55, .94), (1.63, .64)], 3), WOOD, seg=20)
-    h.lathe(smooth([(1.60, .50), (1.72, .76), (1.80, .52), (2.2, .60), (3.0, .80), (3.45, .92), (3.5, .80)], 3), SHADE, seg=20)
-    h.slab([(-.50, 1.85), (-.28, 1.42), (0, 1.22), (.28, 1.42), (.50, 1.85), (.66, 2.9), (.54, 3.26), (-.54, 3.26), (-.66, 2.9)], .24, WOOD, (0, -.74, 0), (-6, 0, 0))
+    b.lathe(smooth([(-.98, 1.30), (-.75, 1.00), (-.2, .74), (.9, .52), (1.55, .46)], 5), BLACK, seg=22)
+    b.lathe(smooth([(1.47, .58), (1.55, .84), (1.63, .58)], 3), SHADE, seg=22)
+    h.lathe(smooth([(1.60, .44), (1.72, .62), (1.80, .46), (2.2, .54), (3.0, .74), (3.45, .86), (3.5, .76)], 3), BLACK, seg=22)
+    # The mask is a little smaller than the head behind it, and does not quite touch it.
+    with h.melted(WOOD, .034, .42):
+        h.ball((0, -.72, 2.52), (.47, .24, .70), seg=24)
+        h.ball((0, -.80, 2.06), (.27, .17, .25), seg=16)
+        h.rod([(0, -.95, 2.72, .05), (0, -1.03, 2.42, .070), (0, -1.00, 2.34, .060)], seg=8)
+        for side in (-1, 1):
+            h.rod([(side * .07, -.94, 2.77, .045), (side * .22, -.935, 2.80, .05), (side * .36, -.84, 2.74, .04)], seg=8)
+            h.ball((side * .24, -.87, 2.36), (.15, .10, .13))
     for side in (-1, 1):
-        # Long holes where a face should have eyes, and dark trails below them.
-        h.slab([(side * .10, 2.50), (side * .20, 2.34), (side * .36, 2.36), (side * .46, 2.60), (side * .36, 2.86), (side * .18, 2.80)], .10, BLACK, (0, -.85, 0), (-6, 0, 0))
-        e.ball((side * .285, -.945, 2.60), (.040, .03, .040), GLOW, seg=10)
-        for x, long in ((.24, .62), (.33, .40)):
-            h.rod([(side * x, -.935, 2.36, .030), (side * (x + .01), -.915, 2.36 - long * .5, .020), (side * (x - .01), -.885, 2.36 - long, .005)], BLACK, 5)
-    h.rod([(0, -.95, 2.70, .05), (0, -1.06, 2.28, .075), (0, -.96, 2.20, .05)], WOOD, 8)
-    # Somebody has sewn the mouth shut.
-    h.rod([(-.34, -.86, 1.86, .012), (0, -.90, 1.80, .024), (.34, -.86, 1.86, .012)], BLACK, 6)
-    for i in range(8):
-        x = -.29 + .083 * i
-        h.rod([(x - .015, -.90, 1.93 + .5 * x * x, .012), (x + .02, -.925, 1.83 + .5 * x * x, .016), (x - .005, -.88, 1.73 + .5 * x * x, .012)], BLACK, 5)
-    for crack in ([(.42, 3.24), (.30, 2.98), (.40, 2.84), (.60, 2.52), (.44, 2.3), (.52, 2.0)], [(-.12, 3.24), (-.05, 3.06), (-.16, 2.94), (-.08, 2.74)], [(-.58, 2.42), (-.44, 2.20), (-.48, 2.02), (-.30, 1.62)]):
-        h.rod([(x, -.90 - .015 * (3.0 - z), z, .020) for x, z in crack], BLACK, 5, round_it=False)
-    h.lathe([(3.46, .93), (3.66, .99), (3.66, .86)], GOLD, seg=20)
-    for i in range(10):
-        a = math.tau * i / 10 - math.pi / 2
-        tall = (.55, .18, .34, .10, .42, .26, .50, .08, .38, .22)[i]
-        h.lathe([(0, .11), (.30 + tall * .5, .05), (.46 + tall, .006)], GOLD, (math.cos(a) * .9, math.sin(a) * .9, 3.62), 6, (math.sin(a) * -9, math.cos(a) * 9, 0))
-    h.lathe(smooth([(3.6, .84), (3.95, .6), (4.10, .2), (4.14, .1)], 3), BLACK, seg=18)
-    h.block((0, 0, 4.48), (.16, .13, .80), GOLD)
-    h.block((0, 0, 4.58), (.58, .13, .16), GOLD)
+        # The eyes are almost closed.
+        h.rod([(side * .095, -.955, 2.625, .008), (side * .165, -.968, 2.612, .024), (side * .245, -.945, 2.612, .026), (side * .335, -.875, 2.632, .008)], BLACK, 6, .8)
+        e.ball((side * .195, -.985, 2.610), (.018, .012, .018), GLOW, seg=8)
+        h.ball((side * .035, -1.045, 2.335), (.016, .016, .012), BLACK, seg=6)
+    h.rod([(.25, -.86, 3.10, .012), (.20, -.93, 2.96, .014), (.24, -.945, 2.86, .006)], BLACK, 5, round_it=False)  # one hairline crack
+    h.lathe([(3.46, .87), (3.62, .92), (3.62, .80)], GOLD, seg=22)
+    for i in range(12):
+        a = math.tau * i / 12 - math.pi / 2
+        tall = .62 if i % 2 == 0 else .34
+        h.lathe([(0, .085), (.22 + tall * .5, .040), (.34 + tall, .010)], GOLD, (math.cos(a) * .84, math.sin(a) * .84, 3.58), 6, (math.sin(a) * -4, math.cos(a) * 4, 0))
+    h.lathe(smooth([(3.56, .78), (3.90, .56), (4.06, .2), (4.10, .1)], 3), BLACK, seg=18)
+    h.block((0, 0, 4.48), (.13, .11, .84), GOLD)
+    h.block((0, 0, 4.60), (.48, .11, .13), GOLD)
     for i in range(9):
         t = i / 8
         sag = math.sin(math.pi * t)
-        at = ((t - .5) * 1.7, -.62 - .42 * sag, 1.30 - .85 * sag - .42)
-        old_piece(b, "P", at, .72, RED if i % 4 == 2 else WOOD)
-    b.rod([((t - .5) * 1.9, -.60 - .42 * math.sin(math.pi * t), 1.36 - .85 * math.sin(math.pi * t), .025) for t in (i / 12 for i in range(13))], WOOD, 5, round_it=False)
+        at = ((t - .5) * 1.5, -.58 - .42 * sag, 1.30 - .85 * sag - .42)
+        old_piece(b, "P", at, .66, RED if i == 5 else WOOD)
+    b.rod([((t - .5) * 1.7, -.56 - .42 * math.sin(math.pi * t), 1.34 - .85 * math.sin(math.pi * t), .020) for t in (i / 12 for i in range(13))], SHADE, 5, round_it=False)
     for side, name in ((-1, "RightArm"), (1, "LeftArm")):
-        s = p[name]
-        arm(s, (side * .74, 0, 1.35), (side * 1.55, -.4, .45), (side * .90, -1.3, .30), BLACK, joint=WOOD)
-        palm = Vector((side * .78, -1.45, .28))
-        with s.melted(BLACK, .028, .2):
-            s.ball(palm, (.22, .26, .13), seg=10)
-            for i in range(4):
-                q = palm + Vector(((i - 1.5) * .13, -.15, 0))
-                s.rod([(*q, .075), (*(q + Vector(((i - 1.5) * .07, -.42, .20))), .07), (*(q + Vector(((i - 1.5) * .10, -.80, -.20))), .02)], seg=6)
-    return dict(Head=(0, 0, 1.60), Eyes=(0, -.90, 2.62), LeftArm=(.74, 0, 1.35), RightArm=(-.74, 0, 1.35))
+        arm(p[name], (side * .70, 0, 1.30), (side * 1.66, -.35, .42), (side * .74, -1.46, .22), BLACK, r=.145, joint=BLACK)
+        hand(p[name], (side * .60, -1.66, .17), (side * .34, -2.5, .12), size=.33, side=side, curl=.2)
+    return dict(Head=(0, 0, 1.60), Eyes=(0, -.95, 2.61), LeftArm=(.70, 0, 1.30), RightArm=(-.70, 0, 1.30))
 
 
 OPPONENTS = dict(Leo=leo, Mira=mira, Brandt=brandt, Champion=champion)
@@ -266,5 +257,5 @@ def opponent(name):
     root = group(prefix)
     done = {}
     for part, parent in (("Body", None), ("Head", "Body"), ("Eyes", "Head"), ("LeftArm", "Body"), ("RightArm", "Body")):
-        done[part] = parts[part].finish(prefix + "_" + part, joints.get(part, (0, 0, -.98)), done.get(parent, root), scale, (0, 0, TABLE), 0 if part == "Eyes" else .035)
+        done[part] = parts[part].finish(prefix + "_" + part, joints.get(part, (0, 0, -.98)), done.get(parent, root), scale, (0, 0, TABLE), 0 if part == "Eyes" else .012)
     return root

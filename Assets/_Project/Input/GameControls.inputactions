@@ -43,6 +43,24 @@
                 { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0205", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "6a1f0a52-7a0e-4b53-9a53-0f6f6a1c0206", "path": "<Mouse>/scroll", "interactions": "", "processors": "", "groups": "", "action": "Lean", "isComposite": false, "isPartOfComposite": false }
             ]
+        },
+        {
+            "name": "Menu",
+            "id": "8b73f6d4-ca87-5c2b-a8c7-65d2314ca107",
+            "actions": [
+                { "name": "Point", "type": "PassThrough", "id": "ab6e56d2-9f7b-536f-a0f8-4dbabc7ddae6", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Select", "type": "Button", "id": "cb68f005-b136-5556-9a31-90b7da42475f", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "GoInside", "type": "Button", "id": "8b38abab-ec00-581f-8c20-09eabfaf6125", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Back", "type": "Button", "id": "835f97ac-f3c5-5bcc-a1e7-afeba300a49e", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "", "id": "7216d5f7-89bc-547a-8f9f-5ab1677d431e", "path": "<Mouse>/position", "interactions": "", "processors": "", "groups": "", "action": "Point", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "517ba934-ffc2-533e-a0a5-b9ab73605461", "path": "<Mouse>/leftButton", "interactions": "", "processors": "", "groups": "", "action": "Select", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "edfc841b-8adb-58e3-b66c-b0f8f9ac9f49", "path": "<Keyboard>/enter", "interactions": "", "processors": "", "groups": "", "action": "GoInside", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "844bf842-c042-5a89-882b-a866da1937e1", "path": "<Gamepad>/buttonSouth", "interactions": "", "processors": "", "groups": "", "action": "GoInside", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "600781f0-201f-5edb-8b35-b95d26822bf6", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "action": "Back", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5c75d22d-7f10-5694-9d76-5335d2c6044f", "path": "<Gamepad>/buttonEast", "interactions": "", "processors": "", "groups": "", "action": "Back", "isComposite": false, "isPartOfComposite": false }
+            ]
         }
     ],
     "controlSchemes": []

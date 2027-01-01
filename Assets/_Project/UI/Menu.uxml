@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Common.uss" />
+    <ui:Style src="Menu.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:Label name="title" text="Gambit Defense" class="title" picking-mode="Ignore" />
+        <ui:Label name="hint" text="Click the cabin door to go in" class="hint" picking-mode="Ignore" />
+        <ui:VisualElement name="settings" class="cover settings hidden">
+            <ui:VisualElement class="paper sheet">
+                <ui:Label text="Settings" class="sheet-title" />
+                <ui:VisualElement class="row volume-row">
+                    <ui:Label text="Volume" class="volume-name" />
+                    <ui:Slider name="volume" class="volume" low-value="0" high-value="100" focusable="false" />
+                </ui:VisualElement>
+                <ui:Button name="fullscreen" class="second-button sheet-button" focusable="false" />
+                <ui:Button name="startOver" class="second-button sheet-button" focusable="false" />
+                <ui:Button name="close" text="Back" class="main-button" focusable="false" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

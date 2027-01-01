@@ -66,10 +66,4 @@
 .info-health-fill { height: 100%; background-color: var(--red); }
 .info .small { margin-top: 8px; }
 
-.volume-row { margin: 0 0 26px 0; }
-.volume-name { font-size: 32px; padding: 0; margin: 0 20px 0 0; }
-.volume { flex-grow: 1; height: 44px; margin: 0; }
-.volume .unity-base-slider__tracker { height: 14px; margin-top: -7px; background-color: var(--paper-dark); border-width: 3px; border-color: var(--ink); border-radius: 0; }
-.volume .unity-base-slider__dragger { width: 26px; height: 44px; margin-top: -22px; background-color: var(--gold); border-width: 4px; border-color: var(--ink); border-radius: 0; }
-.volume .unity-base-slider__dragger-border { display: none; }
 .wave-health { color: var(--red); }

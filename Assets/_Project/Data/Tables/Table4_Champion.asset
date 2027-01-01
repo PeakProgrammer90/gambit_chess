@@ -15,40 +15,45 @@ MonoBehaviour:
   opponentName: The World Champion
   opponentPrefab: {fileID: 2434213852862563105, guid: 53b9036cef5514240b8a79f7706015a4, type: 3}
   lines:
-    locked: ...
-    open: So you have come.
-    beaten: Take the trophy. It stares at me at night.
+    locked: Locked. You do not hear anything at all.
+    open: You took the long way.
+    beaten: It is snowing again. You should wait.
     unfinished: One moment, I still have to set up my pieces. Come back later!
     greeting:
-    - I have forgotten how to lose.
-    - The candles are for you.
+    - I know this game.
+    - You have sat here before.
     waveStart:
-    - They walk when I breathe.
-    - Kneel, or be moved.
-    - Listen. The board is hungry.
+    - Now.
+    - Look at the board, not at me.
+    - Nobody is behind you.
     - Again.
     tookPiece:
-    - It belongs to the shelf now.
-    - One less.
-    - Do not look for it.
+    - Yes.
+    - You will not miss it.
+    - That one was yours.
     gaveCheck:
     - Check.
-    - Your king heard me.
+    - He heard it too.
     gotStomped:
     - ...
-    - I felt that.
-    - I carved that one myself.
+    - Once more.
+    - I had forgotten that.
     won:
-    - Mate. There is room on the shelf.
+    - Mate. Stay.
     lost:
-    - At last. I can stand up.
-  voicePitch: 0.52
+    - Then it is your chair now.
+  voice:
+  - {fileID: 8300000, guid: fc57b5854af0f4a71bfcfc6087bd3574, type: 3}
+  - {fileID: 8300000, guid: c55167dc1da3b4ade90a61a352249767, type: 3}
+  - {fileID: 8300000, guid: 6d7551d8e36f04ff493d5e78c7e4483b, type: 3}
+  - {fileID: 8300000, guid: 67886106c3ac84347914386ca2f71862, type: 3}
+  - {fileID: 8300000, guid: 844a74698af3d4ebbbc521552d4e4c5c, type: 3}
   things: {fileID: 919132149155446097, guid: 51d1a6d611337484f80af2981b4272cd, type: 3}
   mood:
     paper: {r: 0.8235294, g: 0.7058824, b: 0.6509804, a: 0.85}
     lampStrength: 0.8
     roomStrength: 0.45
-  victoryText: The trophy is yours!
+  victoryText: The trophy already has your name on it. The door outside is open.
   columns: 8
   rows: 16
   buildRows: 8
@@ -291,7 +296,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 1.5
       columns: 
-  - infoText: 'Boss: the Champion King! When he calls check, a row of yours freezes.'
+  - infoText: 'Boss: the Champion King. When he calls check, a row of yours freezes.'
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 4c04a984a49ad46dea2e6f5cf3197ccb, type: 2}

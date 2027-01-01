@@ -212,18 +212,15 @@ def mug(s):
 
 @simple("LeoThings")
 def leo_things(s):
-    """The rules, open at page one, and a plate with teeth. They are not all his."""
+    """The rules, open at page one, and two sharpened pencils of exactly the same length. One of them is for you."""
     for side in (-1, 1):
         s.paint((side * .085, 0, .012), (.17, .23, .012), "R", turn=(0, side * -5, 0))
         s.paint((side * .080, 0, .024), (.155, .21, .016), "s", turn=(0, side * -7, 0))
         for k in range(5):
             s.paint((side * .082, .07 - k * .032, .035 + .001 * side), (.11 if k % 3 else .07, .008, .003), "f", turn=(0, side * -7, 0))
-    s.relief(["#"], .30, .001, 0, .001, "k", .001)
-    x, y = .02, -.30
-    s.turned(x, y, [(0, .05), (.008, .06), (.02, .115), (.026, .115)], None, 8, "r")
-    for i in range(11):
-        a, r = i * 2.4, .018 + .0065 * i
-        s.paint((x + math.cos(a) * r, y + math.sin(a) * r, .036 + .004 * (i % 3)), (.017, .030, .016), "s", turn=(i * 31 % 50 - 25, i * 17 % 30 - 15, i * 67), taper=.55)
+    for x in (-.03, .03):
+        s.rod((x, -.34, .010), (x, -.18, .010), .009, "s", 6)
+        s.rod((x, -.18, .010), (x, -.155, .010), .005, "k", 6)
 
 
 @simple("MiraThings")

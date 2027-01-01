@@ -1,6 +1,6 @@
 """Wood carving tools for the opponents and the cabin.
 
-Colours are inks: ink_wood, ink_plank, ink_shade, ink_black, ink_red, ink_gold and ink_glow. They need no texture.
+Colours are inks: ink_wood, ink_plank, ink_shade, ink_black, ink_red, ink_gold, ink_snow and ink_glow. They need no texture.
 Instead the texture coordinates hold a number for every part, so the shader can cut and outline each part on its own.
 """
 import contextlib
@@ -12,7 +12,7 @@ from mathutils import Euler, Vector, noise
 
 from shapes import Shape
 
-WOOD, PLANK, SHADE, BLACK, RED, GOLD, GLOW = ("ink_" + n for n in ("wood", "plank", "shade", "black", "red", "gold", "glow"))
+WOOD, PLANK, SHADE, BLACK, RED, GOLD, GLOW, SNOW = ("ink_" + n for n in ("wood", "plank", "shade", "black", "red", "gold", "glow", "snow"))
 
 
 def turned(rot):

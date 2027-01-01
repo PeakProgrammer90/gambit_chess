@@ -10,7 +10,7 @@ from mathutils import Vector, noise
 from carving import Carving
 from shapes import group
 
-COAT, SKIN, HAIR, DARK, EYES = ("person_" + n for n in ("coat", "skin", "hair", "dark", "eyes"))
+COAT, SKIN, HAIR, DARK, SHADOW = ("person_" + n for n in ("coat", "skin", "hair", "dark", "shadow"))
 HIP, SHOULDER, NECK = .86, 1.355, 1.43
 GROUND = .03   # the soles stay clear of the gaps in the floor
 SEAT = -.36    # how much lower the hips are on a chair
@@ -71,27 +71,12 @@ def body(s, seated):
     s.slab([(-.05, -.05), (.045, -.045), (.05, .04), (-.045, .05)], .008, DARK, (-.085, -.118, 1.215), (0, 8, -32))
 
 
-def head(s, e):
-    with s.melted(SKIN, .009, .30):
+def head(s):
+    """The light never reaches the face, so there is nothing to see of it."""
+    with s.melted(SHADOW, .009, .22):
         s.rod([(0, .025, 1.36, .046), (0, .010, 1.50, .043)], seg=12)
-        s.ball((0, .010, 1.592), (.075, .092, .098))
-        s.ball((0, -.020, 1.505), (.053, .062, .056))
-        s.ball((0, -.064, 1.462), (.024, .022, .020))
-        s.rod([(-.050, -.066, 1.590, .014), (0, -.084, 1.594, .015), (.050, -.066, 1.590, .014)], seg=8)
-        s.rod([(0, -.084, 1.580, .010), (0, -.106, 1.548, .013), (0, -.098, 1.536, .012)], seg=8)
-        for side in (-1, 1):
-            s.ball((side * .046, -.052, 1.540), (.023, .024, .017))
-            s.ball((side * .078, .012, 1.555), (.012, .018, .028))
-    for side in (-1, 1):
-        # Sunken eyes that have not slept for days.
-        s.ball((side * .032, -.0775, 1.566), (.0215, .012, .0135), DARK, (0, side * 10, side * 16), 12)
-        s.rod([(side * .016, -.088, 1.545, .002), (side * .036, -.084, 1.541, .004), (side * .052, -.068, 1.549, .002)], DARK, 5, .5)
-        e.ball((side * .032, -.0865, 1.566), (.0125, .005, .0075), EYES, seg=10)
-        e.ball((side * .031, -.0915, 1.565), (.0052, .003, .0065), DARK, seg=8)
-        s.rod([(side * .012, -.097, 1.588, .005), (side * .034, -.091, 1.592, .0065), (side * .058, -.066, 1.586, .003)], HAIR, 6)
-        # Hollow cheeks.
-        s.rod([(side * .052, -.050, 1.520, .002), (side * .045, -.058, 1.503, .0035), (side * .036, -.066, 1.488, .002)], DARK, 5, .4)
-    s.rod([(-.024, -.0765, 1.492, .0022), (-.004, -.0855, 1.496, .004), (.024, -.0765, 1.490, .0022)], DARK, 6, .7)
+        s.ball((0, .010, 1.592), (.075, .088, .098))
+        s.ball((0, -.018, 1.505), (.053, .060, .060))
 
     # Unwashed hair that hangs down to the collar and half over the face.
     rnd = random.Random(7)
@@ -106,7 +91,7 @@ def head(s, e):
         wide = rnd.uniform(.018, .027)
         s.rod([(out * .030, .020 + deep * .035, 1.708 + rnd.uniform(-.006, .008), wide * .7), (out * .083, .022 + deep * .094, 1.655, wide),
                (out * .103, .026 + deep * .112, 1.56, wide * .9), (out * (.092 + rnd.uniform(0, .050)), .026 + deep * (.108 + rnd.uniform(0, .035)), low, .003)], HAIR, 6, .55)
-    for x, end, low, wide in ((-.030, -.060, 1.505, .019), (-.010, -.040, 1.545, .017), (.012, .006, 1.572, .015), (.034, .058, 1.530, .019), (.050, .074, 1.485, .018), (-.052, -.076, 1.470, .018)):
+    for x, end, low, wide in ((-.030, -.056, 1.490, .020), (-.014, -.030, 1.530, .019), (.006, .004, 1.555, .018), (.024, .034, 1.520, .019), (.040, .062, 1.500, .020), (.052, .078, 1.465, .018), (-.052, -.078, 1.455, .019)):
         s.rod([(x * .6, -.030, 1.706, wide * .8), (x, -.088, 1.662, wide), (end, -.100 + abs(end) * .45, (1.64 + low) / 2, wide * .8), (end * 1.02, -.098 + abs(end) * .45, low, .002)], HAIR, 6, .5)
 
 
@@ -181,13 +166,12 @@ def leg(s, side, seated):
 def person(name, seated):
     prefix = name + ("_Sitting" if seated else "_Standing")
     shift = (0, 0, SEAT if seated else GROUND)
-    parts = {k: Carving(.11 * (i + 1)) for i, k in enumerate(("Body", "Head", "Eyes", "LeftArm", "RightArm", "LeftLeg", "RightLeg"))}
+    parts = {k: Carving(.11 * (i + 1)) for i, k in enumerate(("Body", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"))}
     body(parts["Body"], seated)
-    head(parts["Head"], parts["Eyes"])
+    head(parts["Head"])
     root = group(prefix)
     done = parts["Body"].finish(prefix + "_Body", (0, 0, HIP), root, 1, shift, .004, 9)
-    skull = parts["Head"].finish(prefix + "_Head", (0, .012, NECK), done, 1, shift, .0015, 20)
-    parts["Eyes"].finish(prefix + "_Eyes", (0, -.088, 1.566), skull, 1, shift)
+    parts["Head"].finish(prefix + "_Head", (0, .012, NECK), done, 1, shift, .0015, 20)
     for side, label in ((1, "Left"), (-1, "Right")):
         joint = arm(parts[label + "Arm"], side, seated)
         parts[label + "Arm"].finish(prefix + "_" + label + "Arm", joint, done, 1, shift, .003, 12)

@@ -7,7 +7,7 @@ namespace GambitDefense.Match
     /// <summary>Runs a match: creates the rules, connects them with the views, and passes on what the player does.</summary>
     public sealed class MatchController : MonoBehaviour
     {
-        [Tooltip("Played when this scene is started directly instead of from the hall.")]
+        [Tooltip("Played when this scene is started directly instead of from the cabin.")]
         [SerializeField] private TableData table;
         [SerializeField] private MatchInput input;
         [SerializeField] private BoardView board;
@@ -28,10 +28,10 @@ namespace GambitDefense.Match
         private void Start()
         {
             table = SceneFlow.SelectedTable != null ? SceneFlow.SelectedTable : table;
-            opponent.Seat(table);
+            opponent.Seat(table, boardCamera.View.transform);
             mood.Apply(table);
             opponent.Said += hud.Say;
-            opponent.Said += line => sounds.Speak(line, table.voicePitch);
+            opponent.Said += line => sounds.Speak(line, table.voice);
             hud.Setup(table);
             hud.ShopClicked += piece => Hand.ToggleShopPiece(piece);
             hud.StartClicked += StartWave;
@@ -171,10 +171,10 @@ namespace GambitDefense.Match
             {
                 case MatchPhase.Won:
                     PlayerProgress.RecordWin(Mathf.Max(0, SceneFlow.SelectedIndex));
-                    hud.ShowOverlay("Victory!", $"{table.opponentName} gives up. {table.victoryText}", "Play again");
+                    hud.ShowOverlay("You won", table.victoryText, "Play again");
                     break;
                 case MatchPhase.Lost:
-                    hud.ShowOverlay("Checkmate!", $"Your king fell in wave {Match.WaveIndex + 1}.", "Try again");
+                    hud.ShowOverlay("Checkmate", $"Your king fell in wave {Match.WaveIndex + 1}.", "Try again");
                     break;
             }
         }

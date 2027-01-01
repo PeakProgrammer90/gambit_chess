@@ -84,6 +84,7 @@ MonoBehaviour:
   leftLeg: {fileID: 0}
   rightLeg: {fileID: 0}
   eyes: {fileID: 6359241572164174509}
+  isStill: 1
 --- !u!4 &4846280347565928515 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8773823460438331750, guid: b7d83d3cb43bd41979d50f84c95ebbd3, type: 3}

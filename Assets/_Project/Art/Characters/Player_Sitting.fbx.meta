@@ -17,13 +17,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: person_eyes
-    second: {fileID: 2100000, guid: b7dee7abfd06446b18dcd16c3f887290, type: 2}
+      name: person_hair
+    second: {fileID: 2100000, guid: c85de3ab58de045b2a6f4ed714c8af2b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: person_hair
-    second: {fileID: 2100000, guid: c85de3ab58de045b2a6f4ed714c8af2b, type: 2}
+      name: person_shadow
+    second: {fileID: 2100000, guid: 20ee00cf6448346f49408b71b2594e23, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

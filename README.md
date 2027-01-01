@@ -55,7 +55,7 @@ My project/
 │   │   ├── Materials/     Figuren- und Brettmaterialien
 │   │   └── Prefabs/       Pieces (White_/Black_), Board (ChessBoard)
 │   ├── Models/            Schachfiguren als .fbx
-│   ├── Scenes/            Hub, Match
+│   ├── Scenes/            Menu, Hub, Match
 │   └── Settings/          URP-Einstellungen
 └── MayaModels/            Maya-Arbeitsdateien (.mb), nicht in Unity importiert
 ```

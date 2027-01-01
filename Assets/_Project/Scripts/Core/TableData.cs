@@ -29,7 +29,8 @@ namespace GambitDefense.Core
     [Serializable]
     public sealed class OpponentLines
     {
-        [Header("In the hall")]
+        [Header("In the cabin")]
+        [Tooltip("What the player notices at the locked door to this room.")]
         [TextArea] public string locked;
         [TextArea] public string open;
         [TextArea] public string beaten;
@@ -64,8 +65,8 @@ namespace GambitDefense.Core
         [Tooltip("The person sitting on the other side of the board. Swap this prefab for a finished model later.")]
         public GameObject opponentPrefab;
         public OpponentLines lines = new OpponentLines();
-        [Tooltip("1 is a middling voice, higher is squeakier.")]
-        [Range(0.3f, 2f)] public float voicePitch = 1f;
+        [Tooltip("Short pieces of whispering, strung together while the opponent talks.")]
+        public AudioClip[] voice = new AudioClip[0];
         [Tooltip("What lies next to the board on this opponent's side.")]
         public GameObject things;
         public MatchMood mood = new MatchMood();
@@ -95,7 +96,7 @@ namespace GambitDefense.Core
 
         [Header("Content")]
         public List<TowerData> shop = new List<TowerData>();
-        [Tooltip("A table without waves can already sit in the hall, but not be played.")]
+        [Tooltip("Without waves the opponent is there already, but the table cannot be played.")]
         public List<WaveData> waves = new List<WaveData>();
 
         public bool IsPlayable => waves.Count > 0;

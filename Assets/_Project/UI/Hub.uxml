@@ -2,7 +2,7 @@
     <ui:Style src="Common.uss" />
     <ui:Style src="Hub.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:VisualElement name="signs" class="cover signs" picking-mode="Ignore" />
+        <ui:Label name="roomName" class="room-name quiet" picking-mode="Ignore" />
         <ui:Label text="WASD: walk" class="keys" picking-mode="Ignore" />
         <ui:VisualElement name="talk" class="speech talk quiet" picking-mode="Ignore">
             <ui:Label name="speaker" class="speaker" />

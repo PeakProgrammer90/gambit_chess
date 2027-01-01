@@ -15,40 +15,45 @@ MonoBehaviour:
   opponentName: Professor Brandt
   opponentPrefab: {fileID: 3909962780554878068, guid: 313c6098ecf9343a19ba4eb1c572ae8a, type: 3}
   lines:
-    locked: You are standing in my light. We all need the light.
-    open: Come closer. We have been watching you from every window.
-    beaten: We have no book about this.
+    locked: Locked. A light goes out under the door.
+    open: Do sit down. We were talking about you.
+    beaten: We found your name in the book. It was already there.
     unfinished: One moment, I still have to set up my pieces. Come back later!
     greeting:
-    - 'Volume one, page one: nobody leaves.'
-    - We sat down before the snow began.
+    - There are usually more of us.
+    - You will find that the chair fits you.
     waveStart:
-    - Open the gate.
-    - See volume four. The pages are stuck together.
-    - A straight line is the shortest way down.
-    - Take notes. Somebody has to remember you.
+    - Let us continue where we stopped.
+    - Someone is coming down the stairs. Do not mind it.
+    - We take the long way, as a rule.
+    - Please speak quietly. It only just fell asleep.
     tookPiece:
-    - There is still room in the cellar.
-    - We will bury it in a footnote.
-    - One more for the walls.
+    - We will find a place for it.
+    - Thank you. That was the last one we needed.
+    - It will be looked after.
     gaveCheck:
-    - Check. Any last questions?
-    - Your king should have stayed outside.
+    - Check. Nobody will hold it against you.
+    - Check. The others did not see it either.
     gotStomped:
-    - A stone fell. We have more stones.
-    - Somebody in here is crying now.
-    - This was not in the books.
+    - We felt that downstairs.
+    - Someone will have to be told.
+    - Quite right.
     won:
-    - The lesson is over. The gate is closed.
+    - Stay seated. We will bring you a blanket.
     lost:
-    - Then who will feed them?
-  voicePitch: 0.78
+    - You may go up. Do not wake him.
+  voice:
+  - {fileID: 8300000, guid: fbe80f0af7dc64a55ba74f5bb5fec36a, type: 3}
+  - {fileID: 8300000, guid: 7fbccd0570b3640a385fbca2e39d92bb, type: 3}
+  - {fileID: 8300000, guid: 2e2f709fab3004a5482d56990785928b, type: 3}
+  - {fileID: 8300000, guid: c916f964c7c064b67a2c2e8827fe149c, type: 3}
+  - {fileID: 8300000, guid: 3eb9ada03f4a6409088662d9c026ad83, type: 3}
   things: {fileID: 919132149155446097, guid: 1650d677c4b5b42888950b93957bfaf9, type: 3}
   mood:
     paper: {r: 0.8784314, g: 0.7529412, b: 0.47843128, a: 0.8}
     lampStrength: 1.05
     roomStrength: 0.8
-  victoryText: From now on you may use queens.
+  victoryText: The next door is unlocked. From now on you may use queens.
   columns: 8
   rows: 16
   buildRows: 8
@@ -68,7 +73,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 33cda1647e65e479a9cfcc4aa31357bc, type: 2}
   - {fileID: 11400000, guid: 9db265c3de9d34d4ca34b3f3be326b1a, type: 2}
   waves:
-  - infoText: 'New: rooks! Their armour takes 5 off every hit.'
+  - infoText: 'New: rooks. Their armour takes 5 off every hit.'
     toughness: 1.5
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
@@ -177,7 +182,7 @@ MonoBehaviour:
       startDelay: 2
       spawnInterval: 1.5
       columns: 
-  - infoText: 'New: the queen! She attacks from every direction.'
+  - infoText: 'New: the queen. She attacks from every direction.'
     toughness: 4
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
@@ -267,7 +272,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 1.5
       columns: 
-  - infoText: 'Boss: the Bishop Pair! Together they reach every square.'
+  - infoText: 'Boss: the Bishop Pair. Together they reach every square.'
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: d94bdb8e4a74d419dac478a7f7f94fd3, type: 2}

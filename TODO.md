@@ -12,6 +12,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
   | The Twin Knights (Mira) | 2 x 1,500 HP, 2 s | 2 x 1,500 HP, 3 s | 4 of 10 |
   | The Bishop Pair (Brandt) | 2 x 2,000 HP, 2 s | 2 x 2,000 HP, 3 s | 5 of 10 |
   | The Champion King | 6,000 HP, 2 s | 3,000 HP, 3 s | 6 of 10 |
+- [x] One room for each opponent instead of DESIGN's hub with four tables in one room. Beating an opponent unlocks the door to the next room
 
 ## Look
 - [x] Enemy pieces: solid black with a light outline, so they stand apart from yours at a glance
@@ -57,3 +58,9 @@ These replace the colour, piece and player points above.
 - [x] Possible moves are small muted dots, a thin frame marks a piece that can be captured
 - [x] The player is a tired human in a long blue coat instead of the sprite's figure, and walks without waddling
 - [x] Opponents are disturbing instead of comical, and so is what they say
+- [x] Opponents again, without teeth and nails: calm faces that are slightly wrong. They sit still, never blink, and only their heads follow you
+- [x] The player's face is always in shadow
+- [x] Quieter lines for the opponents (`Data/Tables`). All texts avoid the [signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+- [x] Darker sounds: whispering voices, a low hum in the house, and a creak, a knock or steps overhead after long breaks
+- [x] Menu: the cabin on a snowy mountain. Its door starts the game, the signpost leads to the settings (volume, fullscreen, start over)
+- [ ] Music: the sounds leave room for it, nothing is built in yet

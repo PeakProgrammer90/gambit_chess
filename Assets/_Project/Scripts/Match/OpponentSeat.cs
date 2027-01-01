@@ -21,9 +21,11 @@ namespace GambitDefense.Match
         /// <summary>The highest point of the opponent, so the camera can keep all of them in view.</summary>
         public Vector3 Top { get; private set; }
 
-        public void Seat(TableData table)
+        /// <param name="player">Whom the opponent looks at while nothing happens on the board.</param>
+        public void Seat(TableData table, Transform player)
         {
             person = Instantiate(table.opponentPrefab, transform).GetComponent<PersonView>();
+            person.Watch(player);
             lines = table.lines;
             Bounds bounds = new Bounds(transform.position, Vector3.zero);
 

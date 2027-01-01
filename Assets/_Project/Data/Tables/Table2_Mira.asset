@@ -15,40 +15,45 @@ MonoBehaviour:
   opponentName: Mira, the Tactician
   opponentPrefab: {fileID: 5322715837396793597, guid: 260741b85ea2e4faa9be51a02277e06f, type: 3}
   lines:
-    locked: Leo first. I can wait. I have waited since the barn burned.
-    open: Sit down. I already know your last move.
-    beaten: You were supposed to stop breathing at move forty.
+    locked: Locked. Behind it, somebody stops walking.
+    open: Leave your coat on. It does not get warm in here.
+    beaten: I heard you pack your things. You can go on.
     unfinished: One moment, I still have to set up my pieces. Come back later!
     greeting:
-    - I counted your breaths. There are not many left.
-    - Two hops to the left and it is over.
+    - You came in on your left foot.
+    - I thought you would be taller. From the sound.
     waveStart:
-    - Listen. Hooves.
-    - You will not see this one coming.
-    - They run because something is behind them.
-    - Over your heads, as always.
+    - Left, then right.
+    - I have seen you hesitate there before.
+    - Take your time. I can hear you think.
+    - You blinked.
     tookPiece:
-    - As calculated.
-    - You left the stable door open.
-    - It did not even scream.
+    - You were looking at the other side.
+    - I waited for that.
+    - It was already gone two moves ago.
     gaveCheck:
-    - Check. I told you. Two hops.
-    - Your king smells of fear and wet pine.
+    - Check. Your hand is cold, I think.
+    - Check. You knew that.
     gotStomped:
-    - I have lost worse than that.
-    - Look at my face. Do you think that hurt?
-    - Put it back.
+    - Good. I would have picked that one too.
+    - I will remember that square.
+    - Mhm.
     won:
-    - Exactly forty moves. Lie down now.
+    - It is late. You can sleep here, if you like.
     lost:
-    - Impossible. Let me count again. And again.
-  voicePitch: 1.15
+    - Then it is you. Go on through.
+  voice:
+  - {fileID: 8300000, guid: 2cabf7ae02ee94b50afec97bc99bf077, type: 3}
+  - {fileID: 8300000, guid: 371cea537231d44de8c8946f65a7f258, type: 3}
+  - {fileID: 8300000, guid: d89aa2199116640dfb40a53ae96e840e, type: 3}
+  - {fileID: 8300000, guid: fa405fcd71f5346418031b3c734de647, type: 3}
+  - {fileID: 8300000, guid: 896e97828f29a4274a2621b97d817593, type: 3}
   things: {fileID: 919132149155446097, guid: 6da907ebf3cbe4ef0aae9ca6f7de252f, type: 3}
   mood:
     paper: {r: 0.7882353, g: 0.827451, b: 0.7058824, a: 0.75}
     lampStrength: 1
     roomStrength: 1
-  victoryText: From now on you may use rooks.
+  victoryText: The next door is unlocked. From now on you may use rooks.
   columns: 8
   rows: 16
   buildRows: 8
@@ -114,7 +119,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 3
       columns: 
-  - infoText: 'New: bishops! Each one stays on its own colour.'
+  - infoText: 'New: bishops. Each one stays on its own colour.'
     toughness: 3.4
     groups:
     - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
@@ -148,7 +153,7 @@ MonoBehaviour:
       startDelay: 0
       spawnInterval: 2
       columns: 
-  - infoText: 'New: a pawn that reaches row 4 becomes a queen!'
+  - infoText: 'New: a pawn that reaches row 4 becomes a queen.'
     toughness: 5
     groups:
     - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
@@ -200,7 +205,7 @@ MonoBehaviour:
       startDelay: 2
       spawnInterval: 1.5
       columns: 
-  - infoText: 'Boss: the Twin Knights! They jump at the same time.'
+  - infoText: 'Boss: the Twin Knights. They jump at the same time.'
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: e3fc38f5f419a46dfb88402ace1af608, type: 2}

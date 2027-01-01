@@ -3,13 +3,11 @@ using UnityEngine;
 
 namespace GambitDefense.Common
 {
-    /// <summary>Plays sounds from a fixed number of sources, and lets the opponents murmur what they say.</summary>
+    /// <summary>Plays sounds from a fixed number of sources, and lets the opponents whisper what they say.</summary>
     public sealed class SoundPlayer : MonoBehaviour
     {
-        private const int Voices = 10;
-        private const int LettersPerSyllable = 4;
-        private const int MostSyllables = 11;
-        private const float SyllableLength = 0.115f;
+        private const int Voices = 12;
+        private const float SecondsPerLetter = 0.045f;
 
         private readonly AudioSource[] sources = new AudioSource[Voices];
         private int next;
@@ -35,37 +33,53 @@ namespace GambitDefense.Common
             }
 
             cue.LastPlayed = Time.unscaledTime;
-            AudioSource source = sources[next];
-            next = (next + 1) % Voices;
+            AudioSource source = TakeSource();
             source.clip = cue.clips[Random.Range(0, cue.clips.Length)];
             source.pitch = pitch * Random.Range(1f - cue.pitchSpread, 1f + cue.pitchSpread);
             source.volume = cue.volume * loudness;
             source.Play();
         }
 
-        /// <summary>Murmurs a line. Longer lines take longer, and every opponent has their own pitch.</summary>
-        public void Speak(string line, SoundCue murmur, float pitch)
+        /// <summary>Whispers a line in somebody's voice. Longer lines take longer.</summary>
+        public void Speak(string line, AudioClip[] voice, float loudness)
         {
             if (speech != null)
             {
                 StopCoroutine(speech);
             }
 
-            speech = StartCoroutine(Murmur(line, murmur, pitch));
+            if (voice.Length > 0 && line.Trim('.').Length > 0)
+            {
+                speech = StartCoroutine(Whisper(line.Length * SecondsPerLetter, voice, loudness));
+            }
         }
 
-        private IEnumerator Murmur(string line, SoundCue murmur, float pitch)
+        private IEnumerator Whisper(float seconds, AudioClip[] voice, float loudness)
         {
-            int syllables = Mathf.Clamp(line.Length / LettersPerSyllable, 1, MostSyllables);
+            int last = -1;
 
-            for (int i = 0; i < syllables; i++)
+            while (seconds > 0f)
             {
-                // The voice sinks towards the end of the line, and rises if it is a question.
-                float progress = (float)i / syllables;
-                float melody = line.EndsWith("?") ? 1f + 0.18f * progress : 1.06f - 0.14f * progress;
-                Play(murmur, pitch * melody);
-                yield return new WaitForSecondsRealtime(SyllableLength / Mathf.Lerp(1f, pitch, 0.6f) * Random.Range(0.85f, 1.3f));
+                int pick = Random.Range(0, voice.Length);
+                pick = pick == last ? (pick + 1) % voice.Length : pick;
+                last = pick;
+                AudioSource source = TakeSource();
+                source.clip = voice[pick];
+                source.pitch = Random.Range(0.96f, 1.04f);
+                source.volume = loudness * Random.Range(0.75f, 1f);
+                source.Play();
+                // The next breath starts before the last one has ended.
+                float wait = voice[pick].length * 0.72f;
+                seconds -= wait;
+                yield return new WaitForSecondsRealtime(wait);
             }
+        }
+
+        private AudioSource TakeSource()
+        {
+            AudioSource source = sources[next];
+            next = (next + 1) % Voices;
+            return source;
         }
     }
 }

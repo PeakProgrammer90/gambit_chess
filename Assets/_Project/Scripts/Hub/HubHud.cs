@@ -1,88 +1,69 @@
 using System;
-using System.Collections.Generic;
 using GambitDefense.Common;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace GambitDefense.Hub
 {
-    /// <summary>Name signs over the tables and the line the opponent next to the player is saying.</summary>
+    /// <summary>Whose room this is, and the line that belongs to the place next to the player.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class HubHud : MonoBehaviour
     {
-        private readonly List<VisualElement> signs = new List<VisualElement>();
-        private VisualElement root;
-        private VisualElement signRoot;
+        private const string Quiet = "quiet";
+        private const string Empty = "empty";
+        private const long RoomNameDelay = 900;
+        private const long RoomNameLength = 4200;
+
         private ScreenFade fade;
+        private Label roomName;
         private Label speaker;
+        private Label line;
         private Label hint;
         private TypedText speech;
+        private IVisualElementScheduledItem showName;
+        private IVisualElementScheduledItem hideName;
 
         private void OnEnable()
         {
-            root = GetComponent<UIDocument>().rootVisualElement;
-            signRoot = root.Q("signs");
+            VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             fade = new ScreenFade(root.Q("fade"));
+            roomName = root.Q<Label>("roomName");
             speaker = root.Q<Label>("speaker");
+            line = root.Q<Label>("line");
             hint = root.Q<Label>("hint");
-            speech = new TypedText(root.Q("talk"), root.Q<Label>("line"));
-            fade.In();
+            speech = new TypedText(root.Q("talk"), line);
         }
 
-        public void AddSigns(IReadOnlyList<HubTable> tables)
+        public void Tick(float deltaTime) => speech.Tick(deltaTime);
+
+        public void ShowRoom(string owner)
         {
-            for (int i = 0; i < tables.Count; i++)
-            {
-                VisualElement sign = new VisualElement { pickingMode = PickingMode.Ignore };
-                sign.AddToClassList("sign");
-                sign.AddToClassList(tables[i].State.ToString().ToLowerInvariant());
-                sign.Add(new Label($"{i + 1}  {tables[i].OpponentName}"));
-                Label state = new Label(Describe(tables[i].State));
-                state.AddToClassList("sign-state");
-                sign.Add(state);
-                signRoot.Add(sign);
-                signs.Add(sign);
-            }
+            showName?.Pause();
+            hideName?.Pause();
+            roomName.text = owner;
+            roomName.AddToClassList(Quiet);
+            showName = roomName.schedule.Execute(() => roomName.RemoveFromClassList(Quiet));
+            showName.ExecuteLater(RoomNameDelay);
+            hideName = roomName.schedule.Execute(() => roomName.AddToClassList(Quiet));
+            hideName.ExecuteLater(RoomNameDelay + RoomNameLength);
         }
 
-        public void PlaceSigns(IReadOnlyList<HubTable> tables, Camera view)
+        public void ShowTalk(HubPlace place, string key)
         {
-            for (int i = 0; i < signs.Count; i++)
-            {
-                signs[i].PlaceAt(signRoot, view, tables[i].NamePosition);
-            }
-
-            speech.Tick(Time.deltaTime);
+            SetText(speaker, place.Speaker);
+            SetText(hint, place.Action.Length > 0 ? $"[{key}]  {place.Action}" : string.Empty);
+            line.EnableInClassList(Empty, place.Line.Length == 0);
+            speech.Show(place.Line);
         }
 
-        public void ShowTalk(HubTable table, string key)
-        {
-            speaker.text = table.OpponentName;
-            hint.text = table.CanPlay ? $"[{key}]  Sit down and play" : string.Empty;
-            speech.Show(table.Line);
-        }
-
-        public void HideTalk()
-        {
-            speech.Hide();
-        }
-
-        public void HideSigns()
-        {
-            signRoot.AddToClassList("quiet");
-        }
-
+        public void HideTalk() => speech.Hide();
+        public void FadeIn() => fade.In();
         public void FadeOut(Action finished) => fade.Out(finished);
 
-        private static string Describe(TableState state)
+        private static void SetText(Label label, string text)
         {
-            switch (state)
-            {
-                case TableState.Open: return "open";
-                case TableState.Beaten: return "beaten";
-                case TableState.Unfinished: return "coming soon";
-                default: return "locked";
-            }
+            label.text = text;
+            label.EnableInClassList(Empty, text.Length == 0);
         }
     }
 }

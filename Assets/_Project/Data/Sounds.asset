@@ -70,7 +70,7 @@ MonoBehaviour:
   tick:
     clips:
     - {fileID: 8300000, guid: 83dc40ef541ae4ec197ee1ff9107de99, type: 3}
-    volume: 0.22
+    volume: 0.3
     pitchSpread: 0.01
     shortestGap: 0
   press:
@@ -127,20 +127,49 @@ MonoBehaviour:
     volume: 0.8
     pitchSpread: 0
     shortestGap: 0
-  murmur:
-    clips:
-    - {fileID: 8300000, guid: 16f829d7f23b04a2e86573cd2b2595d8, type: 3}
-    - {fileID: 8300000, guid: cdadeb82de2fa4c2883e889f2ec884cc, type: 3}
-    - {fileID: 8300000, guid: 490342a20725844e79b34ca4ed19b161, type: 3}
-    - {fileID: 8300000, guid: 8cf5b5517380346b0858134e3b856e03, type: 3}
-    - {fileID: 8300000, guid: 63586dcc5a1fc41a7a29eaa97296d86d, type: 3}
-    volume: 0.42
-    pitchSpread: 0.09
-    shortestGap: 0
+  voiceVolume: 0.55
   step:
     clips:
     - {fileID: 8300000, guid: 4255c3a38682948a48b2047b267aea4b, type: 3}
     - {fileID: 8300000, guid: f175ac5c9579747f3bab47b4ac7aa75d, type: 3}
-    volume: 0.35
+    volume: 0.4
     pitchSpread: 0.1
     shortestGap: 0.1
+  snowStep:
+    clips:
+    - {fileID: 8300000, guid: 2eb97f4be2a7045f899e27af0fcdda4f, type: 3}
+    - {fileID: 8300000, guid: 28119e0b6a4c1498fb641f8b3a00e206, type: 3}
+    volume: 0.5
+    pitchSpread: 0.12
+    shortestGap: 0.1
+  doorOpen:
+    clips:
+    - {fileID: 8300000, guid: 2f2c50b75515647d2afd9f16e426eee7, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+    shortestGap: 0.2
+  doorLocked:
+    clips:
+    - {fileID: 8300000, guid: 0e4a07c84e8fa4f2e84cdbb95569c90f, type: 3}
+    volume: 0.5
+    pitchSpread: 0.04
+    shortestGap: 0.4
+  doorUnlocked:
+    clips:
+    - {fileID: 8300000, guid: 3ac1e14acfad7425c939583f570205c0, type: 3}
+    volume: 0.6
+    pitchSpread: 0.03
+    shortestGap: 0.2
+  house:
+    clips:
+    - {fileID: 8300000, guid: 6c2600ef0d9374bd58fcc50fbd626feb, type: 3}
+    - {fileID: 8300000, guid: 22140ba64b2a6431abb914a4d77ba837, type: 3}
+    - {fileID: 8300000, guid: 952eb7fe5acb74a1a9c7faa9bcd09ae5, type: 3}
+    - {fileID: 8300000, guid: 30b350fab3e514bf9b3c3ca5ad05c586, type: 3}
+    - {fileID: 8300000, guid: 947af5761be974ce99b48f124924ccf8, type: 3}
+    - {fileID: 8300000, guid: cb117b990059343fa896623375640ad7, type: 3}
+    - {fileID: 8300000, guid: 783e70f69d74445d1a1a0e4d4a5c15b5, type: 3}
+    - {fileID: 8300000, guid: e02c137e83c11463da29425e081c9cca, type: 3}
+    volume: 0.34
+    pitchSpread: 0.09
+    shortestGap: 0

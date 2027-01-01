@@ -4,13 +4,14 @@ using UnityEngine.SceneManagement;
 
 namespace GambitDefense.Common
 {
-    /// <summary>Moves between the tournament hall and a match.</summary>
+    /// <summary>Moves between the menu, the rooms of the cabin and a match.</summary>
     public static class SceneFlow
     {
+        private const string MenuScene = "Assets/Scenes/Menu.unity";
         private const string HubScene = "Assets/Scenes/Hub.unity";
         private const string MatchScene = "Assets/Scenes/Match.unity";
 
-        /// <summary>The table chosen in the hall. Null when the match scene was started directly.</summary>
+        /// <summary>The table the player sat down at. Null when the match scene was started directly.</summary>
         public static TableData SelectedTable { get; private set; }
 
         /// <summary>Counted from 0, or -1 before the first match.</summary>
@@ -23,6 +24,20 @@ namespace GambitDefense.Common
             Load(MatchScene);
         }
 
+        /// <summary>Walks in from outside, to the last room that is open.</summary>
+        public static void EnterCabin()
+        {
+            ResetSelection();
+            Load(HubScene);
+        }
+
+        public static void GoOutside()
+        {
+            ResetSelection();
+            Load(MenuScene);
+        }
+
+        /// <summary>Stands up from the table after a match.</summary>
         public static void ReturnToHub()
         {
             Load(HubScene);

@@ -16,39 +16,44 @@ MonoBehaviour:
   opponentPrefab: {fileID: 484730548803524333, guid: ccd44630b07754cd6840a1dcd467a327, type: 3}
   lines:
     locked: 
-    open: Sit. The last one left the chair warm.
-    beaten: You came back. They never come back.
+    open: Oh. You are early this time.
+    beaten: You can go on. I will stay here.
     unfinished: 
     greeting:
-    - I know the rules now. I had a long time to read.
-    - Which colour am I? It is so dark in here.
+    - You can be white. I am always black.
+    - I set up your side already. I hope it is right.
     waveStart:
-    - Walk, little ones. Do not look back.
-    - They do not want to go. I make them.
-    - Forward. There is only forward.
-    - When I get across, she will take the nails out.
+    - I will start then.
+    - They know the way.
+    - You are sitting very still.
+    - Like last time.
     tookPiece:
-    - Can I keep this one?
-    - It stopped moving.
-    - I will put it with the others.
+    - I will keep it safe.
+    - You had that one for a long time.
+    - Sorry.
     gaveCheck:
-    - Check. That is what you say when it hurts.
-    - Your king is shaking. Or is that you?
+    - Check. Is that how you say it?
+    - Check. I think he saw it too late.
     gotStomped:
-    - That one had a name.
-    - I heard it crack.
-    - Do that again. Slowly.
+    - Oh.
+    - That is all right. I have more.
+    - You did that quickly.
     won:
-    - I won. Now you have to stay.
+    - That was nice. Shall we start again?
     lost:
-    - Please do not tell her I lost.
-  voicePitch: 1.5
+    - You may go through now. Please close the door.
+  voice:
+  - {fileID: 8300000, guid: 5aaee5b7296134d85aaf6ed969f188dd, type: 3}
+  - {fileID: 8300000, guid: 7020aa05f7b024028af6333c0e642d47, type: 3}
+  - {fileID: 8300000, guid: 649b6b14a464149fd82d12dd90626835, type: 3}
+  - {fileID: 8300000, guid: 8c0052340f93743178f56bf3f9a47940, type: 3}
+  - {fileID: 8300000, guid: 8cfa0c1cc8e4e4e26843313aa0132957, type: 3}
   things: {fileID: 919132149155446097, guid: 77be1ef493440466bbf25cd3995e5a26, type: 3}
   mood:
     paper: {r: 0, g: 0, b: 0, a: 0}
     lampStrength: 1
     roomStrength: 1
-  victoryText: From now on you may use bishops.
+  victoryText: The next door is unlocked. From now on you may use bishops.
   columns: 8
   rows: 16
   buildRows: 8
@@ -66,7 +71,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ab677db7b93474367a553870ece01364, type: 2}
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
   waves:
-  - infoText: Pawns only walk straight ahead. Get in their way!
+  - infoText: Pawns only walk straight ahead. Get in their way.
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
@@ -95,7 +100,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 0
       columns: 
-  - infoText: 'New: knights! They jump over your pieces.'
+  - infoText: 'New: knights. They jump over your pieces.'
     toughness: 1.75
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
@@ -163,7 +168,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 3
       columns: 
-  - infoText: 'Boss: the Great Rook! It must not reach your king.'
+  - infoText: 'Boss: the Great Rook. It must not reach your king.'
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: b95897f50836c4eb0a68d9365a4bb7cf, type: 2}

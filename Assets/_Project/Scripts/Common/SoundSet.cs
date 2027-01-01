@@ -44,7 +44,16 @@ namespace GambitDefense.Common
         public SoundCue lost;
 
         [Header("People")]
-        public SoundCue murmur;
+        [Tooltip("How loud the opponents whisper. Their voices are in the table data.")]
+        [Range(0f, 1f)] public float voiceVolume = 0.5f;
         public SoundCue step;
+        public SoundCue snowStep;
+
+        [Header("House")]
+        public SoundCue doorOpen;
+        public SoundCue doorLocked;
+        public SoundCue doorUnlocked;
+        [Tooltip("Played on their own after long breaks.")]
+        public SoundCue house;
     }
 }

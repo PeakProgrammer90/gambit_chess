@@ -68,7 +68,7 @@
                     <ui:Slider name="volume" class="volume" low-value="0" high-value="100" focusable="false" />
                 </ui:VisualElement>
                 <ui:Button name="overlayButton" class="main-button" focusable="false" />
-                <ui:Button name="leaveButton" text="Back to the hall" class="second-button" focusable="false" />
+                <ui:Button name="leaveButton" text="Leave the table" class="second-button" focusable="false" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />

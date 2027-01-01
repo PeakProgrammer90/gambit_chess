@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace GambitDefense.Hub
 {
-    /// <summary>Movement and talking in the hall. Keys are set in GameControls.inputactions.</summary>
+    /// <summary>Walking and using things in the cabin. Keys are set in GameControls.inputactions.</summary>
     public sealed class HubInput : MonoBehaviour
     {
         [SerializeField] private InputActionReference move;

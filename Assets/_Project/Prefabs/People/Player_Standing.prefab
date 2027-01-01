@@ -83,12 +83,8 @@ MonoBehaviour:
   rightArm: {fileID: 6550522890917185636}
   leftLeg: {fileID: 7010734773553591372}
   rightLeg: {fileID: 9004052050898031383}
-  eyes: {fileID: 2018461738398300366}
---- !u!4 &2018461738398300366 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 681475559512252038, guid: f1e7632c41e70446596c8b26f16ec846, type: 3}
-  m_PrefabInstance: {fileID: 1546443487642396232}
-  m_PrefabAsset: {fileID: 0}
+  eyes: {fileID: 0}
+  isStill: 0
 --- !u!4 &2100645203423494995 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 599242110705313051, guid: f1e7632c41e70446596c8b26f16ec846, type: 3}

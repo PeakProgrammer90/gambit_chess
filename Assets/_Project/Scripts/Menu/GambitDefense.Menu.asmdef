@@ -1,0 +1,10 @@
+{
+    "name": "GambitDefense.Menu",
+    "rootNamespace": "GambitDefense.Menu",
+    "references": [
+        "GambitDefense.Core",
+        "GambitDefense.Common",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}

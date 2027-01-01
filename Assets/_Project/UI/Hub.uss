@@ -1,14 +1,9 @@
-.signs { transition-property: opacity; transition-duration: 0.3s; }
-.signs.quiet { opacity: 0; }
-.sign { position: absolute; translate: -50% -100%; flex-direction: row; align-items: center; padding: 5px 14px; background-color: var(--paper); border-width: 4px; border-color: var(--ink); font-size: 24px; white-space: nowrap; }
-.sign-state { margin-left: 8px; font-size: 20px; }
-.sign.open { background-color: var(--paper-light); }
-.sign.open .sign-state { color: var(--blue); }
-.sign.beaten .sign-state { color: var(--red); }
-.sign.locked { background-color: var(--paper-dark); }
+.room-name { position: absolute; left: 0; right: 0; top: 70px; font-size: 46px; color: var(--paper); -unity-text-align: upper-center; transition-property: opacity; transition-duration: 1.2s; }
+.room-name.quiet { opacity: 0; }
 
 .keys { position: absolute; left: 28px; bottom: 24px; padding: 6px 14px; font-size: 24px; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); }
-.talk { position: absolute; left: 26%; width: 48%; bottom: 44px; min-height: 170px; padding: 18px 28px; rotate: -0.6deg; }
+.talk { position: absolute; left: 29%; width: 42%; bottom: 44px; padding: 18px 28px; rotate: -0.6deg; }
 .speaker { font-size: 34px; padding: 0; margin: 0; color: var(--red); }
 .line { font-size: 32px; min-height: 76px; }
 .talk .hint { font-size: 28px; padding: 0; margin: 0; color: var(--blue); }
+.talk .empty { display: none; }
