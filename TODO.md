@@ -30,7 +30,8 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] Sound: pieces on wood, clock ticking, wind outside, a murmur for each opponent
 - [x] Waves and bosses for Mira, Brandt and the Champion (`Data/Tables`)
 - [x] Rook, bishop and queen as pieces to buy
-- [ ] Playtest the tougher waves: so far only simulated players tried them
+- [x] Waves easier after playing (stuck at wave 3 of Leo): 20% less enemy health in the first three waves of every table, about 13% in the rest, bosses unchanged
+- [ ] Playtest the easier waves
 - [ ] Listen to the sounds and adjust their volume in `Assets/_Project/Data/Sounds`. They are made by `AudioSources/make_sounds.py` and nobody has heard them yet
 - [x] A volume setting in the pause menu
 
