@@ -1,4 +1,4 @@
-/* The pause, the settings and the notice on the first start. They all start at the same place on the same darkness,
+/* The pause and the settings. They start at the same place on the same darkness,
    which is as wide as the open page and ends in cuts. */
 /* Waits to the left of the screen. MenuPages moves it in, as far as the page is wide. */
 .dark { position: absolute; right: 100%; top: 0; bottom: 0; width: 100%; background-color: var(--black); translate: -320px 0; transition-property: translate; transition-duration: 0.25s; transition-timing-function: ease-out; }
@@ -23,8 +23,6 @@
 .note.small { font-size: 32px; width: 460px; padding-left: 4px; }
 .start-over { font-size: 62px; width: 290px; align-self: center; background-size: 210px 12px; color: var(--bone); }
 .page .back { margin-top: 20px; }
-
-.notice-text { font-size: 40px; width: 720px; min-height: 120px; margin-bottom: 24px; }
 
 .strokes { width: 340px; height: 76px; margin-right: 20px; }
 .stroke { position: absolute; top: 6px; width: 26px; height: 64px; translate: -50% 0; background-image: url("Pictures/tally.png"); -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: var(--bright); rotate: -3deg; }

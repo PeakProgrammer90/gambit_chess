@@ -9,7 +9,7 @@ namespace GambitDefense.Menu
 {
     /// <summary>
     /// Times the title screen when the game is played for the first time, and lowers the sharpness if matches would clearly be too slow.
-    /// The notice in <see cref="MenuHud"/> covers only a part of the picture, which is drawn in full behind it, so it does not change the times.
+    /// Nobody sees the title in the meantime, but it is still drawn in full behind the black of <see cref="MenuHud"/>, so the times are right.
     /// </summary>
     public sealed class SharpnessTrial : MonoBehaviour
     {
@@ -48,6 +48,11 @@ namespace GambitDefense.Menu
 
         private IEnumerator Start()
         {
+            while (!ShaderWarmUp.IsDone)
+            {
+                yield return null;
+            }
+
             yield return new WaitForSecondsRealtime(Settling);
             // Otherwise every time would be that of the screen.
             FrameRate.IsFree = true;

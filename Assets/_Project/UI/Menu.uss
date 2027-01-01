@@ -4,3 +4,9 @@
 .title-line { position: absolute; left: 84px; top: 36px; font-size: 158px; color: var(--bright); -unity-text-outline-width: 3px; -unity-text-outline-color: var(--black); }
 .title-line.second { left: 176px; top: 150px; }
 .keys { position: absolute; left: 40px; bottom: 26px; padding: 0; margin: 0; font-size: 26px; color: var(--faded); transition-property: opacity; transition-duration: 0.5s; }
+
+/* Stands on plain black, before the title. As high with little text as with a lot, so that the heading does not jump. */
+.notice { align-items: center; justify-content: center; }
+.notice-sheet { width: 760px; height: 560px; }
+.notice-rule { width: auto; margin-bottom: 24px; }
+.notice-text { font-size: 40px; min-height: 120px; margin-bottom: 24px; }

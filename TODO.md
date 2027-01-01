@@ -143,6 +143,8 @@ These replace the colour, piece and player points above.
 - [x] "Sharpness" in the settings: the 3D picture is drawn with fewer pixels and stretched to the window, in steps of 5%, never with fewer than 720 lines. Writing over the picture stays sharp. 50% at 1920x1080 takes about 43% less time per frame. To adjust: `Step` and `FewestLines` in `PictureDetail`
 - [x] "Frame rate" in the settings: 30, 60, the screen's own rate or unlimited (`FrameRate`)
 - [x] On the first start the game times the title screen, lowers the sharpness to 60% at the least if matches would stay under 45 frames per second, and tells the player what it did. The editor skips this, and so does a window with 720 lines or fewer. A wave is taken to be twice as heavy as the title. To adjust: the numbers at the top of `SharpnessTrial`
+- [x] The game compiles its shaders at the start instead of in the middle of a room (`ShaderWarmUp`). Without this, the first start on an M5 took 1.2 s longer, and the end of a match froze for 65 ms. While it compiles and measures, only a notice on black is shown
+- [ ] Record the shaders on a Windows PC as well, once there is a Windows build. Until then Windows compiles them while playing, as before. `play.sh shaders` only does it for macOS
 
 - [x] Fix the pole on the title screen not standing on mountain
   The pole was placed by the formula of the mountain, not by its finished surface. Everything outside now stands on `surface` in `BlenderModels/mountain.py`

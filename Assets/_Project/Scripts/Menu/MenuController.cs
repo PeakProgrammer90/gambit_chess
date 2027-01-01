@@ -195,8 +195,14 @@ namespace GambitDefense.Menu
 
         private void GoInside()
         {
-            if (isWalking || isLeaving || hud.IsBusy)
+            if (isWalking || isLeaving)
             {
+                return;
+            }
+
+            if (hud.IsBusy)
+            {
+                hud.CloseNotice();
                 return;
             }
 

@@ -12,15 +12,15 @@
         <ui:VisualElement name="dark" class="dark" picking-mode="Ignore">
             <ui:VisualElement class="dark-edge" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="notice" class="page away" picking-mode="Ignore">
-            <ui:VisualElement class="sheet" picking-mode="Ignore">
+        <ui:Instance template="Settings" class="cover" picking-mode="Ignore" />
+        <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
+        <ui:VisualElement name="notice" class="cover notice fading quiet" picking-mode="Ignore">
+            <ui:VisualElement class="notice-sheet" picking-mode="Ignore">
                 <ui:Label name="noticeTitle" class="carved page-title" picking-mode="Ignore" />
-                <ui:VisualElement class="rule" picking-mode="Ignore" />
+                <ui:VisualElement class="rule notice-rule" picking-mode="Ignore" />
                 <ui:Label name="noticeText" class="spoken notice-text" picking-mode="Ignore" />
                 <ui:Button name="noticeClose" text="Continue" class="ink-button first" focusable="false" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Instance template="Settings" class="cover" picking-mode="Ignore" />
-        <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
