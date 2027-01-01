@@ -29,7 +29,7 @@ namespace GambitDefense.Match
 
         private Vector3 face;
         private Vector3 faceCenter;
-        private float faceDistance;
+        private float faceSize;
         private float nextPicture;
         private PersonView person;
         private OpponentLines lines;
@@ -39,6 +39,8 @@ namespace GambitDefense.Match
         private bool isBored;
 
         public event Action<string> Said;
+
+        public string LastLine { get; private set; } = string.Empty;
 
         public Texture Portrait => portrait.targetTexture;
 
@@ -77,7 +79,13 @@ namespace GambitDefense.Match
             }
 
             faceCenter = head.center - face;
-            faceDistance = Mathf.Max(head.size.x, head.size.y) * portraitMargin / (2f * Mathf.Tan(portrait.fieldOfView * 0.5f * Mathf.Deg2Rad));
+            faceSize = Mathf.Max(head.size.x, head.size.y);
+
+            // The seat's layer lets a camera look at the opponent alone.
+            foreach (Transform part in person.GetComponentsInChildren<Transform>())
+            {
+                part.gameObject.layer = gameObject.layer;
+            }
         }
 
         private void Update()
@@ -91,13 +99,24 @@ namespace GambitDefense.Match
             {
                 // Follows the head a moment too late.
                 face = Vector3.Lerp(face, person.Head.position, 0.3f);
-                Vector3 center = face + faceCenter;
-                portrait.transform.position = center + portraitDirection.normalized * faceDistance;
-                portrait.transform.LookAt(center);
+                Frame(portrait, face + faceCenter, portraitDirection, portraitMargin);
                 portrait.nearClipPlane = Mathf.Max(0.1f, transform.position.z - portraitStart - portrait.transform.position.z);
             }
 
             nextPicture = isDue ? Time.unscaledTime + 1f / PicturesPerSecond : nextPicture;
+        }
+
+        /// <summary>Whom the opponent looks at while nothing happens on the board.</summary>
+        public void Watch(Transform somebody) => person.Watch(somebody);
+
+        /// <summary>Puts a camera in front of the face.</summary>
+        public void Face(Camera view, Vector3 direction, float margin) => Frame(view, person.Head.position + faceCenter, direction, margin);
+
+        private void Frame(Camera view, Vector3 center, Vector3 direction, float margin)
+        {
+            float distance = faceSize * margin / (2f * Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad));
+            view.transform.position = center + direction.normalized * distance;
+            view.transform.LookAt(center);
         }
 
         public void Bind(MatchSimulation match, BoardView board)
@@ -248,7 +267,8 @@ namespace GambitDefense.Match
             if (options.Length > 0)
             {
                 lastLine = Time.time;
-                Said?.Invoke(options[Random.Range(0, options.Length)]);
+                LastLine = options[Random.Range(0, options.Length)];
+                Said?.Invoke(LastLine);
             }
         }
     }

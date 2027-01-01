@@ -18,10 +18,14 @@ namespace GambitDefense.Match
         [SerializeField] private TableMood mood;
         [SerializeField] private ChessClock clock;
         [SerializeField] private MatchSounds sounds;
+        [SerializeField] private TableHud tableHud;
+        [SerializeField] private FaceStage faceStage;
         [SerializeField] private MatchHud hud;
 
         /// <summary>The player looks at the opponent first, and then bends over the board.</summary>
         private const float FirstLook = 3.2f;
+        /// <summary>After the last move the player sees the board and the opponent for a moment, then it gets dark.</summary>
+        private const float LastLook = 2.8f;
 
         private bool paused;
 
@@ -35,9 +39,8 @@ namespace GambitDefense.Match
             mood.Apply(table);
             opponent.Said += hud.Say;
             opponent.Said += line => sounds.Speak(line, table.voice);
-            hud.Setup(table, opponent.Portrait);
-            hud.ShopClicked += piece => Hand.ToggleShopPiece(piece);
-            hud.StartClicked += StartWave;
+            tableHud.Setup(table);
+            hud.Setup(table, opponent.Portrait, faceStage.Picture);
             hud.OverlayClicked += OnOverlayClicked;
             hud.LeaveClicked += () => hud.FadeOut(SceneFlow.ReturnToHub);
             NewMatch();
@@ -73,11 +76,12 @@ namespace GambitDefense.Match
             }
 
             clock.IsRunning = Match.Phase == MatchPhase.Wave && !paused;
+            clock.Ready = table.ownMoveCooldown > 0f ? 1f - Match.OwnMoveCooldown / table.ownMoveCooldown : 1f;
             Vector2Int? pointed = GetPointedCell();
             marks.Draw(Match, Hand, pointed);
-            hud.ShowInfo(pointed is Vector2Int cell ? Match.Board[cell] : null);
-            hud.Refresh(Match, Hand);
-            hud.ShowPortrait(boardCamera.IsBentOver);
+            tableHud.Refresh(Match, Hand, GetPointedSlot(), pointed is Vector2Int cell ? Match.Board[cell] : null);
+            hud.Refresh(Match, boardCamera.View, clock.TextPoint);
+            hud.ShowMirror(boardCamera.IsBentOver);
             opponent.IsPortraitVisible = boardCamera.IsBentOver;
             opponent.IsWaiting = !paused && !Match.IsOver;
         }
@@ -92,6 +96,8 @@ namespace GambitDefense.Match
 
         private void NewMatch()
         {
+            CancelInvoke(nameof(ShowEnd));
+            faceStage.Hide();
             Match = new MatchSimulation(table, System.Environment.TickCount);
             Match.PhaseChanged += OnPhaseChanged;
             board.Build(Match.Board);
@@ -99,6 +105,7 @@ namespace GambitDefense.Match
             Hand = new PlayerHand(Match);
             Hand.Refused += hud.ShowMessage;
             marks.Bind(Match);
+            tableHud.Bind(Match);
             hud.Bind(Match, units, boardCamera.View);
             opponent.Bind(Match, board);
             sounds.Bind(Match, Hand);
@@ -129,7 +136,7 @@ namespace GambitDefense.Match
 
             if (paused)
             {
-                hud.ShowOverlay("Paused", string.Empty, "Continue", true);
+                hud.ShowPause();
             }
             else
             {
@@ -157,7 +164,11 @@ namespace GambitDefense.Match
                 return;
             }
 
-            if (GetPointedCell() is Vector2Int cell)
+            if (GetPointedSlot() is ShopSlot slot)
+            {
+                PickFromBox(slot.Piece);
+            }
+            else if (GetPointedCell() is Vector2Int cell)
             {
                 Hand.Use(cell);
             }
@@ -175,6 +186,20 @@ namespace GambitDefense.Match
             }
         }
 
+        private void PickFromBox(TowerData piece)
+        {
+            if (Match.Phase == MatchPhase.Build && Match.Material >= piece.cost)
+            {
+                Hand.ToggleShopPiece(piece);
+            }
+        }
+
+        private ShopSlot GetPointedSlot()
+        {
+            Vector2 point = input.Pointer;
+            return !paused && !hud.IsPointerOver(point) ? tableHud.FindSlot(boardCamera.View.ScreenPointToRay(point)) : null;
+        }
+
         private Vector2Int? GetPointedCell()
         {
             Vector2 point = input.Pointer;
@@ -183,22 +208,32 @@ namespace GambitDefense.Match
 
         private void OnPhaseChanged(MatchPhase phase)
         {
-            if (Match.IsOver)
+            if (!Match.IsOver)
             {
-                CancelInvoke(nameof(BendOver));
-                boardCamera.BendOver(false);
+                return;
             }
 
-            switch (phase)
+            CancelInvoke(nameof(BendOver));
+            boardCamera.BendOver(false);
+            Invoke(nameof(ShowEnd), LastLook);
+
+            if (phase == MatchPhase.Won)
             {
-                case MatchPhase.Won:
-                    PlayerProgress.RecordWin(Mathf.Max(0, SceneFlow.SelectedIndex));
-                    hud.ShowOverlay("You won", table.victoryText, "Play once more");
-                    break;
-                case MatchPhase.Lost:
-                    hud.ShowOverlay("Checkmate", $"Your king fell in wave {Match.WaveIndex + 1}.", "Try again");
-                    break;
+                PlayerProgress.RecordWin(Mathf.Max(0, SceneFlow.SelectedIndex));
             }
+        }
+
+        private void ShowEnd()
+        {
+            bool isWon = Match.Phase == MatchPhase.Won;
+            faceStage.Show(opponent);
+            hud.ShowEnd(
+                isWon ? "You won" : "Checkmate",
+                isWon ? table.victoryText : $"Your king fell in wave {Match.WaveIndex + 1}.",
+                "Play again",
+                opponent.LastLine,
+                Match.KingStrikes,
+                table.kingStrikes);
         }
     }
 }

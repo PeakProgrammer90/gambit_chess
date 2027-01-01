@@ -84,3 +84,11 @@ These replace the colour, piece and player points above.
 - [x] New fonts (Pirata One and IM Fell DW Pica), torn damp paper and scratched boards for the UI
 - [ ] Credits in the game: FSD50K has to be named, the two fonts should be
 - [ ] Music: the sounds leave room for it, nothing is built in yet
+
+## New UI (2027-01-01)
+- [x] No more paper panels. In a match everything lies on the table: pieces for sale in a box with price plates, the next wave chalked on a slate, coins and a small slate for the material, three iron crowns for the strikes, and a paper tag that describes the piece under the mouse
+- [x] The opponent looks out of a mirror in the corner, with their lines below it
+- [x] The chess clock starts the wave. During a wave its left face fills up until your own move is ready
+- [x] End of a match, pause, title and settings in bare ink: bone-coloured words on black without boxes. At the end of a match the opponent's face looks at you out of the dark
+- [x] Narrow screens like a MacBook's show the same from left to right as 16:9, and more of the room above and below
+- [ ] The cabin still has the old scratched board for spoken lines

@@ -1,81 +1,43 @@
-.left-column { position: absolute; left: 24px; top: 20px; width: 308px; }
-.right-column { position: absolute; right: 24px; top: 24px; bottom: 14px; width: 360px; }
+.mirror { position: absolute; left: 14px; top: -6px; width: 300px; height: 402px; }
+.mirror-glass { position: absolute; left: 32px; top: 72px; width: 236px; height: 292px; border-radius: 50%; overflow: hidden; background-color: var(--black); }
+.portrait { position: absolute; left: -24px; right: -24px; top: 0; bottom: 0; }
+.mirror-frame { background-image: url("Pictures/mirror.png"); -unity-background-image-tint-color: rgb(176, 166, 150); }
+.name-plate { position: absolute; left: -14px; width: 328px; top: 388px; padding: 6px 20px 8px 20px; background-image: url("Pictures/smoke.png"); -unity-background-scale-mode: stretch-to-fill; }
+.opponent { font-size: 38px; -unity-text-align: upper-center; color: var(--bright); }
 
-.opponent { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 34px; padding: 0; margin: 0 0 8px 0; white-space: normal; }
-.crown { width: 72px; height: 64px; margin-right: 8px; background-image: url("Pictures/crown.png"); -unity-background-scale-mode: scale-to-fit; rotate: -3deg; transition-property: rotate, translate; transition-duration: 0.3s; }
-.crown.used { -unity-background-image-tint-color: rgb(150, 140, 122); rotate: 4deg; translate: 0 4px; }
-.crown-cross { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("Pictures/crossed.png"); -unity-background-scale-mode: stretch-to-fill; opacity: 0; scale: 1.5 1.5; transition-property: opacity, scale; transition-duration: 0.18s; }
-.crown.used .crown-cross { opacity: 1; scale: 1 1; }
-.stat { margin-top: 8px; flex-wrap: wrap; }
-.tallies { flex-direction: row; margin: 6px 0 0 -2px; }
-.tally { width: 13px; height: 27px; margin-right: 4px; background-image: url("Pictures/tally.png"); -unity-background-image-tint-color: rgba(19, 16, 14, 0.28); }
-.tally.odd { rotate: 6deg; }
-.tally.done { -unity-background-image-tint-color: var(--ink); }
-.tally.now { -unity-background-image-tint-color: var(--red); scale: 1 1.2; }
-.coin { width: 40px; height: 40px; flex-shrink: 0; background-image: url("Pictures/coin.png"); }
-.number { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 42px; padding: 0; margin: 0 0 0 8px; }
-.stat-name { font-size: 22px; padding: 0; margin: 8px 0 0 16px; }
+.speech { position: absolute; left: 60%; top: 40px; width: 520px; padding: 34px 50px; background-image: url("Pictures/smoke.png"); -unity-background-scale-mode: stretch-to-fill; }
+.speech-text { font-size: 40px; -unity-text-align: upper-center; }
+.speech.below-mirror { left: 0; top: 424px; width: 328px; padding: 6px 42px 20px 42px; }
+.below-mirror .speech-text { font-size: 30px; }
 
-.own-move { padding: 18px 20px 26px 22px; }
-.own-move.ready .heading { color: var(--blue); }
-.own-move-text { flex-grow: 1; flex-shrink: 1; margin-left: 14px; }
-.hourglass { width: 52px; height: 75px; flex-shrink: 0; justify-content: flex-end; }
-.hourglass-sand { background-color: var(--blue); width: 100%; height: 0; }
-.hourglass-frame { background-image: url("Pictures/hourglass.png"); }
+.clock-text { position: absolute; width: 420px; padding: 14px 30px; translate: -50% -50%; font-size: 34px; -unity-text-align: middle-center; color: var(--bright); background-image: url("Pictures/smoke.png"); -unity-background-scale-mode: stretch-to-fill; }
+.clock-text.waiting { color: var(--faded); }
+.keys { position: absolute; right: 26px; top: 16px; padding: 0; margin: 0; font-size: 24px; color: var(--faded); }
 
-.shop-card { flex-direction: row; align-items: center; margin: 0 0 6px 0; padding: 16px 24px 32px 18px; background-color: rgba(0, 0, 0, 0); background-image: url("Pictures/paper.png"); -unity-slice-left: 46; -unity-slice-right: 46; -unity-slice-top: 46; -unity-slice-bottom: 46; border-width: 0; border-radius: 0; -unity-text-align: upper-left; transition-property: scale, translate; transition-duration: 0.1s; }
-.shop-card:hover { translate: -7px 0; }
-.shop-card.selected { translate: -18px 0; border-left-width: 8px; border-left-color: var(--blue); }
-.shop-card:disabled { opacity: 1; -unity-background-image-tint-color: rgb(188, 184, 178); }
-.shop-icon { width: 78px; height: 104px; flex-shrink: 0; }
-.shop-text { flex-grow: 1; flex-shrink: 1; margin-left: 6px; }
-.shop-title { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 36px; padding: 0; margin: 0; }
-.shop-description { font-size: 21px; padding: 0; margin: 2px 0 0 0; white-space: normal; }
-.price { position: absolute; right: 8px; top: 6px; min-width: 40px; padding: 0 8px; margin: 6px 12px 0 0; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 38px; -unity-text-align: middle-right; color: var(--red); }
+.message-area { position: absolute; left: 0; right: 0; bottom: 2px; align-items: center; }
+.message { padding: 16px 90px 14px 90px; margin: 0; font-size: 34px; color: var(--bright); background-image: url("Pictures/smoke.png"); -unity-background-scale-mode: stretch-to-fill; }
 
-.note { font-size: 20px; padding: 5px 8px; margin: 0; white-space: normal; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); }
-.wave-row { flex-direction: row; align-items: center; margin-top: 6px; }
-.wave-icon { width: 34px; height: 46px; }
-.wave-name { font-size: 22px; padding: 0; margin: 0 0 0 4px; white-space: normal; flex-shrink: 1; }
-
-.message-area { position: absolute; left: 0; right: 0; bottom: 8px; align-items: center; }
-.message { padding: 14px 34px; font-size: 30px; color: var(--paper-light); background-image: url("Pictures/slab.png"); -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; -unity-background-image-tint-color: var(--soot); rotate: -0.5deg; }
-.speech { position: absolute; left: 59%; top: 36px; width: 380px; }
-.speech.below-portrait { left: 24px; top: auto; bottom: 16px; width: 330px; max-width: 330px; padding: 16px 22px; }
-.below-portrait .speech-text { font-size: 28px; }
-.portrait { position: absolute; left: 30px; bottom: 96px; width: 292px; height: 300px; transition-property: opacity; transition-duration: 0.4s; }
-.portrait.away { opacity: 0; }
-.portrait-picture { width: 100%; height: 100%; }
-.portrait-frame { background-image: url("Pictures/frame.png"); -unity-background-scale-mode: stretch-to-fill; }
-
-.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(19, 16, 14, 0.72); }
-.overlay-paper { width: 720px; padding: 34px 60px 44px 60px; align-items: stretch; rotate: -1deg; }
-.overlay-title { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 124px; -unity-text-align: middle-center; color: var(--red); padding: 0; margin: 0; }
-.overlay-text { font-size: 32px; -unity-text-align: middle-center; margin: 0 0 28px 0; white-space: normal; }
-
-.danger { border-width: 30px; border-color: var(--red); transition-property: opacity; transition-duration: 0.45s; }
+.danger { background-image: url("Pictures/danger.png"); -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: var(--red); transition-property: opacity; transition-duration: 0.45s; }
 .danger.clear { opacity: 0; }
 .floating-text { position: absolute; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 46px; color: var(--gold); -unity-text-outline-width: 3px; -unity-text-outline-color: var(--ink); transition-property: translate, opacity; transition-duration: 0.8s; }
 .floating-text.rising { translate: 0 -70px; opacity: 0; }
 
-.compact .shop-card { margin-bottom: 0; padding: 11px 20px 30px 16px; }
-.compact .shop-icon { width: 56px; height: 75px; }
-.compact .shop-title { font-size: 31px; }
-.compact .shop-description { font-size: 18px; margin-top: 0; }
-.compact .price { font-size: 32px; }
-#waveList { flex-direction: row; flex-wrap: wrap; }
-.wave-row { width: 50%; }
-.boss-row { width: 100%; }
+/* The pause keeps the board in sight, the end of a match is black. */
+.page { position: absolute; left: 100px; top: 0; bottom: 0; width: 860px; justify-content: center; }
+.overlay-title { font-size: 170px; color: var(--bright); margin: 0 0 20px -4px; }
+.overlay-text { font-size: 50px; width: 700px; margin: 0 0 26px 0; }
+.face, .last-words, .end-crowns, .overlay-text { display: none; }
 
-.piece-icon { background-color: rgb(116, 107, 91); border-width: 3px; border-color: var(--ink); }
-
-.info { margin-top: 0; }
-.info-picture { width: 58px; height: 80px; }
-.info-title { flex-shrink: 1; margin-left: 12px; }
-.info-side { font-size: 21px; padding: 0; margin: 0; color: var(--blue); }
-.info.enemy .info-side { color: var(--red); }
-.info-health { height: 16px; margin: 10px 0 4px 0; background-color: var(--ink); border-width: 3px; border-color: var(--ink); }
-.info-health-fill { height: 100%; background-color: var(--red); }
-.info .small { margin-top: 8px; }
-
-.wave-health { color: var(--red); }
+.end { background-color: var(--black); }
+.end .face, .end .last-words, .end .overlay-text { display: flex; }
+.end .end-crowns { display: flex; flex-direction: row; position: absolute; top: 96px; left: 8px; }
+.end .shade, .end .volume-row { display: none; }
+.end .page { justify-content: flex-start; padding-top: 195px; padding-bottom: 34px; }
+.end .overlay-title { font-size: 270px; white-space: nowrap; margin-bottom: -18px; }
+.end .overlay-text { font-size: 46px; margin-bottom: 20px; }
+.end .rule { margin-bottom: 20px; }
+/* Larger than the screen, so that its edges are never seen. FaceStage puts the face on the right. */
+.face { position: absolute; right: 0; top: 50%; width: 2560px; height: 1600px; translate: 0 -50%; }
+.last-words { width: 690px; margin: auto 0 0 4px; flex-shrink: 0; font-size: 42px; }
+.end-crown { width: 108px; height: 90px; margin-right: 26px; background-image: url("Pictures/iron.png"); rotate: -3deg; }
+.end-crown.used { background-image: url("Pictures/iron_broken.png"); rotate: 8deg; opacity: 0.75; }

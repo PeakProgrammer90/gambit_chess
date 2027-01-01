@@ -11,6 +11,8 @@ namespace GambitDefense.Match
     public sealed class BoardCamera : MonoBehaviour
     {
         private const float ArrivalLength = 1.6f;
+        /// <summary>Narrower screens show the same things from left to right, and more above and below them.</summary>
+        private const float NarrowestAspect = 16f / 9f;
 
         private const float LeanTime = 0.45f;
         private const float LeanStep = 0.5f;
@@ -28,6 +30,7 @@ namespace GambitDefense.Match
         private Vector3 farRight;
         private Vector3 seat;
         private float lastAspect;
+        private float fieldOfView;
         private float arrival = ArrivalLength;
         private float shake;
         private float lean;
@@ -45,6 +48,7 @@ namespace GambitDefense.Match
         public void Frame(BoardView boardView, Board board, Vector3 top)
         {
             opponentTop = top;
+            fieldOfView = fieldOfView > 0f ? fieldOfView : View.fieldOfView;
             float right = board.Columns;
             float far = board.Rows;
             points[0] = boardView.transform.TransformPoint(new Vector3(-1.2f, 0f, -1.2f));
@@ -95,18 +99,20 @@ namespace GambitDefense.Match
         private void Fit()
         {
             lastAspect = View.aspect;
+            float aspect = Mathf.Max(NarrowestAspect, View.aspect);
             View.orthographic = false;
+            View.fieldOfView = Camera.HorizontalToVerticalFieldOfView(Camera.VerticalToHorizontalFieldOfView(fieldOfView, aspect), View.aspect);
             Quaternion rotation = Quaternion.Euler(Tilt, 0f, 0f);
             Quaternion toView = Quaternion.Inverse(rotation);
-            float slope = Mathf.Tan(View.fieldOfView * 0.5f * Mathf.Deg2Rad) * 2f;
+            float slope = Mathf.Tan(fieldOfView * 0.5f * Mathf.Deg2Rad) * 2f;
             // Pieces on the last row stand higher than the edge of the board.
             Vector3 headroom = Vector3.up * (1.5f * lean);
             points[2] = farLeft + headroom;
             points[3] = farRight + headroom;
             // The opponent leaves the picture at its upper edge while the player bends over.
             points[4] = Vector3.Lerp(opponentTop, (points[2] + points[3]) / 2f, lean);
-            float left = (boardArea.xMin - 0.5f) * slope * View.aspect;
-            float right = (boardArea.xMax - 0.5f) * slope * View.aspect;
+            float left = (boardArea.xMin - 0.5f) * slope * aspect;
+            float right = (boardArea.xMax - 0.5f) * slope * aspect;
             float bottom = (boardArea.yMin - 0.5f) * slope;
             float top = (boardArea.yMax - 0.5f) * slope;
             float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;

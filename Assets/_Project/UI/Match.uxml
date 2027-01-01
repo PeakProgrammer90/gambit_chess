@@ -4,76 +4,38 @@
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement name="floating" class="cover" picking-mode="Ignore" />
         <ui:VisualElement name="danger" class="cover danger clear" picking-mode="Ignore" />
-        <ui:VisualElement class="left-column" picking-mode="Ignore">
-            <ui:VisualElement class="paper">
-                <ui:Label name="opponent" class="opponent" />
-                <ui:VisualElement name="crowns" class="row" />
-                <ui:VisualElement name="tallies" class="tallies" />
-                <ui:VisualElement class="row stat">
-                    <ui:VisualElement class="coin" />
-                    <ui:Label name="material" class="number" />
-                    <ui:VisualElement class="row">
-                        <ui:Label text="Wave" class="stat-name" />
-                        <ui:Label name="wave" class="number" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
+        <ui:VisualElement name="mirror" class="mirror fading quiet" picking-mode="Ignore">
+            <ui:VisualElement class="mirror-glass" picking-mode="Ignore">
+                <ui:Image name="portrait" class="portrait" scale-mode="ScaleAndCrop" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement name="ownMoveCard" class="paper row own-move">
-                <ui:VisualElement class="hourglass">
-                    <ui:VisualElement name="ownMoveFill" class="hourglass-sand" />
-                    <ui:VisualElement class="cover hourglass-frame" />
-                </ui:VisualElement>
-                <ui:VisualElement class="own-move-text">
-                    <ui:Label text="Your move" class="heading" />
-                    <ui:Label name="ownMove" class="small" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="info" class="paper info hidden" picking-mode="Ignore">
-                <ui:VisualElement class="row" picking-mode="Ignore">
-                    <ui:VisualElement name="infoIcon" picking-mode="Ignore" />
-                    <ui:VisualElement class="info-title" picking-mode="Ignore">
-                        <ui:Label name="infoName" class="heading" picking-mode="Ignore" />
-                        <ui:Label name="infoSide" class="info-side" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="infoHealth" class="info-health" picking-mode="Ignore">
-                    <ui:VisualElement name="infoHealthFill" class="info-health-fill" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:Label name="infoText" class="small" picking-mode="Ignore" />
+            <ui:VisualElement class="cover mirror-frame" picking-mode="Ignore" />
+            <ui:VisualElement class="name-plate" picking-mode="Ignore">
+                <ui:Label name="opponent" class="carved opponent" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="right-column" picking-mode="Ignore">
-            <ui:VisualElement name="shop" picking-mode="Ignore" />
-            <ui:Label text="Right-click a piece to sell it for half its price." class="note" picking-mode="Ignore" />
-            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-            <ui:VisualElement class="paper">
-                <ui:Label name="waveTitle" class="heading" />
-                <ui:Label name="waveHealth" class="small wave-health" />
-                <ui:VisualElement name="waveList" />
-            </ui:VisualElement>
-            <ui:Button name="startButton" class="main-button" focusable="false" />
-            <ui:Label text="Space: start    Wheel: look up    Esc: pause" class="note" picking-mode="Ignore" />
+        <ui:VisualElement name="speech" class="speech fading quiet" picking-mode="Ignore">
+            <ui:Label name="speechText" class="spoken speech-text" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="portrait" class="portrait away" picking-mode="Ignore">
-            <ui:Image name="portraitPicture" class="portrait-picture" picking-mode="Ignore" />
-            <ui:VisualElement class="cover portrait-frame" picking-mode="Ignore" />
+        <ui:Label name="clockText" class="spoken clock-text fading" picking-mode="Ignore" />
+        <ui:Label name="keys" text="Mouse wheel: look up    Esc: pause" class="keys fading" picking-mode="Ignore" />
+        <ui:VisualElement name="messageBox" class="message-area fading quiet" picking-mode="Ignore">
+            <ui:Label name="message" class="message" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="speech" class="speech quiet" picking-mode="Ignore">
-            <ui:Label name="speechText" class="speech-text" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement class="message-area" picking-mode="Ignore">
-            <ui:Label name="message" class="message hidden" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement name="overlay" class="overlay hidden">
-            <ui:VisualElement class="paper overlay-paper">
-                <ui:Label name="overlayTitle" class="overlay-title" />
-                <ui:Label name="overlayText" class="overlay-text" />
-                <ui:VisualElement name="volumeRow" class="row volume-row">
-                    <ui:Label text="Volume" class="volume-name" />
-                    <ui:Slider name="volume" class="volume" low-value="0" high-value="100" focusable="false" />
+        <ui:VisualElement name="overlay" class="cover overlay hidden">
+            <ui:Image name="face" class="face" picking-mode="Ignore" />
+            <ui:VisualElement class="shade" picking-mode="Ignore" />
+            <ui:VisualElement class="page" picking-mode="Ignore">
+                <ui:VisualElement name="endCrowns" class="end-crowns" picking-mode="Ignore" />
+                <ui:Label name="overlayTitle" class="carved overlay-title" picking-mode="Ignore" />
+                <ui:Label name="overlayText" class="spoken overlay-text" picking-mode="Ignore" />
+                <ui:VisualElement class="rule" picking-mode="Ignore" />
+                <ui:VisualElement class="row setting volume-row" picking-mode="Ignore">
+                    <ui:Label text="Volume" class="carved setting-name" picking-mode="Ignore" />
+                    <ui:VisualElement name="volume" class="strokes" />
                 </ui:VisualElement>
-                <ui:Button name="overlayButton" class="main-button" focusable="false" />
-                <ui:Button name="leaveButton" text="Stand up" class="second-button" focusable="false" />
+                <ui:Button name="overlayButton" class="ink-button first" focusable="false" />
+                <ui:Button name="leaveButton" text="Stand up" class="ink-button" focusable="false" />
+                <ui:Label name="lastWords" class="spoken last-words" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />

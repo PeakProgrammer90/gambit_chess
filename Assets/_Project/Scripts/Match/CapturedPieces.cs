@@ -7,9 +7,9 @@ namespace GambitDefense.Match
     /// <summary>Lines up beaten pieces on the table next to the board, as in a real chess game.</summary>
     public sealed class CapturedPieces : MonoBehaviour
     {
-        private const int RowLength = 16;
-        private const float Spacing = 0.82f;
-        private const float PieceScale = 0.8f;
+        private const int RowLength = 17;
+        private const float Spacing = 0.8f;
+        private const float PieceScale = 0.64f;
 
         [Tooltip("Direction in which further rows are added.")]
         [SerializeField] private Vector3 rowDirection = Vector3.left;

@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Common.uss" />
+    <ui:Style src="TableTexts.uss" />
+    <ui:VisualElement class="sheet">
+        <ui:VisualElement class="box slate wave-box">
+            <ui:VisualElement class="wave-head">
+                <ui:Label name="wave" class="carved wave" />
+                <ui:Label name="waveCount" class="spoken wave-count" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rule chalk-rule" />
+            <ui:VisualElement name="army" class="army" />
+            <ui:Label name="health" class="spoken health" />
+            <ui:VisualElement class="cover worn" />
+        </ui:VisualElement>
+        <ui:VisualElement class="box slate material-box">
+            <ui:Label name="material" class="carved material" />
+            <ui:VisualElement class="cover worn" />
+        </ui:VisualElement>
+        <ui:VisualElement name="tag" class="box paper tag-box">
+            <ui:Label name="tagName" class="carved tag-name" />
+            <ui:Label name="tagText" class="tag-text" />
+            <ui:Label name="tagFoot" class="spoken tag-foot" />
+        </ui:VisualElement>
+        <ui:Label class="box paper carved price" style="top: 360px;" />
+        <ui:Label class="box paper carved price" style="top: 630px;" />
+        <ui:Label class="box paper carved price" style="top: 900px;" />
+        <ui:Label class="box paper carved price" style="top: 1170px;" />
+        <ui:Label class="box paper carved price" style="top: 1440px;" />
+    </ui:VisualElement>
+</ui:UXML>
