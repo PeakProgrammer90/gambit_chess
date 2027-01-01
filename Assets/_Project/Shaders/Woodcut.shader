@@ -78,7 +78,8 @@ Shader "Gambit Defense/Woodcut"
             {
                 Varyings output;
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
-                output.positionCS = TransformWorldToHClip(output.positionWS);
+                // The same calculation as in the depth pass below, because only what has exactly that depth is drawn.
+                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 return output;
@@ -86,8 +87,17 @@ Shader "Gambit Defense/Woodcut"
 
             half3 Lighting(float3 positionWS, half3 normalWS, float4 positionCS)
             {
-                Light sun = GetMainLight(TransformWorldToShadowCoord(positionWS));
-                half3 light = SampleSH(normalWS) + sun.color * (saturate(dot(normalWS, sun.direction)) * sun.shadowAttenuation);
+                Light sun = GetMainLight();
+                half sunlight = saturate(dot(normalWS, sun.direction));
+
+                // Shadows are by far the most expensive part of a light, so they are only looked up where its light falls.
+                UNITY_BRANCH
+                if (sunlight > 0.0)
+                {
+                    sunlight *= MainLightRealtimeShadow(TransformWorldToShadowCoord(positionWS));
+                }
+
+                half3 light = SampleSH(normalWS) + sun.color * sunlight;
 
                 #if defined(_ADDITIONAL_LIGHTS)
                 InputData inputData = (InputData)0;
@@ -95,8 +105,20 @@ Shader "Gambit Defense/Woodcut"
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(positionCS);
                 uint count = GetAdditionalLightsCount();
                 LIGHT_LOOP_BEGIN(count)
-                    Light lamp = GetAdditionalLight(lightIndex, positionWS, half4(1, 1, 1, 1));
-                    light += lamp.color * (saturate(dot(normalWS, lamp.direction)) * lamp.distanceAttenuation * lamp.shadowAttenuation);
+                    #if USE_CLUSTER_LIGHT_LOOP
+                    int index = lightIndex;
+                    #else
+                    int index = GetPerObjectLightIndex(lightIndex);
+                    #endif
+                    Light lamp = GetAdditionalPerObjectLight(index, positionWS);
+                    half lamplight = saturate(dot(normalWS, lamp.direction)) * lamp.distanceAttenuation;
+
+                    UNITY_BRANCH
+                    if (lamplight > 0.0)
+                    {
+                        lamplight *= AdditionalLightShadow(index, positionWS, lamp.direction, half4(1, 1, 1, 1), half4(0, 0, 0, 0));
+                        light += lamp.color * lamplight;
+                    }
                 LIGHT_LOOP_END
                 #endif
 
@@ -144,11 +166,28 @@ Shader "Gambit Defense/Woodcut"
 
                 half dark = saturate((1.0 - tone) * 1.5 - 0.18) * CUT_WIDTH * _Cuts;
                 float3 place = input.positionWS - origin;
-                float cuts = dark < 0.05 ? 0.0 : Cuts(CutPlace(place, normalWS, random), dark, _CutSize);
+                float2 along = CutPlace(place, normalWS, random);
                 // The deepest shadows are hatched a second time, across the first cuts.
                 half deep = saturate(dark - 0.72) * 0.8;
-                float2 across = CutPlace(place, normalWS, random).yx * float2(1.0, -1.0);
-                cuts = max(cuts, deep < 0.05 ? 0.0 : Cuts(across + place.y * 0.35, deep, _CutSize * 1.3));
+                float2 across = along.yx * float2(1.0, -1.0) + place.y * 0.35;
+                // Derivatives have to be taken outside of the branches.
+                float2 stretch = float2(ddx(along.x), ddy(along.x));
+                float2 acrossStretch = float2(ddx(across.x), ddy(across.x));
+                float cuts = 0.0;
+
+                // Most of a picture has no cuts or only the first ones.
+                UNITY_BRANCH
+                if (dark >= 0.05)
+                {
+                    cuts = Cuts(along, stretch, dark, _CutSize);
+
+                    UNITY_BRANCH
+                    if (deep >= 0.05)
+                    {
+                        cuts = max(cuts, Cuts(across, acrossStretch, deep, _CutSize * 1.3));
+                    }
+                }
+
                 lit = lerp(lit, BLACK, cuts * CUT_STRENGTH);
 
                 half id = _Solid > 0.5 ? 1.0 : _Halo > 0.0 ? 0.76 + 0.09 * _Halo : _Fine > 0.5 ? 0.60 + random * 0.10 : 0.05 + random * 0.40;

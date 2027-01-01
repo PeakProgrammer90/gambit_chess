@@ -43,9 +43,9 @@ float Noise(float2 p)
 
 // Lines cut across "along", as a share of black from 0 to 1. The width of a cut follows the darkness,
 // and their number follows the distance, so the cuts always look equally fine on screen.
-float Cuts(float2 along, float dark, float pixels)
+// "stretch" says how much along.x changes from one pixel to the next, to the right and down.
+float Cuts(float2 along, float2 stretch, float dark, float pixels)
 {
-    float2 stretch = float2(ddx(along.x), ddy(along.x));
     float pixel = max(length(stretch), 1e-5);
     float level = log2(pixel * pixels * _ScreenParams.y / 1080.0);
     float blend = frac(level);
