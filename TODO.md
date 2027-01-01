@@ -95,8 +95,16 @@ These replace the colour, piece and player points above.
 
 ## Doors, lines and the Child Prodigy (2027-01-01)
 - [x] Between two rooms there is only black. The player steps aside, the door swings open, and they fade into the dark and come out of it on the other side
-- [x] Into the cabin: the door on the mountain is dark inside, the screen goes black, then the room with its door open and night light on the floor, and after about 1.5 seconds the player walks in. To adjust: the times at the top of `HubController`
+- [x] Into the cabin: the door on the mountain is dark inside, the screen goes black, then the room with its door open and night light on the floor, and half a second later the player walks in. To adjust: the times at the top of `HubController`
 - [x] The Child Prodigy gets bored only before a wave (`boredAfter`), and then looks at the walls, the ceiling, his hands and now and then at you
 - [x] More than twice as many lines. A line comes back only after the others have been heard, and there are new ones for coming back after a loss (`again`)
 - [x] The Kibitzer talks less often, more quietly, for a shorter time and without the hiss. To adjust: `quietTime`, `commentChance`, `voiceLoudness` and `longestWhisper` in `Data/Tables/Table2_Mira`
 - [ ] Listen to the Kibitzer's new voice. It was only measured
+
+## Ways in, out and to the table (2027-01-01)
+- [x] No more flickers: the walk into the cabin stops inside the dark doorway, the ink strokes stay where they are on people who move (`SteadyInk`), the light line around the player grows with the light, and `ScreenFade` waits until a new scene runs smoothly
+- [x] Sitting down is one movement: the player walks to the chair and sits, the camera moves towards the board, and the match goes on with the same movement. Times at the top of `HubController`, the arrival at the top of `BoardCamera`
+- [x] Leaving the cabin: the view backs away from the open door, the door falls shut, and the title comes back. Times at the top of `MenuController` and `MenuCamera`
+- [x] Any key skips the climb, the door and the way back
+- [x] The steps lie on a broad back of the mountain (`PATH` and `SHOULDER` in `BlenderModels/mountain.py`), and the small pawn is gone
+- [ ] Pieces that slide over the board still change their ink strokes while they move. `SteadyInk.Hold` would stop that
