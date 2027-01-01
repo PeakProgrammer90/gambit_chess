@@ -37,6 +37,10 @@ Shader "Gambit Defense/Woodcut Outline"
             static const half SOLID_HALO = 0.5;
             static const half PERSON_HALO = 0.3;
 
+            // The line around a person gets weaker in the dark. Woodcut.shader writes its strength between these two.
+            static const half FAINT = 0.76;
+            static const half FULL = 0.85;
+
             static const float2 Around[8] =
             {
                 float2(1, 0), float2(-1, 0), float2(0, 1), float2(0, -1),
@@ -67,6 +71,7 @@ Shader "Gambit Defense/Woodcut Outline"
                 bool hasHalo = here.a > 0.75;
                 float edge = 0.0;
                 half halo = 0.0;
+                half shine = 0.0;
 
                 for (int i = 0; i < 8; i++)
                 {
@@ -83,14 +88,16 @@ Shader "Gambit Defense/Woodcut Outline"
                     edge = max(edge, differs && isBehind ? 1.0 : 0.0);
 
                     half wide = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv + Around[i] * width * 1.2 / screen).a;
-                    halo = max(halo, wide > 0.95 ? SOLID_HALO : wide > 0.75 ? PERSON_HALO : 0.0);
+                    half strength = wide > 0.95 ? 1.0 : wide > 0.75 ? saturate((wide - FAINT) / (FULL - FAINT)) : 0.0;
+                    shine = max(shine, strength);
+                    halo = max(halo, (wide > 0.95 ? SOLID_HALO : PERSON_HALO) * strength);
                 }
 
                 half3 color = here.rgb;
                 // Black lines hold the picture together, but keep a little of the colour they lie on.
                 half3 blackLine = lerp(BLACK, color, 0.06);
                 color = isSolid ? (edge > 0.5 && halo > 0.5 ? PAPER * 0.6 : color)
-                    : halo > 0.0 && !hasHalo ? lerp(color, PAPER, halo)
+                    : halo > 0.0 && !hasHalo ? lerp(lerp(color, blackLine, edge * (1.0 - shine)), PAPER, halo)
                     : lerp(color, blackLine, edge);
 
                 float grain = Noise(spot / 1.7) * 0.6 + Noise(spot / 60.0) * 0.4 - 0.5;

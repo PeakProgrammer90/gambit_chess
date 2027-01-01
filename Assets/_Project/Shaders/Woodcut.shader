@@ -7,7 +7,7 @@ Shader "Gambit Defense/Woodcut"
         [MainTexture] _BaseMap ("Picture", 2D) = "white" {}
         [MainColor] _BaseColor ("Color", Color) = (1, 1, 1, 1)
         [Toggle] _Solid ("Light Outline Instead Of Black", Float) = 0
-        [Toggle] _Halo ("Light Line Around It", Float) = 0
+        _Halo ("Light Line Around It", Range(0, 1)) = 0
         [Toggle] _Fine ("Thin Lines For Small Things", Float) = 0
         [Toggle] _Parts ("Texture Coordinates Number The Parts", Float) = 0
         _Glow ("Glow", Range(0, 1)) = 0
@@ -151,7 +151,7 @@ Shader "Gambit Defense/Woodcut"
                 cuts = max(cuts, deep < 0.05 ? 0.0 : Cuts(across + place.y * 0.35, deep, _CutSize * 1.3));
                 lit = lerp(lit, BLACK, cuts * CUT_STRENGTH);
 
-                half id = _Solid > 0.5 ? 1.0 : _Halo > 0.5 ? 0.80 : _Fine > 0.5 ? 0.60 + random * 0.10 : 0.05 + random * 0.40;
+                half id = _Solid > 0.5 ? 1.0 : _Halo > 0.0 ? 0.76 + 0.09 * _Halo : _Fine > 0.5 ? 0.60 + random * 0.10 : 0.05 + random * 0.40;
                 return half4(lit, id);
             }
             ENDHLSL

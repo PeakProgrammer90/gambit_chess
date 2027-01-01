@@ -6,8 +6,8 @@ namespace GambitDefense.Common
     /// <summary>Lets somebody disappear in the dark and come out of it again. Needs materials with the Woodcut shader.</summary>
     public sealed class DarkenedFigure
     {
-        /// <summary>The light line around a figure is either there or not. Below this it is not.</summary>
-        private const float HaloFrom = 0.45f;
+        /// <summary>Without any line around it, a figure would get black lines between its parts.</summary>
+        private const float FaintestHalo = 0.01f;
 
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         private static readonly int Halo = Shader.PropertyToID("_Halo");
@@ -48,7 +48,7 @@ namespace GambitDefense.Common
                     {
                         block.SetFloat(SteadyInk.Seed, usual.HasFloat(SteadyInk.Seed) ? usual.GetFloat(SteadyInk.Seed) : -1f);
                         block.SetColor(BaseColor, materials[i].GetColor(BaseColor) * light);
-                        block.SetFloat(Halo, light < HaloFrom ? 0f : materials[i].GetFloat(Halo));
+                        block.SetFloat(Halo, materials[i].GetFloat(Halo) * Mathf.Max(FaintestHalo, light * light));
                     }
 
                     part.SetPropertyBlock(light < 1f ? block : null, i);
