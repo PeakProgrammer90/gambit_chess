@@ -32,7 +32,10 @@ namespace GambitDefense.Match
 
         private void OnEnable()
         {
-            root = GetComponent<UIDocument>().rootVisualElement;
+            UIDocument document = GetComponent<UIDocument>();
+            // To Unity the sheet lies over the whole screen, and it would take the clicks meant for the buttons of the match.
+            document.panelSettings.SetScreenToPanelSpaceFunction(_ => new Vector2(float.NaN, float.NaN));
+            root = document.rootVisualElement;
             wave = root.Q<Label>("wave");
             waveCount = root.Q<Label>("waveCount");
             health = root.Q<Label>("health");
