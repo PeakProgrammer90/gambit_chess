@@ -1,7 +1,7 @@
 """The inside of the cabin: its rooms, and everything that hangs on their walls. Measures are metres.
 
-Every room is open towards the camera (-Y) and has its origin in the middle of the floor. The big one, Cabin, is 17 wide
-and 9 deep and lies behind the match. The smaller ones are the rooms of the opponents.
+Every room belongs to one opponent, is open towards the camera (-Y) and has its origin in the middle of the floor.
+The matches take place in the same rooms.
 """
 import math
 import random
@@ -12,7 +12,6 @@ from carving import BLACK, GLOW, GOLD, PAWN, PLANK, RED, SHADE, WOOD, Carving, o
 from shapes import group
 
 CABIN = []
-WIDTH, DEPTH, HEIGHT = 17.0, 9.0, 4.4
 
 
 def carved(rough=.006, grain=3.0):
@@ -69,11 +68,6 @@ def planked(s, rnd, w, d, h, posts, rafters):
         s.block((x, 0, h - .05), (.2, d, .24), SHADE, (0, 0, rnd.uniform(-1, 1)))
         s.rod([(x - .8, d / 2 - .1, h - .15, .07), (x, d / 2 - .1, h - .75, .07)], SHADE, 6)
         s.rod([(x + .8, d / 2 - .1, h - .15, .07), (x, d / 2 - .1, h - .75, .07)], SHADE, 6)
-
-
-@carved(0)
-def cabin(s, rnd):
-    planked(s, rnd, WIDTH, DEPTH, HEIGHT, (-4.0, 0, 4.0), (-6, -2, 2, 6))
 
 
 @carved(0)

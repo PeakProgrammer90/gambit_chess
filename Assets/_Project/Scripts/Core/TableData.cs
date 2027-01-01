@@ -98,6 +98,8 @@ namespace GambitDefense.Core
         [Min(0f)] public float longestWhisper;
         [Tooltip("What lies next to the board on this opponent's side.")]
         public GameObject things;
+        [Tooltip("The opponent's room, which is also used in the cabin.")]
+        public GameObject room;
         public MatchMood mood = new MatchMood();
         [Tooltip("Shown after a win, for example which piece the player may use from now on.")]
         public string victoryText;

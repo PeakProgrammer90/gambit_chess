@@ -96,6 +96,7 @@ MonoBehaviour:
   voiceLoudness: 1
   longestWhisper: 0
   things: {fileID: 919132149155446097, guid: 51d1a6d611337484f80af2981b4272cd, type: 3}
+  room: {fileID: 2648857960332384632, guid: 1363344cbe9224ccb9d07062ef762526, type: 3}
   mood:
     paper: {r: 0.8235294, g: 0.7058824, b: 0.6509804, a: 0.85}
     lampStrength: 0.8

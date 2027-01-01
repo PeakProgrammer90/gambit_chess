@@ -1,9 +1,10 @@
+using GambitDefense.Common;
 using GambitDefense.Core;
 using UnityEngine;
 
 namespace GambitDefense.Match
 {
-    /// <summary>Gives each table its own light, paper colour and things lying next to the board.</summary>
+    /// <summary>Gives each table its own room, light, paper colour and things lying next to the board.</summary>
     public sealed class TableMood : MonoBehaviour
     {
         private static readonly int PaperTint = Shader.PropertyToID("_PaperTint");
@@ -12,6 +13,10 @@ namespace GambitDefense.Match
         [SerializeField] private Light[] roomLights;
         [Tooltip("Where the opponent's things are put.")]
         [SerializeField] private Transform things;
+        [Tooltip("The room is built around this seat.")]
+        [SerializeField] private Transform opponent;
+        [Tooltip("Crackles only in a room with a stove.")]
+        [SerializeField] private AudioSource fire;
 
         public void Apply(TableData table)
         {
@@ -26,6 +31,15 @@ namespace GambitDefense.Match
             // The alpha says how much of the usual paper colour is replaced.
             // Global colours are not converted to linear by themselves.
             Shader.SetGlobalColor(PaperTint, mood.paper.linear);
+
+            RoomView room = table.room != null ? Instantiate(table.room).GetComponent<RoomView>() : null;
+
+            if (room != null)
+            {
+                room.Surround(opponent, mood.roomStrength);
+            }
+
+            fire.gameObject.SetActive(room != null && room.HasFire);
 
             if (table.things != null)
             {

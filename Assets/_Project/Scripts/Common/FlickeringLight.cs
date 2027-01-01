@@ -12,7 +12,8 @@ namespace GambitDefense.Common
         private Light flame;
         private float fullIntensity;
 
-        private void Awake()
+        // Not earlier, because a room that is used in a match gets stronger lights right after it was made.
+        private void Start()
         {
             flame = GetComponent<Light>();
             fullIntensity = flame.intensity;
