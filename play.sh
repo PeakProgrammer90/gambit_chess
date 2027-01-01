@@ -107,6 +107,9 @@ if ! "$unity" -batchmode -quit -projectPath "$copy" -buildOSXUniversalPlayer "$g
     echo "The build failed. The whole log is in $log"
     exit 1
 fi
+# Unity replaces the files inside the app but leaves the date of the app itself alone. Without a new date, macOS keeps
+# showing the icon it remembers from an earlier build.
+touch "$game"
 echo "Built in $((SECONDS - start)) seconds."
 if [ $demo = 1 ]; then
     echo "Nothing is saved. Press H in the game for the extra keys."
