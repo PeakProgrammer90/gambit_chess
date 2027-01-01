@@ -20,5 +20,12 @@ namespace GambitDefense.Hub
 
         /// <summary>What the key does here, or empty when it does nothing.</summary>
         public abstract string Action { get; }
+
+        /// <summary>Where the prompt with the key stands in the room.</summary>
+        /// <param name="elsewhere">The player is in the way of the usual place.</param>
+        public abstract Vector3 GetPromptPoint(bool elsewhere);
+
+        /// <summary>The words of the prompt stand below its key and not beside it.</summary>
+        public virtual bool HasWordsBelow => false;
     }
 }

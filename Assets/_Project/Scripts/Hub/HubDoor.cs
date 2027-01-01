@@ -15,6 +15,10 @@ namespace GambitDefense.Hub
         private const float StepAside = 0.35f;
         private const float StepBack = 0.25f;
         private const float StepInside = 0.65f;
+        private const float HandleHeight = 1.1f;
+        /// <summary>From the middle of the door to the wall next to its frame.</summary>
+        private const float PromptAside = 1f;
+        private const float FrameHeight = 2.35f;
         /// <summary>Between these distances from the door, somebody comes out of the dark.</summary>
         private const float LightFrom = 0.25f;
         private const float LightTo = 0.75f;
@@ -35,13 +39,16 @@ namespace GambitDefense.Hub
         /// <summary>In the room, far enough from the door to close it.</summary>
         public Vector3 Inside => spot.position + transform.forward * StepInside;
         /// <summary>Next to the door, out of the way of its leaf.</summary>
-        public Vector3 Beside
+        public Vector3 Beside => spot.position + HandleSide * StepAside + transform.forward * StepBack;
+
+        /// <summary>Points along the wall, from the hinge to the handle.</summary>
+        private Vector3 HandleSide
         {
             get
             {
                 Vector3 aside = Vector3.ProjectOnPlane(spot.position - door.Hinge, transform.forward);
                 aside.y = 0f;
-                return spot.position + aside.normalized * StepAside + transform.forward * StepBack;
+                return aside.normalized;
             }
         }
 
@@ -49,6 +56,10 @@ namespace GambitDefense.Hub
         public override string Speaker => string.Empty;
         public override string Line => IsLocked ? lockedLine : string.Empty;
         public override string Action => IsLocked ? string.Empty : action;
+        public override bool HasWordsBelow => true;
+
+        /// <summary>On the wall next to the handle, or above the door.</summary>
+        public override Vector3 GetPromptPoint(bool elsewhere) => transform.position + (elsewhere ? Vector3.up * FrameHeight : HandleSide * PromptAside + Vector3.up * HandleHeight);
 
         /// <summary>How much light falls on somebody who is walking through the door, from 0 to 1.</summary>
         public float GetLight(Vector3 walker) => Mathf.InverseLerp(LightFrom, LightTo, Vector3.Dot(walker - transform.position, transform.forward));

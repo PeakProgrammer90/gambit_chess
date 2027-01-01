@@ -5,12 +5,14 @@ using UnityEngine.UIElements;
 
 namespace GambitDefense.Hub
 {
-    /// <summary>Whose room this is, and the line that belongs to the place next to the player.</summary>
+    /// <summary>Whose room this is, what is said at the place next to the player, and the key that does something there.</summary>
     [RequireComponent(typeof(UIDocument))]
+    [DefaultExecutionOrder(10)] // The prompt is placed after the camera has moved.
     public sealed class HubHud : MonoBehaviour
     {
         private const string Quiet = "quiet";
-        private const string Empty = "empty";
+        /// <summary>Longer lines are broken into two or more of about the same length.</summary>
+        private const float LongestLine = 1000f;
         private const long RoomNameDelay = 900;
         private const long RoomNameLength = 4200;
         /// <summary>The height of the panel at 16:9. Narrower screens have a higher one with smaller writing.</summary>
@@ -22,10 +24,11 @@ namespace GambitDefense.Hub
         private Label roomName;
         private Label speaker;
         private Label line;
-        private Label hint;
         private Label keys;
         private string usualKeys;
         private TypedText speech;
+        private KeyPrompt prompt;
+        private Camera view;
         private IVisualElementScheduledItem showName;
         private IVisualElementScheduledItem hideName;
 
@@ -40,20 +43,23 @@ namespace GambitDefense.Hub
             roomName = root.Q<Label>("roomName");
             speaker = root.Q<Label>("speaker");
             line = root.Q<Label>("line");
-            hint = root.Q<Label>("hint");
             keys = root.Q<Label>("keys");
             usualKeys = keys.text;
             talk = root.Q("talk");
             speech = new TypedText(talk, line);
-            root.RegisterCallback<GeometryChangedEvent>(change => FitTalk(change.newRect.height / UsualHeight));
+            prompt = new KeyPrompt(root.Q("prompt"));
+            view = Camera.main;
+            root.RegisterCallback<GeometryChangedEvent>(change => FitWords(change.newRect.height / UsualHeight));
         }
 
-        /// <summary>Keeps the spoken lines as large as at 16:9, measured by the height of the screen.</summary>
-        private void FitTalk(float size)
+        private void LateUpdate() => prompt.Follow(view);
+
+        /// <summary>Keeps lines and prompts as large as at 16:9, measured by the height of the screen.</summary>
+        private void FitWords(float size)
         {
-            bool isNarrow = size > 1.01f;
-            talk.style.scale = isNarrow ? new Scale(new Vector2(size, size)) : StyleKeyword.Null;
-            talk.style.transformOrigin = isNarrow ? new TransformOrigin(Length.Percent(50f), Length.Percent(100f)) : StyleKeyword.Null;
+            size = Mathf.Max(1f, size);
+            talk.style.scale = new Scale(new Vector2(size, size));
+            prompt.Size = size;
         }
 
         public void Tick(float deltaTime) => speech.Tick(deltaTime);
@@ -78,15 +84,71 @@ namespace GambitDefense.Hub
             roomName.AddToClassList(Quiet);
         }
 
-        public void ShowTalk(HubPlace place, string key)
+        /// <param name="key">The key that does something here.</param>
+        public void ShowPlace(HubPlace place, string key, HubPlayer player)
         {
-            SetText(speaker, place.Speaker);
-            SetText(hint, place.Action.Length > 0 ? $"[{key}]  {place.Action}" : string.Empty);
-            line.EnableInClassList(Empty, place.Line.Length == 0);
-            speech.Show(place.Line);
+            if (place.Line.Length > 0)
+            {
+                speaker.text = place.Speaker;
+                speaker.parent.EnableInClassList("nameless", place.Speaker.Length == 0);
+                line.style.width = GetLineWidth(place.Line);
+                speech.Show(place.Line);
+            }
+            else
+            {
+                speech.Hide();
+            }
+
+            if (place.Action.Length > 0)
+            {
+                prompt.Show(place, key, player);
+            }
+            else
+            {
+                prompt.Hide();
+            }
         }
 
-        public void HideTalk() => speech.Hide();
+        /// <param name="isUsed">The key was pressed. Otherwise the player has walked away.</param>
+        public void HidePlace(bool isUsed = false)
+        {
+            speech.Hide();
+
+            if (isUsed)
+            {
+                prompt.Vanish();
+            }
+            else
+            {
+                prompt.Hide();
+            }
+        }
+
+        /// <summary>The narrowest width with which the text does not need more lines than it has to.</summary>
+        private float GetLineWidth(string text)
+        {
+            float height = Measure(text, LongestLine).y;
+            float tooNarrow = 0f;
+            float enough = Mathf.Ceil(Measure(text, LongestLine).x) + 1f;
+
+            while (enough - tooNarrow > 2f)
+            {
+                float middle = Mathf.Round((tooNarrow + enough) * 0.5f);
+
+                if (Measure(text, middle).y > height + 1f)
+                {
+                    tooNarrow = middle;
+                }
+                else
+                {
+                    enough = middle;
+                }
+            }
+
+            return enough + 1f;
+        }
+
+        private Vector2 Measure(string text, float width) => line.MeasureTextSize(text, width, VisualElement.MeasureMode.AtMost, 0f, VisualElement.MeasureMode.Undefined);
 
         /// <summary>Tells what the keys do. Without a text it is the usual note.</summary>
         public void ShowKeys(string text = null)
@@ -110,11 +172,5 @@ namespace GambitDefense.Hub
 
         public void FadeIn(float seconds) => fade.In(seconds);
         public void FadeOut(Action finished, float seconds) => fade.Out(finished, seconds);
-
-        private static void SetText(Label label, string text)
-        {
-            label.text = text;
-            label.EnableInClassList(Empty, text.Length == 0);
-        }
     }
 }

@@ -5,12 +5,24 @@
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement name="game" class="cover fading" picking-mode="Ignore">
             <ui:Label name="roomName" class="room-name quiet" picking-mode="Ignore" />
-            <ui:Label name="keys" text="WASD: walk    Esc: pause" class="keys" picking-mode="Ignore" />
-            <ui:VisualElement name="talk" class="speech talk quiet" picking-mode="Ignore">
-                <ui:Label name="speaker" class="speaker" />
-                <ui:Label name="line" class="speech-text line" />
-                <ui:Label name="hint" class="hint" />
+            <ui:VisualElement name="talk" class="talk fading quiet" picking-mode="Ignore">
+                <ui:VisualElement class="talk-words" picking-mode="Ignore">
+                    <GambitDefense.Common.CutDarkness class="talk-dark" />
+                    <ui:Label name="speaker" class="carved speaker" picking-mode="Ignore" />
+                    <ui:Label name="line" class="spoken line" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:VisualElement>
+            <ui:VisualElement name="prompt" class="cover prompt quiet" picking-mode="Ignore">
+                <ui:VisualElement name="promptKey" class="prompt-key" picking-mode="Ignore">
+                    <ui:Label class="carved" picking-mode="Ignore" />
+                    <ui:Label class="carved front" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="promptWords" class="prompt-words" picking-mode="Ignore">
+                    <ui:Label class="spoken" picking-mode="Ignore" />
+                    <ui:Label class="spoken front" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="keys" text="WASD: walk    Esc: pause" class="keys" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Instance template="Pause" class="cover" picking-mode="Ignore" />
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />

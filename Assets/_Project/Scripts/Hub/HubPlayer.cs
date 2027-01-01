@@ -27,6 +27,8 @@ namespace GambitDefense.Hub
         // Looked up on first use, because the cabin may place the player before this object wakes up.
         private CharacterController Body => body != null ? body : body = GetComponent<CharacterController>();
 
+        public float HeadHeight => person.Head.position.y;
+
         /// <summary>The door the player is walking through. Behind it there is no light.</summary>
         public HubDoor Passing
         {

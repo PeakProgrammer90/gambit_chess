@@ -1,21 +1,29 @@
-/* In the cabin, words are spoken on a scratched board. */
+/* Words in the cabin stand in darkness that ends in cuts, or directly on the picture with dark outlines. */
 :root {
     --paper: rgb(172, 162, 140);
-    --paper-light: rgb(196, 187, 165);
-    --soot: rgb(38, 33, 30);
+    --outline: rgb(11, 9, 8);
 }
-
-.speech { background-image: url("Pictures/slab.png"); -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; -unity-background-image-tint-color: var(--soot); padding: 20px 28px; rotate: 0.7deg; transition-property: opacity; transition-duration: 0.35s; }
-.speech.quiet { opacity: 0; }
-.speech-text { font-size: 33px; white-space: normal; padding: 0; margin: 0; color: var(--paper-light); -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); }
 
 .room-name { position: absolute; left: 0; right: 0; top: 70px; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 60px; color: var(--paper); -unity-text-align: upper-center; transition-property: opacity; transition-duration: 1.2s; }
 .room-name.quiet { opacity: 0; }
 
 .keys { position: absolute; left: 28px; bottom: 24px; padding: 6px 14px; font-size: 24px; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); transition-property: opacity; transition-duration: 0.35s; }
 .keys.quiet { opacity: 0; }
-.talk { position: absolute; left: 29%; width: 42%; bottom: 44px; padding: 24px 36px; rotate: -0.4deg; }
-.speaker { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 38px; padding: 0; margin: 0; color: rgb(168, 62, 50); }
-.line { font-size: 36px; min-height: 76px; }
-.talk .hint { font-size: 28px; padding: 0; margin: 0; color: rgb(128, 152, 176); }
-.talk .empty { display: none; }
+
+/* As wide as its line. The darkness is solid behind the words and has its cuts outside of them, see CutDarkness. */
+.talk { position: absolute; left: 0; right: 0; bottom: 0; transform-origin: 50% 100%; align-items: center; }
+.talk-words { align-items: center; padding-bottom: 46px; }
+.talk-words.nameless { padding-top: 34px; }
+.nameless .speaker { display: none; }
+.talk-dark { position: absolute; left: -300px; right: -300px; top: -200px; bottom: 0; }
+.speaker { font-size: 46px; color: rgb(196, 72, 58); }
+.line { font-size: 54px; color: rgb(230, 221, 196); -unity-text-align: upper-center; }
+
+/* A key in a ring. KeyPrompt puts it next to the thing it is for. */
+.prompt { color: var(--outline); -unity-text-outline-width: 7px; -unity-text-outline-color: var(--outline); transition-property: opacity; transition-duration: 0.15s; }
+.prompt-key { position: absolute; left: 0; top: 0; width: 80px; height: 80px; align-items: center; justify-content: center; background-image: url("Pictures/ring.png"); font-size: 50px; }
+.prompt-key.long { font-size: 24px; }
+.prompt-words { position: absolute; left: 0; top: 0; font-size: 38px; }
+.prompt Label { white-space: nowrap; }
+/* An outline covers part of its letters, so the same letters lie on top of it again. */
+.front { position: absolute; color: rgb(230, 221, 196); -unity-text-outline-width: 0; }

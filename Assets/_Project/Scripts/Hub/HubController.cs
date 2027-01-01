@@ -135,12 +135,12 @@ namespace GambitDefense.Hub
 
             if (near == null)
             {
-                hud.HideTalk();
+                hud.HidePlace();
                 return;
             }
 
             near.Approach();
-            hud.ShowTalk(near, input.InteractKey);
+            hud.ShowPlace(near, input.InteractKey, player);
 
             if (near is HubTable table)
             {
@@ -410,7 +410,7 @@ namespace GambitDefense.Hub
         {
             isBusy = true;
             near = null;
-            hud.HideTalk();
+            hud.HidePlace(true);
         }
 
         private void Enter(int index, Vector3 position, float turn, float cameraDistance = 0f)

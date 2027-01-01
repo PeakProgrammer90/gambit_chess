@@ -17,6 +17,9 @@ namespace GambitDefense.Hub
     {
         private const float EyeHeight = 1.5f;
         private const float BesideChair = 0.5f;
+        private const float SeatHeight = 0.5f;
+        /// <summary>Far enough from the chair that somebody standing in front of it does not hide the prompt.</summary>
+        private const float PromptAside = 0.64f;
 
         [SerializeField] private PersonView opponent;
         [SerializeField] private Light lamp;
@@ -43,6 +46,8 @@ namespace GambitDefense.Hub
         public override string Action => CanPlay ? "Sit down" : string.Empty;
 
         public override string Line => line;
+
+        public override Vector3 GetPromptPoint(bool elsewhere) => Position + new Vector3(elsewhere ? -PromptAside : PromptAside, SeatHeight, 0f);
 
         /// <summary>The opponent says something else each time.</summary>
         public override void Approach()

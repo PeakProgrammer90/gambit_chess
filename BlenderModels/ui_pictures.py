@@ -52,24 +52,15 @@ def blend(a, b, t):
     return tuple(round(p + (q - p) * t) for p, q in zip(a, b))
 
 
-def torn(x, y, width, height, seed, deep):
-    """Distance to an edge that was torn and not cut. Negative outside."""
-    d = min(x, y, width - x, height - y)
-    along = x + y if min(x, width - x) > min(y, height - y) else x - y
-    return d - deep * (noise(along / 23, d / 40, seed) * .6 + noise(along / 6.5, d / 9, seed + 1) * .3 + noise(along / 2.4, d / 4, seed + 2) * .2)
-
-
-def slab(x, y, width=240, height=96):
-    """Board for spoken words. Nearly white, the style sheet gives it its colour."""
-    d = torn(x, y, width, height, 21, 9)
-    if d < 0:
-        return None
-    if d < 2.6 + 1.6 * noise(x / 7, y / 7, 2):
-        return (10, 8, 7)
-    shade = max(0, 1 - min((width - x) * 1.1, height - y) / 24)
-    if shade > .1 and cuts(x, y, shade * .6, 6.5):
-        return (70, 64, 58)
-    return blend((238, 232, 222), (150, 140, 126), max(0, 1 - d / 20) * .8)
+def ring(x, y, size=160, radius=62):
+    """Around a key. Drawn by hand, twice as large as it is shown, with a dark outline."""
+    u, v = x - size / 2, y - size / 2
+    angle = math.atan2(v, u)
+    around = (math.cos(angle) * 1.6 + 9, math.sin(angle) * 1.6 + 9)
+    middle = radius + (noise(*around, 71) - .5) * 7
+    wide = 3 + noise(around[0] * 2, around[1] * 2, 72) * 2.4
+    far = abs(math.hypot(u, v) - middle)
+    return (230, 221, 196) if far < wide else (11, 9, 8) if far < wide + 5 else None
 
 
 def tally(x, y):
@@ -205,7 +196,7 @@ def chalk(kind, width=132, height=200):
     return pixel
 
 
-PICTURES = {"slab": ((240, 96), slab), "tally": ((26, 54), tally), "rule": ((620, 12), rule), "shade": ((300, 1080), shade, 2), "smoke": ((420, 220), smoke, 1),
+PICTURES = {"ring": ((160, 160), ring), "tally": ((26, 54), tally), "rule": ((620, 12), rule), "shade": ((300, 1080), shade, 2), "smoke": ((420, 220), smoke, 1),
             "danger": ((960, 540), danger, 2), "mirror": ((300, 402), mirror), "iron": ((120, 100), iron),
             "iron_broken": ((120, 100), lambda x, y: iron(x, y, True)), **{f"chalk_{kind}": ((132, 200), chalk(kind), 2) for kind in (*TURNED, "knight")}}
 
