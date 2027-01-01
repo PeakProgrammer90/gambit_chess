@@ -28,7 +28,8 @@
 .overlay-text { font-size: 50px; width: 700px; margin: 0 0 26px 0; }
 .face, .last-words, .end-crowns, .overlay-text { display: none; }
 
-.end { background-color: var(--black); }
+/* The black around the face, which ends before the left edge of very wide screens. */
+.end { background-color: rgb(5, 4, 3); }
 .end .face, .end .last-words, .end .overlay-text { display: flex; }
 .end .end-crowns { display: flex; flex-direction: row; position: absolute; top: 96px; left: 8px; }
 .end .shade, .end .volume-row { display: none; }
