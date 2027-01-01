@@ -1,11 +1,17 @@
-.title { position: absolute; left: 84px; top: 46px; transition-property: opacity; transition-duration: 1.6s; }
-.title.quiet { opacity: 0; }
-.title-line { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 158px; padding: 0; margin: 0; color: var(--paper-light); -unity-text-outline-width: 2px; -unity-text-outline-color: var(--ink); }
-.title-line.second { margin: -62px 0 0 96px; }
+.title { transition-property: opacity; transition-duration: 1.6s; }
+.title-line { position: absolute; left: 84px; top: 36px; font-size: 158px; color: var(--bright); }
+.title-line.second { left: 176px; top: 150px; }
+.title-rule { position: absolute; left: 100px; top: 372px; }
 
-.settings { align-items: center; justify-content: center; background-color: rgba(19, 16, 14, 0.6); }
-.sheet { width: 640px; padding: 30px 48px 30px 48px; margin: 0; rotate: -0.8deg; }
-.sheet-title { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 78px; margin: 0 0 22px 0; padding: 0; color: var(--ink); -unity-text-align: upper-center; }
-.sheet-button { margin: 0 0 14px 0; }
-.sheet-button:disabled { opacity: 1; color: var(--paper-dark); }
-.sheet .main-button { margin: 12px 0 0 0; }
+/* On the title screen only the edge of the darkness is there. It closes in when the settings open. */
+.title-shade { width: 1160px; translate: -490px 0; transition-property: translate; transition-duration: 0.5s; transition-timing-function: ease-out; }
+.open .title-shade { translate: 0 0; }
+
+.settings { padding: 396px 0 0 100px; transition-property: opacity, translate; transition-duration: 0.35s; transition-delay: 0.12s; }
+.settings.away { opacity: 0; translate: -30px 0; transition-delay: 0s; }
+.choice { margin: 0 40px 0 0; padding: 0 4px 6px 4px; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); font-size: 52px; color: var(--off); }
+.choice:hover { background-color: rgba(0, 0, 0, 0); color: var(--bone); }
+.choice.chosen { color: var(--bright); }
+.start-over { font-size: 62px; width: 290px; align-self: center; background-size: 210px 12px; color: var(--bone); }
+.note { font-size: 32px; width: 340px; color: var(--faded); }
+.back { margin-top: 20px; }

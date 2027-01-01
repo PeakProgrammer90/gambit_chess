@@ -5,24 +5,28 @@ using UnityEngine.UIElements;
 
 namespace GambitDefense.Menu
 {
-    /// <summary>The title and the settings.</summary>
+    /// <summary>The title and the settings. Both are written on the darkness at the left edge.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MenuHud : MonoBehaviour
     {
-        private const string Hidden = "hidden";
+        private const string Away = "away";
+        private const string Open = "open";
         private const string Quiet = "quiet";
+        private const string Chosen = "chosen";
 
         private VisualElement root;
         private VisualElement title;
         private VisualElement settings;
-        private Button fullscreen;
+        private Button fullscreenOn;
+        private Button fullscreenOff;
         private Button startOver;
+        private Label startOverNote;
         private ScreenFade fade;
         private bool isSure;
 
         public event Action StartedOver;
 
-        public bool IsShowingSettings => !settings.ClassListContains(Hidden);
+        public bool IsShowingSettings => !settings.ClassListContains(Away);
 
         private void OnEnable()
         {
@@ -30,16 +34,16 @@ namespace GambitDefense.Menu
             title = root.Q("title");
             settings = root.Q("settings");
             fade = new ScreenFade(root.Q("fade"));
-
-            Slider volume = root.Q<Slider>("volume");
-            volume.SetValueWithoutNotify(SoundVolume.Level * 100f);
-            volume.RegisterValueChangedCallback(change => SoundVolume.Level = change.newValue / 100f);
-
-            fullscreen = root.Q<Button>("fullscreen");
-            fullscreen.clicked += ToggleFullscreen;
+            _ = new VolumeStrokes(root.Q("volume"));
+            fullscreenOn = root.Q<Button>("fullscreenOn");
+            fullscreenOn.clicked += () => SetFullscreen(true);
+            fullscreenOff = root.Q<Button>("fullscreenOff");
+            fullscreenOff.clicked += () => SetFullscreen(false);
             startOver = root.Q<Button>("startOver");
             startOver.clicked += OnStartOver;
+            startOverNote = root.Q<Label>("startOverNote");
             root.Q<Button>("close").clicked += HideSettings;
+            HideSettings();
             fade.In();
         }
 
@@ -48,20 +52,28 @@ namespace GambitDefense.Menu
             isSure = false;
             ShowFullscreen(Screen.fullScreen);
             ShowStartOver();
-            settings.RemoveFromClassList(Hidden);
+            title.AddToClassList(Open);
+            settings.RemoveFromClassList(Away);
+            settings.pickingMode = PickingMode.Position;
+            settings.SetEnabled(true);
         }
 
-        public void HideSettings() => settings.AddToClassList(Hidden);
+        /// <summary>The settings fade out, but cannot be clicked any more.</summary>
+        public void HideSettings()
+        {
+            title.RemoveFromClassList(Open);
+            settings.AddToClassList(Away);
+            settings.pickingMode = PickingMode.Ignore;
+            settings.SetEnabled(false);
+        }
 
         /// <summary>Clears the view for the walk to the door.</summary>
         public void HideTitle() => title.AddToClassList(Quiet);
 
         public void FadeOut(Action finished) => fade.Out(finished);
 
-        private void ToggleFullscreen()
+        private void SetFullscreen(bool isFull)
         {
-            bool isFull = !Screen.fullScreen;
-
             if (isFull)
             {
                 Resolution screen = Screen.currentResolution;
@@ -76,7 +88,11 @@ namespace GambitDefense.Menu
             ShowFullscreen(isFull);
         }
 
-        private void ShowFullscreen(bool isFull) => fullscreen.text = isFull ? "Fullscreen: on" : "Fullscreen: off";
+        private void ShowFullscreen(bool isFull)
+        {
+            fullscreenOn.EnableInClassList(Chosen, isFull);
+            fullscreenOff.EnableInClassList(Chosen, !isFull);
+        }
 
         private void OnStartOver()
         {
@@ -93,7 +109,7 @@ namespace GambitDefense.Menu
         {
             bool hasProgress = PlayerProgress.BeatenTables > 0;
             startOver.SetEnabled(hasProgress);
-            startOver.text = !hasProgress ? "No doors unlocked yet" : isSure ? "Lock all doors again?" : "Start over";
+            startOverNote.text = !hasProgress ? "No doors unlocked yet." : isSure ? "Are you sure? Click again." : "Locks every door again.";
         }
     }
 }

@@ -13,6 +13,7 @@ namespace GambitDefense.Common
         private string line = string.Empty;
         private float age;
         private float hold;
+        private int letters;
 
         public TypedText(VisualElement box, Label label)
         {
@@ -26,7 +27,7 @@ namespace GambitDefense.Common
             line = text;
             hold = holdSeconds;
             age = 0f;
-            label.text = string.Empty;
+            letters = -1;
             box.RemoveFromClassList("quiet");
         }
 
@@ -44,11 +45,13 @@ namespace GambitDefense.Common
             }
 
             age += deltaTime;
-            int letters = Mathf.Min(line.Length, Mathf.FloorToInt(age * LettersPerSecond));
+            int spoken = Mathf.Min(line.Length, Mathf.FloorToInt(age * LettersPerSecond));
 
-            if (label.text.Length != letters)
+            if (letters != spoken)
             {
-                label.text = line.Substring(0, letters);
+                // The rest is there but invisible, so the words do not move while the line grows.
+                letters = spoken;
+                label.text = $"{line.Substring(0, letters)}<alpha=#00>{line.Substring(letters)}";
             }
 
             if (age > line.Length / LettersPerSecond + hold)

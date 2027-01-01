@@ -2,21 +2,28 @@
     <ui:Style src="Common.uss" />
     <ui:Style src="Menu.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:VisualElement name="title" class="title" picking-mode="Ignore">
-            <ui:Label text="Your Move," class="title-line" picking-mode="Ignore" />
-            <ui:Label text="Stranger" class="title-line second" picking-mode="Ignore" />
+        <ui:VisualElement name="title" class="cover title" picking-mode="Ignore">
+            <ui:VisualElement class="shade title-shade" picking-mode="Ignore" />
+            <ui:Label text="Your Move," class="carved title-line" picking-mode="Ignore" />
+            <ui:Label text="Stranger" class="carved title-line second" picking-mode="Ignore" />
+            <ui:VisualElement class="rule title-rule" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="settings" class="cover settings hidden">
-            <ui:VisualElement class="paper sheet">
-                <ui:Label text="Settings" class="sheet-title" />
-                <ui:VisualElement class="row volume-row">
-                    <ui:Label text="Volume" class="volume-name" />
-                    <ui:Slider name="volume" class="volume" low-value="0" high-value="100" focusable="false" />
-                </ui:VisualElement>
-                <ui:Button name="fullscreen" class="second-button sheet-button" focusable="false" />
-                <ui:Button name="startOver" class="second-button sheet-button" focusable="false" />
-                <ui:Button name="close" text="Back" class="main-button" focusable="false" />
+        <ui:VisualElement name="settings" class="cover settings away">
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Label text="Volume" class="carved setting-name" picking-mode="Ignore" />
+                <ui:VisualElement name="volume" class="strokes" />
             </ui:VisualElement>
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Label text="Fullscreen" class="carved setting-name" picking-mode="Ignore" />
+                <ui:Button name="fullscreenOn" text="on" class="choice" focusable="false" />
+                <ui:Button name="fullscreenOff" text="off" class="choice" focusable="false" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Button name="startOver" text="Start over" class="ink-button start-over" focusable="false" />
+                <ui:Label name="startOverNote" class="spoken note" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rule" picking-mode="Ignore" />
+            <ui:Button name="close" text="Back" class="ink-button first back" focusable="false" />
         </ui:VisualElement>
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
     </ui:VisualElement>
