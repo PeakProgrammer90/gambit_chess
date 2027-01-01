@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using UnityEngine;
+
+namespace GambitDefense.Core
+{
+    /// <summary>
+    /// Progress and settings that are kept between sessions. They usually go where Unity keeps them, in <see cref="PlayerPrefs"/>.
+    /// If a folder called Progress lies next to a built game, they go into a text file in there instead.
+    /// </summary>
+    public static class SavedValues
+    {
+        private const string FolderName = "Progress";
+        private const string FileName = "progress.txt";
+        private const char Separator = '=';
+
+        private static readonly Dictionary<string, string> Values = new Dictionary<string, string>();
+        private static readonly string FilePath = FindFile();
+
+        static SavedValues()
+        {
+            if (FilePath != null)
+            {
+                Read();
+                Application.quitting += Save;
+            }
+        }
+
+        public static bool Has(string key) => FilePath == null ? PlayerPrefs.HasKey(key) : Values.ContainsKey(key);
+
+        public static int GetInt(string key, int fallback)
+        {
+            if (FilePath == null)
+            {
+                return PlayerPrefs.GetInt(key, fallback);
+            }
+
+            return Values.TryGetValue(key, out string text)
+                && int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : fallback;
+        }
+
+        public static float GetFloat(string key, float fallback)
+        {
+            if (FilePath == null)
+            {
+                return PlayerPrefs.GetFloat(key, fallback);
+            }
+
+            return Values.TryGetValue(key, out string text)
+                && float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ? value : fallback;
+        }
+
+        public static void SetInt(string key, int value)
+        {
+            if (FilePath == null)
+            {
+                PlayerPrefs.SetInt(key, value);
+                return;
+            }
+
+            Values[key] = value.ToString(CultureInfo.InvariantCulture);
+        }
+
+        public static void SetFloat(string key, float value)
+        {
+            if (FilePath == null)
+            {
+                PlayerPrefs.SetFloat(key, value);
+                return;
+            }
+
+            Values[key] = value.ToString("R", CultureInfo.InvariantCulture);
+        }
+
+        public static void Delete(string key)
+        {
+            if (FilePath == null)
+            {
+                PlayerPrefs.DeleteKey(key);
+                return;
+            }
+
+            Values.Remove(key);
+        }
+
+        /// <summary>Writes everything down now. Without this it happens when the game is closed.</summary>
+        public static void Save()
+        {
+            if (FilePath == null)
+            {
+                PlayerPrefs.Save();
+                return;
+            }
+
+            try
+            {
+                var lines = new List<string>();
+
+                foreach (KeyValuePair<string, string> pair in Values)
+                {
+                    lines.Add(pair.Key + Separator + pair.Value);
+                }
+
+                // The old file stays whole if the game is stopped while it writes.
+                string draft = FilePath + ".new";
+                File.WriteAllLines(draft, lines);
+
+                if (File.Exists(FilePath))
+                {
+                    File.Replace(draft, FilePath, null);
+                }
+                else
+                {
+                    File.Move(draft, FilePath);
+                }
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"The progress could not be written to {FilePath}: {exception.Message}");
+            }
+        }
+
+        private static void Read()
+        {
+            try
+            {
+                if (!File.Exists(FilePath))
+                {
+                    return;
+                }
+
+                foreach (string line in File.ReadAllLines(FilePath))
+                {
+                    int end = line.IndexOf(Separator);
+
+                    if (end > 0)
+                    {
+                        Values[line.Substring(0, end)] = line.Substring(end + 1);
+                    }
+                }
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"The progress could not be read from {FilePath}: {exception.Message}");
+            }
+        }
+
+        /// <returns>The file next to the built game, or null if there is no folder for it.</returns>
+        private static string FindFile()
+        {
+            if (Application.isEditor)
+            {
+                return null;
+            }
+
+            // On a Mac the data lies inside the app, in Contents. Elsewhere it is a folder beside the game.
+            string beside = Application.platform == RuntimePlatform.OSXPlayer ? "../.." : "..";
+            string folder = Path.GetFullPath(Path.Combine(Application.dataPath, beside, FolderName));
+            return Directory.Exists(folder) ? Path.Combine(folder, FileName) : null;
+        }
+    }
+}

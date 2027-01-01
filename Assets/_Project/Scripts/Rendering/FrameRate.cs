@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GambitDefense.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -30,7 +31,7 @@ namespace GambitDefense.Rendering
             set
             {
                 limit = value;
-                PlayerPrefs.SetInt(LimitKey, value);
+                SavedValues.SetInt(LimitKey, value);
                 Apply();
             }
         }
@@ -49,7 +50,7 @@ namespace GambitDefense.Rendering
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Start()
         {
-            limit = PlayerPrefs.GetInt(LimitKey, MatchScreen);
+            limit = SavedValues.GetInt(LimitKey, MatchScreen);
             isFree = false;
             nextLook = 0f;
             Apply();

@@ -1,3 +1,4 @@
+using GambitDefense.Core;
 using UnityEngine;
 
 namespace GambitDefense.Common
@@ -8,12 +9,12 @@ namespace GambitDefense.Common
         private const string BeatenKey = "GambitDefense.BeatenTables";
 
         /// <summary>How many tables have been beaten. The table with this index is the next open one.</summary>
-        public static int BeatenTables => PlayerPrefs.GetInt(BeatenKey, 0);
+        public static int BeatenTables => SavedValues.GetInt(BeatenKey, 0);
 
         public static void Reset()
         {
-            PlayerPrefs.DeleteKey(BeatenKey);
-            PlayerPrefs.Save();
+            SavedValues.Delete(BeatenKey);
+            SavedValues.Save();
         }
 
         public static void RecordWin(int tableIndex)
@@ -23,8 +24,8 @@ namespace GambitDefense.Common
                 return;
             }
 
-            PlayerPrefs.SetInt(BeatenKey, tableIndex + 1);
-            PlayerPrefs.Save();
+            SavedValues.SetInt(BeatenKey, tableIndex + 1);
+            SavedValues.Save();
         }
     }
 }

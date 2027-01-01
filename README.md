@@ -66,6 +66,10 @@ My project/
 2. Menü **Gambit Defense → Build Chess Prefabs** ausführen. Das erzeugt Figuren-Prefabs, Brett und Materialien.
 3. Szene `Assets/Scenes/Match` öffnen und das `ChessBoard`-Prefab hineinziehen.
 
+## Fertiges Spiel testen (macOS)
+
+`./play.sh` baut das Spiel und startet es mit Apples Leistungsanzeige. Unity darf dabei offen sein, im Build landet nur, was gespeichert ist. Spielstand und Einstellungen liegen in `Builds/Progress`. Löschen von `Builds` entfernt alles.
+
 ## Assets und Lizenzen
 
 Alle Modelle, Texturen und Bilder sind **selbst erstellt**. Die Musik fehlt noch.

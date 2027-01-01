@@ -1,3 +1,4 @@
+using GambitDefense.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -27,7 +28,7 @@ namespace GambitDefense.Rendering
             {
                 Try(value);
                 IsChosen = true;
-                PlayerPrefs.SetFloat(DetailKey, share);
+                SavedValues.SetFloat(DetailKey, share);
             }
         }
 
@@ -51,8 +52,8 @@ namespace GambitDefense.Rendering
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Start()
         {
-            share = PlayerPrefs.GetFloat(DetailKey, 1f);
-            IsChosen = PlayerPrefs.HasKey(DetailKey);
+            share = SavedValues.GetFloat(DetailKey, 1f);
+            IsChosen = SavedValues.Has(DetailKey);
             RenderPipelineManager.beginCameraRendering -= OnCamera;
             RenderPipelineManager.beginCameraRendering += OnCamera;
             Application.quitting -= Stop;

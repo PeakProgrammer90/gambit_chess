@@ -1,3 +1,4 @@
+using GambitDefense.Core;
 using UnityEngine;
 
 namespace GambitDefense.Common
@@ -11,10 +12,10 @@ namespace GambitDefense.Common
         /// <summary>From 0 for silent to 1 for full.</summary>
         public static float Level
         {
-            get => PlayerPrefs.GetFloat(VolumeKey, DefaultLevel);
+            get => SavedValues.GetFloat(VolumeKey, DefaultLevel);
             set
             {
-                PlayerPrefs.SetFloat(VolumeKey, Mathf.Clamp01(value));
+                SavedValues.SetFloat(VolumeKey, Mathf.Clamp01(value));
                 Apply();
             }
         }
