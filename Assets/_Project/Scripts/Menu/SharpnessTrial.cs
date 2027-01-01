@@ -13,10 +13,10 @@ namespace YourMoveStranger.Menu
     /// </summary>
     public sealed class SharpnessTrial : MonoBehaviour
     {
-        /// <summary>Right after loading everything is slower than usual.</summary>
+        /// <summary>Right after loading everything is slower than usual, and the computer still compiles the shaders.</summary>
         private const float Settling = 2f;
         private const float Timing = 2f;
-        /// <summary>Somebody may look at another window in between, which stops the game. That may not use up the time.</summary>
+        /// <summary>A shader may take seconds to compile, and somebody may look at another window, which stops the game. That may not use up the time.</summary>
         private const float LongestFrame = 0.25f;
         /// <summary>After a change, until the new pictures are on the screen.</summary>
         private const float Pause = 0.5f;
@@ -48,12 +48,11 @@ namespace YourMoveStranger.Menu
 
         private IEnumerator Start()
         {
-            while (!ShaderWarmUp.IsDone)
+            for (float settled = 0f; settled < Settling; settled += Mathf.Min(Time.unscaledDeltaTime, LongestFrame))
             {
                 yield return null;
             }
 
-            yield return new WaitForSecondsRealtime(Settling);
             // Otherwise every time would be that of the screen.
             FrameRate.IsFree = true;
             yield return new WaitForSecondsRealtime(Pause);

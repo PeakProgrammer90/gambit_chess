@@ -1,15 +1,12 @@
 #!/bin/bash
 # play.sh [demo] [--hud [fps|normal|full]]
-# play.sh shaders
 #
 # Without demo it builds the game the way players get it. With demo it builds a version for showing and testing:
 # every door is open, nothing is saved, and H lists extra keys.
 # --hud starts it with Apple's performance HUD: only the frame rate (fps), Apple's usual selection (normal),
 # or everything it can measure (full), which takes a little time in every frame itself. Without a level it is normal.
 # Both wait until the game is closed, and both run as fast as the finished game.
-# shaders plays through the whole game by itself, which takes about five minutes, and writes down which shaders it needs,
-# so that the game can prepare them at the start. Do this again after adding a shader, a material or an effect.
-# Everything else stays in the folder Builds next to this file. Works while the project is open in Unity.
+# Everything stays in the folder Builds next to this file. Works while the project is open in Unity.
 set -euo pipefail
 
 project=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -24,18 +21,15 @@ unity="/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity"
 
 show_usage() {
     echo "Use: play.sh [demo] [--hud [fps|normal|full]]"
-    echo "     play.sh shaders"
     exit 1
 }
 
 demo=0
-record=0
 hud=0
 level=normal
 while [ $# -gt 0 ]; do
     case "$1" in
         demo) demo=1 ;;
-        shaders) record=1 ;;
         --hud)
             hud=1
             case "${2:-}" in
@@ -58,9 +52,7 @@ case $level in
         timeline=1 ;;
 esac
 
-if [ $record = 1 ]; then
-    game="$builds/$name Shader Recorder.app"; id="test.your-move-stranger.shaders"; symbols='\n    Standalone: DEMO_BUILD'
-elif [ $demo = 1 ]; then
+if [ $demo = 1 ]; then
     game="$builds/$name Demo.app"; id="test.your-move-stranger.demo"; symbols='\n    Standalone: DEMO_BUILD'
 else
     game="$builds/$name.app"; id="test.your-move-stranger"; symbols="{}"
@@ -80,9 +72,7 @@ remove_leftovers() {
         rm -f "$HOME/Library/Preferences/$domain.plist"
     done
     rm -rf "$HOME/Library/Application Support/$company" "$HOME/Library/Application Support/$id"
-    if [ $record = 1 ]; then
-        rm -rf "$system_shaders"
-    elif [ -d "$system_shaders" ]; then
+    if [ -d "$system_shaders" ]; then
         rm -rf "$shaders"
         mv "$system_shaders" "$shaders"
     fi
@@ -111,33 +101,13 @@ sed -i '' -e "s/^  companyName: .*/  companyName: $company/" \
     -e "s/^  scriptingDefineSymbols: {}/  scriptingDefineSymbols: $symbols/" \
     -e 's/^  submitAnalytics: .*/  submitAnalytics: 0/' "$copy/ProjectSettings/ProjectSettings.asset"
 
-build=(-quit -buildOSXUniversalPlayer "$game")
-if [ $record = 1 ]; then
-    build=(-executeMethod YourMoveStranger.Editor.ShaderRecordingBuild.Run -recorder "$game")
-fi
-
 start=$SECONDS
-if ! "$unity" -batchmode -projectPath "$copy" "${build[@]}" -logFile "$log"; then
+if ! "$unity" -batchmode -quit -projectPath "$copy" -buildOSXUniversalPlayer "$game" -logFile "$log"; then
     grep -E "error CS|^Error|BuildFailedException" "$log" | sort -u | head -20 || true
     echo "The build failed. The whole log is in $log"
     exit 1
 fi
 echo "Built in $((SECONDS - start)) seconds."
-
-if [ $record = 1 ]; then
-    recording="$builds/Mac.graphicsstate"
-    rm -f "$recording"
-    echo "The game now plays by itself and closes when it is done. That takes about five minutes."
-    open -W "$game" --args -record-shaders "$recording" -logFile "$builds/game.log"
-    if [ ! -f "$recording" ]; then
-        echo "Nothing was recorded. The whole log is in $builds/game.log"
-        exit 1
-    fi
-    grep "^Recorded" "$builds/game.log" || true
-    mv "$recording" "$project/Assets/_Project/Resources/Shaders/Mac.graphicsstate"
-    exit 0
-fi
-
 if [ $demo = 1 ]; then
     echo "Nothing is saved. Press H in the game for the extra keys."
 else

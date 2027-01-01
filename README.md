@@ -88,8 +88,6 @@ Beide starten mit `--hud` zusätzlich Apples Leistungsanzeige, zum Beispiel `./p
 | `normal` | Dazu Auflösung, Speicher und Zeit pro Bild. Gilt auch ohne Angabe |
 | `full` | Alles, was Apple messen kann. Das kostet selbst etwas Leistung |
 
-`./play.sh shaders` lässt das Spiel etwa fünf Minuten lang von allein durch alle Räume und Matches laufen und schreibt in `Assets/_Project/Resources/Shaders` auf, welche Shader es braucht. Das fertige Spiel bereitet sie dann beim Start vor, statt mitten im Spiel zu stocken. Nötig ist das nach neuen Shadern, Materialien oder Effekten. Die Aufnahme gilt nur für macOS, Windows braucht eine eigene.
-
 ## Assets und Lizenzen
 
 Alle Modelle, Texturen und Bilder sind **selbst erstellt**. Die Musik fehlt noch.

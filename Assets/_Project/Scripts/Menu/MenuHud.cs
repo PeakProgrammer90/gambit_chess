@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using YourMoveStranger.Common;
 using YourMoveStranger.Rendering;
 using UnityEngine;
@@ -9,7 +8,7 @@ namespace YourMoveStranger.Menu
 {
     /// <summary>
     /// The title on the landscape. For the settings, darkness comes in from the left instead.
-    /// While the computer compiles shaders or is measured, the landscape would stutter. So it stays behind black, and only a notice is shown.
+    /// While the computer is measured on the first start, the landscape would stutter. So it stays behind black until the player has closed the notice.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MenuHud : MonoBehaviour
@@ -17,14 +16,6 @@ namespace YourMoveStranger.Menu
         private const string Behind = "behind";
         private const string Quiet = "quiet";
         private const float FirstFade = 0.9f;
-        /// <summary>Usually the shaders are ready when the title is. Only if they take longer than this, the player is told about it.</summary>
-        private const float Patience = 0.5f;
-        /// <summary>Nobody could read a notice that is gone sooner.</summary>
-        private const float ShortestNotice = 2f;
-        /// <summary>How long the result stays if the player does not go on.</summary>
-        private const float ResultTime = 10f;
-        /// <summary>The first frames are slow, and the game may have been in the background. Both count as one short step.</summary>
-        private const float LongestStep = 0.1f;
         /// <summary>Above this the exact number of pictures in a second does not matter to anybody.</summary>
         private const float PlentyOfFrames = 200f;
 
@@ -61,7 +52,7 @@ namespace YourMoveStranger.Menu
             noticeText = root.Q<Label>("noticeText");
             noticeClose = root.Q<Button>("noticeClose");
             noticeClose.clicked += CloseNotice;
-            StartCoroutine(Open());
+            Open();
         }
 
         public void ShowSettings()
@@ -85,43 +76,20 @@ namespace YourMoveStranger.Menu
             pages.Show(null);
         }
 
-        private IEnumerator Open()
+        private void Open()
         {
+            if (!SharpnessTrial.IsNeeded)
+            {
+                Reveal();
+                return;
+            }
+
             isHeld = true;
-
-            if (SharpnessTrial.IsNeeded)
-            {
-                ShowNotice("On the first start, the game compiles its shaders and checks how fast this computer is. It takes a few seconds.");
-                gameObject.AddComponent<SharpnessTrial>().Finished += ShowResult;
-                yield break;
-            }
-
-            for (float waited = 0f; !ShaderWarmUp.IsDone && waited < Patience; waited += Step)
-            {
-                yield return null;
-            }
-
-            if (!ShaderWarmUp.IsDone)
-            {
-                ShowNotice("The game is compiling its shaders. It takes a few seconds.");
-
-                for (float shown = 0f; !ShaderWarmUp.IsDone || shown < ShortestNotice; shown += Step)
-                {
-                    yield return null;
-                }
-            }
-
-            Reveal();
-        }
-
-        private static float Step => Mathf.Min(Time.unscaledDeltaTime, LongestStep);
-
-        private void ShowNotice(string text)
-        {
             noticeTitle.text = "One moment";
-            noticeText.text = text;
+            noticeText.text = "On the first start, the game checks how fast this computer is. It takes a few seconds.";
             noticeClose.visible = false;
             notice.RemoveFromClassList(Quiet);
+            gameObject.AddComponent<SharpnessTrial>().Finished += ShowResult;
         }
 
         /// <summary>The landscape has been moving behind the black all the time, so nothing jumps when it appears.</summary>
@@ -146,17 +114,6 @@ namespace YourMoveStranger.Menu
             noticeText.text = result + "\n\nYou can change Sharpness and Frame rate in the settings.";
             noticeClose.visible = true;
             hasResult = true;
-            StartCoroutine(CloseLater());
-        }
-
-        private IEnumerator CloseLater()
-        {
-            for (float shown = 0f; hasResult && shown < ResultTime; shown += Step)
-            {
-                yield return null;
-            }
-
-            CloseNotice();
         }
 
         private static string InWords(float frames) => frames > PlentyOfFrames ? $"more than {PlentyOfFrames:0}" : $"about {Mathf.Max(1, Mathf.RoundToInt(frames / 5f)) * 5}";
