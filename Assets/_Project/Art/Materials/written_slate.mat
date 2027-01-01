@@ -35,7 +35,7 @@ Material:
     - _CutSize: 11
     - _Cuts: 0.2
     - _Fine: 0
-    - _Glow: 0.35
+    - _Glow: 0.5
     - _Halo: 0
     - _Ink: 2
     - _Parts: 0

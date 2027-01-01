@@ -10,11 +10,9 @@
             <ui:VisualElement class="rule chalk-rule" />
             <ui:VisualElement name="army" class="army" />
             <ui:Label name="health" class="spoken health" />
-            <ui:VisualElement class="cover worn" />
         </ui:VisualElement>
         <ui:VisualElement class="box slate material-box">
             <ui:Label name="material" class="carved material" />
-            <ui:VisualElement class="cover worn" />
         </ui:VisualElement>
         <ui:VisualElement name="tag" class="box paper tag-box">
             <ui:Label name="tagName" class="carved tag-name" />

@@ -14,7 +14,7 @@ from shapes import group
 
 IRON, SLATE, CHALKED, PENNED = "ink_iron", "ink_slate", "written_slate", "written_paper"
 SHEET = 2048
-WRITING = {"wave": (0, 0, 1060, 940), "material": (1080, 0, 700, 340), "tag": (0, 960, 1000, 760), **{f"price{i}": (1080, 360 + i * 270, 300, 258) for i in range(5)}}
+WRITING = {"wave": (0, 0, 1060, 940), "material": (1080, 0, 700, 340), "tag": (0, 960, 960, 1080), **{f"price{i}": (1080, 360 + i * 270, 300, 258) for i in range(5)}}
 SLOTS, SLOT, BOX_WIDTH = 5, 2.36, 2.65
 
 TABLE = []
@@ -153,9 +153,9 @@ def paper_tag():
     """Its origin is the hole for the string."""
     root = group("PaperTag")
     s = Carving(.45)
-    w, d = 4.1, 3.12
+    w, d = 4.05, 4.55
     left, far = -.28, .34
-    curl = lambda u, v: .03 + .22 * max(0, u + .6 * (1 - v) - 1.02) ** 1.5 + .012 * math.sin(u * 7 + v * 4)
+    curl = lambda u, v: .03 + .12 * max(0, u + .6 * (1 - v) - 1.1) ** 1.5 + .012 * math.sin(u * 7 + v * 4)
     written(s, "tag", [(left, far - d, 0), (left + w, far - d + .05, 0), (left + w - .06, far, 0), (left + .03, far - .03, 0)], PENNED, 12, curl)
     s.lathe([(.03, .10), (.055, .10), (.058, .05)], BLACK, seg=9)
     tag = done(s, "PaperTag_Mesh", root, .018)

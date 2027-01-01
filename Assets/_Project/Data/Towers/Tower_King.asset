@@ -19,8 +19,8 @@ MonoBehaviour:
   scale: 2.1
   turn: 0
   leapHeight: 0.6
-  description: Hits the 8 squares around him. Three times a match he takes an enemy
-    that reached him, and stays on its square until the wave ends.
+  description: Hits the 8 squares around him. If an enemy reaches him, he
+    takes it and stays on its square for the wave.
   cost: 0
   attackMode: 0
   damage: 20

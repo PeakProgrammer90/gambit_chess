@@ -107,12 +107,6 @@ def danger(x, y, width=960, height=540):
     return BONE if d < 7 or cuts(x, y, 1 - d / 62, 8, -.5) else None
 
 
-def worn(x, y):
-    """Specks of the slate that show through the chalk."""
-    rough = noise(x / 2.1, y / 2.1, 70) * .55 + noise(x / 9, y / 9, 71) * .45
-    return (255, 255, 255, step(.5, .74, rough) * .8)
-
-
 def mirror(x, y, width=300, height=402):
     """An oval frame on a cord. Its middle is empty, the opponent looks out of it."""
     u, v = x - 150, y - 218
@@ -212,7 +206,7 @@ def chalk(kind, width=132, height=200):
 
 
 PICTURES = {"slab": ((240, 96), slab), "tally": ((26, 54), tally), "rule": ((620, 12), rule), "shade": ((1060, 1080), shade, 2), "smoke": ((420, 220), smoke, 1),
-            "danger": ((960, 540), danger, 2), "worn": ((512, 512), worn, 1), "mirror": ((300, 402), mirror), "iron": ((120, 100), iron),
+            "danger": ((960, 540), danger, 2), "mirror": ((300, 402), mirror), "iron": ((120, 100), iron),
             "iron_broken": ((120, 100), lambda x, y: iron(x, y, True)), **{f"chalk_{kind}": ((132, 200), chalk(kind), 2) for kind in (*TURNED, "knight")}}
 
 if __name__ == "__main__":

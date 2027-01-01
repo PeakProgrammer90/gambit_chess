@@ -1,16 +1,15 @@
 /* One sheet of 2048 x 2048 with all the writing on the table. The boxes have to match WRITING in BlenderModels/table_things.py. */
 .sheet { width: 2048px; height: 2048px; flex-shrink: 0; -unity-font-definition: url("Fonts/IMFellDWPica-Regular.ttf"); -unity-font: url("Fonts/IMFellDWPica-Regular.ttf"); }
 .box { position: absolute; overflow: hidden; }
-.slate { background-color: rgb(34, 32, 34); color: rgb(226, 220, 205); }
-.paper { background-color: rgb(214, 199, 168); color: rgb(26, 20, 17); }
-.worn { background-image: url("Pictures/worn.png"); background-repeat: repeat; background-size: 512px 512px; -unity-background-image-tint-color: rgb(34, 32, 34); }
+.slate { background-color: rgb(20, 19, 20); color: rgb(246, 241, 228); }
+.paper { background-color: rgb(233, 220, 191); color: rgb(12, 9, 8); }
 
 .wave-box { left: 0; top: 0; width: 1060px; height: 940px; padding: 6px 44px 20px 44px; }
 .wave-head { flex-direction: row; justify-content: space-between; align-items: flex-end; height: 176px; flex-shrink: 0; }
 .wave { font-size: 150px; }
-.wave-count { font-size: 74px; margin-bottom: 14px; }
-.chalk-rule { width: 100%; height: 22px; flex-shrink: 0; -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: rgb(226, 220, 205); }
-.health { font-size: 74px; height: 84px; flex-shrink: 0; color: rgb(244, 112, 88); }
+.wave-count { font-size: 108px; margin-bottom: 2px; -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(246, 241, 228); }
+.chalk-rule { width: 100%; height: 22px; flex-shrink: 0; -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: rgb(246, 241, 228); }
+.health { font-size: 112px; height: 124px; flex-shrink: 0; color: rgb(255, 146, 120); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(255, 146, 120); }
 
 .army { flex-grow: 1; flex-shrink: 1; padding-top: 10px; }
 .army-row { flex-direction: row; align-items: center; flex-grow: 1; flex-shrink: 1; flex-basis: 0; max-height: 196px; }
@@ -18,12 +17,12 @@
 .piece-place { flex-basis: 108px; flex-grow: 0; flex-shrink: 1; min-width: 0; height: 100%; }
 .piece { position: absolute; left: 0; top: 0; bottom: 0; width: 112px; -unity-background-scale-mode: scale-to-fit; }
 .army-count { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 116px; padding: 0; margin: 0; }
-.crowded .army-count { font-size: 84px; }
-.boss { color: rgb(226, 118, 98); }
+.crowded .army-count { font-size: 108px; }
+.boss { color: rgb(255, 146, 120); }
 .boss .pieces { flex-grow: 0; flex-basis: auto; margin-right: 30px; }
 .boss .piece-place { width: 112px; }
-.boss .piece { -unity-background-image-tint-color: rgb(226, 118, 98); }
-.boss .army-count { font-size: 92px; }
+.boss .piece { -unity-background-image-tint-color: rgb(255, 146, 120); }
+.boss .army-count { font-size: 98px; }
 .chalk-pawn { background-image: url("Pictures/chalk_pawn.png"); }
 .chalk-knight { background-image: url("Pictures/chalk_knight.png"); }
 .chalk-bishop { background-image: url("Pictures/chalk_bishop.png"); }
@@ -35,11 +34,10 @@
 .material { font-size: 290px; }
 .price { left: 1080px; width: 300px; height: 258px; font-size: 230px; color: rgb(40, 22, 18); -unity-text-align: middle-center; }
 
-.tag-box { left: 0; top: 960px; width: 1000px; height: 760px; padding: 14px 50px 30px 60px; }
-.tag-name { font-size: 150px; margin-left: 96px; }
-.tag-name.long { font-size: 112px; margin-top: 20px; }
-.tag-name.longest { font-size: 88px; margin-top: 34px; }
-.tag-text { font-size: 88px; padding: 0; margin: 6px 0 0 0; white-space: normal; flex-grow: 1; }
-.tag-text.long { font-size: 70px; }
-.tag-foot { font-size: 66px; color: rgb(122, 40, 32); }
-.enemy .tag-name { color: rgb(122, 40, 32); }
+.tag-box { left: 0; top: 960px; width: 960px; height: 1080px; padding: 8px 30px 24px 56px; }
+.tag-name { font-size: 158px; margin-left: 84px; white-space: nowrap; }
+.tag-name.long { font-size: 126px; margin-top: 18px; }
+.tag-name.longest { font-size: 92px; margin-top: 40px; margin-bottom: 14px; }
+.tag-text { font-size: 110px; padding: 0; margin: 2px 0 0 0; white-space: normal; flex-grow: 1; -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(12, 9, 8); }
+.tag-foot { font-size: 96px; color: rgb(118, 26, 18); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(118, 26, 18); }
+.enemy .tag-name { color: rgb(118, 26, 18); }
