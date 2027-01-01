@@ -20,6 +20,13 @@
                 <ui:Button name="fullscreenOff" text="off" class="choice" focusable="false" />
             </ui:VisualElement>
             <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Label text="Sharpness" class="carved setting-name" picking-mode="Ignore" />
+                <ui:VisualElement picking-mode="Ignore">
+                    <ui:VisualElement name="sharpness" class="row" picking-mode="Ignore" />
+                    <ui:Label name="sharpnessNote" class="spoken note sharpness-note" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
                 <ui:Button name="startOver" text="Start over" class="ink-button start-over" focusable="false" />
                 <ui:Label name="startOverNote" class="spoken note" picking-mode="Ignore" />
             </ui:VisualElement>

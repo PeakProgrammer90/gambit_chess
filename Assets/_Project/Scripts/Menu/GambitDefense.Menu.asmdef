@@ -4,6 +4,7 @@
     "references": [
         "GambitDefense.Core",
         "GambitDefense.Common",
+        "GambitDefense.Rendering",
         "Unity.InputSystem"
     ],
     "autoReferenced": true

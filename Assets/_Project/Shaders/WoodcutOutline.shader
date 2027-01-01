@@ -124,7 +124,7 @@ Shader "Gambit Defense/Woodcut Outline"
 
             float4 Frag(Varyings input) : SV_Target
             {
-                float2 screen = _ScreenParams.xy;
+                float2 screen = _ScaledScreenParams.xy;
                 float2 spot = input.texcoord * screen / (screen.y / 1080.0);
                 float2 slip = float2(Noise(spot / 31.0) + 0.4 * Noise(spot / 9.0), Noise(spot / 31.0 + 57.0) + 0.4 * Noise(spot / 9.0 + 23.0)) - 0.7;
                 float grain = Noise(spot / 1.7) * 0.6 + Noise(spot / 60.0) * 0.4 - 0.5;

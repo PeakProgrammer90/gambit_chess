@@ -47,7 +47,7 @@ float Noise(float2 p)
 float Cuts(float2 along, float2 stretch, float dark, float pixels)
 {
     float pixel = max(length(stretch), 1e-5);
-    float level = log2(pixel * pixels * _ScreenParams.y / 1080.0);
+    float level = log2(pixel * pixels * _ScaledScreenParams.y / 1080.0);
     float blend = frac(level);
     float gap = exp2(floor(level));
 
