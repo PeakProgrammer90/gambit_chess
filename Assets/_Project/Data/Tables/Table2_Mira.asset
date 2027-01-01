@@ -73,7 +73,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 33cda1647e65e479a9cfcc4aa31357bc, type: 2}
   waves:
   - infoText: Mira loves knights. Place yours where they can stomp.
-    toughness: 1.3
+    toughness: 1.05
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 5
@@ -86,7 +86,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 1.6
+    toughness: 1.3
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 8
@@ -99,7 +99,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
-    toughness: 2.1
+    toughness: 1.7
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 5
@@ -107,7 +107,7 @@ MonoBehaviour:
       spawnInterval: 2.5
       columns: 
   - infoText: 
-    toughness: 2.7
+    toughness: 2.35
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
@@ -120,7 +120,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: Bishops are new here. Each one stays on its own colour.
-    toughness: 3.4
+    toughness: 2.95
     groups:
     - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
       count: 1
@@ -133,7 +133,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 4.1
+    toughness: 3.55
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 6
@@ -146,7 +146,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 4.8
+    toughness: 4.2
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
@@ -154,7 +154,7 @@ MonoBehaviour:
       spawnInterval: 2
       columns: 
   - infoText: From now on, a pawn that reaches row 4 becomes a queen.
-    toughness: 5
+    toughness: 4.35
     groups:
     - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
       count: 10
@@ -162,7 +162,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 5.4
+    toughness: 4.7
     groups:
     - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
       count: 4
@@ -180,7 +180,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 5.6
+    toughness: 4.85
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 10
@@ -188,7 +188,7 @@ MonoBehaviour:
       spawnInterval: 2
       columns: 
   - infoText: 
-    toughness: 6
+    toughness: 5.2
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 6
