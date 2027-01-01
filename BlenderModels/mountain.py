@@ -2,6 +2,7 @@
 
 The camera looks along +Y. The doorstep of the cabin is the origin, and everything is built where it stands.
 """
+import functools
 import math
 import os
 import random
@@ -20,6 +21,8 @@ TOP = 4.0  # how far the summit is level around the middle of the cabin
 MIDDLE = Vector((0, 2.3))
 PATH = 1.45  # how wide the level ground on each side of the steps is
 SHOULDER = 3.6  # and how far from there to the steep rock
+WIDE, LONG, FRONT = 5.2, 4.2, .15  # the walls of the cabin, and how far behind the doorstep they begin
+YARD = 1.0  # how far the level ground goes on around the walls
 
 
 def made(build):
@@ -44,8 +47,19 @@ def wild(x, y):
     return out + min(1, fall / 4) * (2.3 * noise.noise((x * .16, y * .16, 4)) * (1 - .7 * path) + .75 * (1 - .8 * path) * noise.noise((x * .6, y * .6, 9))) + .05 * noise.noise((x, y, 2))
 
 
+def around_cabin(x, y):
+    """How far a point lies outside the walls of the cabin. 0 under the cabin itself."""
+    return math.hypot(max(0, abs(x) - WIDE / 2), max(0, FRONT - y, y - FRONT - LONG))
+
+
 def ground(x, y):
-    """Height of the snow. The path lies on a broad back of the mountain, so there is ground next to the steps."""
+    """Height of the snow, which lies level around the cabin, so that it stands on the ground with all its walls."""
+    away = min(1, max(0, (around_cabin(x, y) - YARD) / 1.6))
+    return slope(x, y) * away * away * (3 - 2 * away)
+
+
+def slope(x, y):
+    """Height of the snow without the cabin. The path lies on a broad back of the mountain, so there is ground next to the steps."""
     if y > MIDDLE.y:
         return wild(x, y)
     edge = PATH + 1.5 * noise.noise((y * .45, 3.3 if x > 0 else 8.3, 1.5))
@@ -65,6 +79,28 @@ def lie_open(mesh):
             face.normal_flip()
     b.to_mesh(mesh)
     b.free()
+
+
+@functools.cache
+def landscape():
+    """What the finished mountain looks like, for everything that has to stand on it."""
+    mesh = bpy.data.objects["Mountain_Mesh"].data
+    return BVHTree.FromPolygons([v.co for v in mesh.vertices], [p.vertices for p in mesh.polygons])
+
+
+def surface(x, y):
+    """Height of the finished mountain. Between its corners it can be far from ground()."""
+    return landscape().ray_cast(Vector((x, y, 50)), Vector((0, 0, -1)))[0].z
+
+
+def heap(s, x, y, wide, deep, high):
+    """Snow that somebody or the wind has piled up. Its edge lies in the ground on all sides, however steep that is."""
+    seg, rings = 16, ((1, 0), (.8, .30), (.5, .74), (.2, .97))
+    spots = [(x + math.cos(math.tau * i / seg) * wide * r, y + math.sin(math.tau * i / seg) * deep * r, h) for r, h in rings for i in range(seg)]
+    verts = [Vector((a, b, surface(a, b) + (high * h if h else -.08))) for a, b, h in spots] + [Vector((x, y, surface(x, y) + high))]
+    faces = [(k * seg + i, k * seg + (i + 1) % seg, (k + 1) * seg + (i + 1) % seg, (k + 1) * seg + i) for k in range(len(rings) - 1) for i in range(seg)]
+    top = (len(rings) - 1) * seg
+    s.add(verts, faces + [(top + i, top + (i + 1) % seg, len(verts) - 1) for i in range(seg)], SNOW)
 
 
 @made
@@ -98,15 +134,13 @@ def mountain(root, rnd):
         s.add([points[i] for i in used], [tuple(index[i] for i in f) for f in faces], ink)
     lie_open(s.finish("Mountain_Mesh", parent=root).data)
     # Steps up to the door. Each one lies in the snow with its whole length.
-    snow_cover = BVHTree.FromPolygons(points, middle + snow + rock)
-    height = lambda x, y: snow_cover.ray_cast(Vector((x, y, 50)), Vector((0, 0, -1)))[0].z
     s = Carving(.1)
     for i in range(13):
         y = -3.0 - i * .95
         x = .35 * math.sin(i * .55)
         long = 1.25 - .02 * i
-        left, right = (height(x + side * long / 2, y) for side in (-1, 1))
-        top, deep = max(left, right, height(x, y)) + .07, .42
+        left, right = (surface(x + side * long / 2, y) for side in (-1, 1))
+        top, deep = max(left, right, surface(x, y)) + .07, .42
         lean = math.degrees(math.atan2(right - left, long)) * .5
         s.block((x, y, top - deep / 2), (long, .34, deep), SHADE if i % 3 else PLANK, (rnd.uniform(-2, 2), -lean, rnd.uniform(-8, 8)))
     s.finish("Mountain_Steps", parent=root)
@@ -116,8 +150,8 @@ def mountain(root, rnd):
 def cabin_outside(root, rnd):
     """Small from outside. It has four rooms and a cellar."""
     s = Carving(.1)
-    w, d, h = 5.2, 4.2, 2.55
-    front = .15
+    w, d, h = WIDE, LONG, 2.55
+    front = FRONT
     s.block((0, front + d / 2, h / 2), (w - .1, d - .1, h), BLACK)
     s.slab([(-w / 2 + .1, h - .1), (w / 2 - .1, h - .1), (0, h + 1.52)], d - .2, BLACK, (0, front + d / 2, 0))
     x = -w / 2
@@ -164,6 +198,12 @@ def cabin_outside(root, rnd):
     for i in range(3):
         for k in range(5 - i):
             s.rod([(-2.35 + k * .17 + i * .085, -.28, .10 + i * .15, .08), (-2.35 + k * .17 + i * .085, .08, .10 + i * .15, .08)], WOOD if (i + k) % 3 else SHADE, 7)
+    # The walls stand on beams that lie half in the ground, and the wind has blown snow against them.
+    for side in (-1, 1):
+        s.block((side * w / 2, front + d / 2, -.08), (.2, d + .3, .36), SHADE)
+        s.block((0, front + (d if side > 0 else 0), -.09), (w + .3, .2, .34), SHADE)
+    for x, y, wide, deep, high in ((-2.75, 1.5, .45, 1.3, .30), (-2.7, 3.4, .5, 1.1, .36), (2.75, 1.2, .42, 1.2, .26), (2.75, 3.2, .5, 1.3, .38), (1.75, .0, .8, .34, .22), (-1.3, .0, .5, .28, .14), (-1.2, 4.45, 1.4, .4, .3), (1.3, 4.45, 1.3, .45, .34)):
+        heap(s, x, y, wide, deep, high)
     s.finish("CabinOutside_Mesh", parent=root, rough=.01, grain=2)
 
     # Three parts of their own for the game: the door, what one sees behind it, and somebody at the window.
@@ -192,7 +232,7 @@ def pines(root, rnd):
     s = Carving(.1)
     for x, y, size in ((-5.3, .6, .95), (-6.6, 3.6, 1.25), (4.9, 4.8, 1.15), (6.1, .3, .80), (-7.6, -2.4, 1.0), (7.4, -3.6, 1.1), (-10.5, 1.2, 1.3), (10.2, 1.8, 1.2), (-6.4, -8.4, 1.15),
                        (8.3, -8.8, 1.25), (-12.5, -5.5, 1.2), (12.8, -4.2, 1.3), (-1.6, 7.8, 1.1)):
-        at = Vector((x, y, ground(x, y)))
+        at = Vector((x, y, surface(x, y)))
         place = lambda v: at + Vector(v) * size
         s.rod([(*place((0, 0, -.9)), .16 * size), (*place((.03, 0, 1.2)), .12 * size)], SHADE, 7, round_it=False)
         for i in range(6):
@@ -313,12 +353,14 @@ def paint_word(texture, text, width, height):
 def signpost(root, rnd):
     """Two boards on a crooked post next to the path. Each board is a part of its own."""
     x, y = -3.7, -2.7
-    size, at = 1.35, (x, y, ground(x, y))
+    size, at = 1.35, (x, y, surface(x, y))
     s = Carving(.1)
     s.rod([(0, 0, -.8, .075), (.02, 0, 1.0, .065), (-.03, 0, 2.02, .055)], SHADE, 8)
     s.ball((-.03, 0, 2.08), (.14, .13, .07), SNOW, seg=10)
-    s.ball((0, -.05, .02), (.42, .36, .14), SNOW, seg=12)
     s.finish("Signpost_Post", parent=root, scale=size, shift=at, rough=.01)
+    s = Carving(.1)
+    heap(s, x, y - .05, .62, .55, .20)
+    s.finish("Signpost_Snow", parent=root, rough=.01)
     for name, z, long, lean in (("Settings", 1.62, 1.50, -2.5), ("Quit", 1.16, 1.02, 2.0)):
         b = Carving(.6)
         x = .22
