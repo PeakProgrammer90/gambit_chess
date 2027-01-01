@@ -17,7 +17,6 @@ namespace GambitDefense.Match
         private const int RoomyRows = 4;
         private const int LongName = 14;
         private const int LongestName = 18;
-        private const int LongText = 75;
 
         private VisualElement root;
         private Label wave;
@@ -62,10 +61,9 @@ namespace GambitDefense.Match
         /// <summary>Draws the enemies of the next or current wave, one line for each kind.</summary>
         public void ShowWave(MatchSimulation match)
         {
-            float toughness = match.Table.waves[match.WaveIndex].toughness;
             wave.text = $"Wave {match.WaveIndex + 1}";
             waveCount.text = $"of {match.Table.waves.Count}";
-            health.text = toughness < 1.01f ? string.Empty : $"Health +{Mathf.RoundToInt((toughness - 1f) * 100f)}%";
+            health.text = match.ExtraHealth > 0 ? $"Health +{match.ExtraHealth}%" : string.Empty;
             army.Clear();
 
             foreach (IGrouping<EnemyData, PlannedSpawn> group in match.Spawns.GroupBy(spawn => spawn.Enemy))
@@ -83,7 +81,6 @@ namespace GambitDefense.Match
             tagFoot.text = foot;
             tagName.EnableInClassList("long", title.Length > LongName);
             tagName.EnableInClassList("longest", title.Length > LongestName);
-            tagText.EnableInClassList("long", text.Length > LongText);
             paper.EnableInClassList("enemy", isEnemy);
         }
 

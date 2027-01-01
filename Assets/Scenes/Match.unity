@@ -970,6 +970,8 @@ GameObject:
   m_Component:
   - component: {fileID: 464579580}
   - component: {fileID: 464579579}
+  - component: {fileID: 464579582}
+  - component: {fileID: 464579581}
   m_Layer: 0
   m_Name: Beaten Enemies
   m_TagString: Untagged
@@ -1006,6 +1008,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &464579581
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464579578}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9, y: 0.8, z: 13.6}
+  m_Center: {x: 0, y: 0.4, z: 6.4}
+--- !u!114 &464579582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464579578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  subject: 4
 --- !u!1001 &480895122
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1258,6 +1294,8 @@ GameObject:
   m_Component:
   - component: {fileID: 661334304}
   - component: {fileID: 661334303}
+  - component: {fileID: 661334306}
+  - component: {fileID: 661334305}
   m_Layer: 0
   m_Name: Lost Pieces
   m_TagString: Untagged
@@ -1294,6 +1332,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &661334305
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661334302}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9, y: 0.8, z: 13.6}
+  m_Center: {x: 0, y: 0.4, z: 6.4}
+--- !u!114 &661334306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661334302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  subject: 5
 --- !u!1001 &705239968
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1371,6 +1443,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7367c608686a4299936fa8c57ee61d7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 705239975}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7367c608686a4299936fa8c57ee61d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1479188300}
   m_SourcePrefab: {fileID: 100100000, guid: f7367c608686a4299936fa8c57ee61d7, type: 3}
 --- !u!4 &705239969 stripped
 Transform:
@@ -7447,6 +7522,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f7367c608686a4299936fa8c57ee61d7, type: 3}
   m_PrefabInstance: {fileID: 705239968}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1479188300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705239973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ef39aa85e55c49c196614f5d1dde2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.TableHint
+  subject: 3
 --- !u!1 &1584685396
 GameObject:
   m_ObjectHideFlags: 0
@@ -17879,7 +17967,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 116d7f171a8334b3aa68164a15ad7ee7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.OpponentSeat
-  boredLook: {x: 8, y: 3.4, z: -2.5}
+  boredLooks:
+  - {x: -66, y: -4}
+  - {x: -38, y: -26}
+  - {x: -24, y: 38}
+  - {x: 8, y: -36}
+  - {x: 14, y: 42}
+  - {x: 40, y: -14}
+  - {x: 68, y: 6}
+  lookSpread: 7
+  boredLookLength: {x: 0.9, y: 3.2}
+  boardLookLength: {x: 0.8, y: 2.4}
+  hopefulChance: 0.2
   portrait: {fileID: 1417892982}
   portraitDirection: {x: 0.09, y: 0.06, z: -1}
   portraitMargin: 1.3

@@ -507,6 +507,30 @@ namespace GambitDefense.Tests
         }
 
         [Test]
+        public void ExtraHealthTellsHowMuchTougherTheWaveIs()
+        {
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down)));
+            Assert.That(match.ExtraHealth, Is.Zero);
+
+            match.Table.waves[0].toughness = 1.35f;
+            Assert.That(match.ExtraHealth, Is.EqualTo(35));
+        }
+
+        [Test]
+        public void OnlyTheSquaresOfTheNextWaveAreMarked()
+        {
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down)));
+            Vector2Int start = new Vector2Int(match.Spawns[0].Column, match.Board.Rows - 1);
+
+            Assert.That(match.IsSpawnMarked(start));
+            Assert.That(match.IsSpawnMarked(start + Vector2Int.down), Is.False);
+            Assert.That(match.IsSpawnMarked(new Vector2Int((start.x + 1) % match.Board.Columns, start.y)), Is.False);
+
+            match.StartWave();
+            Assert.That(match.IsSpawnMarked(start), Is.False, "The marks are gone while the wave runs.");
+        }
+
+        [Test]
         public void OwnPiecesBlockAttackLinesButKnightsJump()
         {
             Board board = CreateMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down))).Board;

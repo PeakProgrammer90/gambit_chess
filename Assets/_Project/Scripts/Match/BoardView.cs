@@ -67,39 +67,17 @@ namespace GambitDefense.Match
 
         public Vector3 GetPosition(Vector2Int cell) => transform.TransformPoint(new Vector3(cell.x, 0f, cell.y));
 
-        /// <summary>
-        /// The square the player points at, or null. Pointing at a piece means the square it stands on,
-        /// unless the square behind it is one the player can use right now.
-        /// </summary>
-        public Vector2Int? GetCell(Ray ray, Board board, System.Predicate<Vector2Int> isUsable)
+        /// <summary>The square under the pointer, or null. A piece that stands in front of it makes no difference.</summary>
+        public Vector2Int? GetCell(Ray ray, Board board)
         {
-            bool onBoard = TryGetSquare(ray, board, out Vector2Int cell);
-
-            if (onBoard && isUsable(cell))
-            {
-                return cell;
-            }
-
-            if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.GetComponentInParent<UnitView>() is UnitView unit)
-            {
-                return unit.Unit.Cell;
-            }
-
-            return onBoard ? cell : null;
-        }
-
-        private bool TryGetSquare(Ray ray, Board board, out Vector2Int cell)
-        {
-            cell = default;
-
             if (!new Plane(transform.up, transform.position).Raycast(ray, out float distance))
             {
-                return false;
+                return null;
             }
 
             Vector3 local = transform.InverseTransformPoint(ray.GetPoint(distance));
-            cell = new Vector2Int(Mathf.RoundToInt(local.x), Mathf.RoundToInt(local.z));
-            return board.Contains(cell);
+            Vector2Int cell = new Vector2Int(Mathf.RoundToInt(local.x), Mathf.RoundToInt(local.z));
+            return board.Contains(cell) ? cell : null;
         }
 
         private void AddTile(int column, int row)

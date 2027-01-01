@@ -16,6 +16,9 @@ namespace GambitDefense.Match
         [Tooltip("The round felt under the player's pieces. Dark, so that the white pieces stand out.")]
         public Color ownBase = Color.black;
 
+        [Tooltip("The thin frame on the square under the mouse.")]
+        public Color pointed = Color.white;
+
         [Header("Enemy")]
         public Color spawn = Color.yellow;
         public Color nextMove = Color.yellow;

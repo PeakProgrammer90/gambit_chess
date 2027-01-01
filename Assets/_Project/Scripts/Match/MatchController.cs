@@ -79,8 +79,8 @@ namespace GambitDefense.Match
             clock.Ready = table.ownMoveCooldown > 0f ? 1f - Match.OwnMoveCooldown / table.ownMoveCooldown : 1f;
             Vector2Int? pointed = GetPointedCell();
             marks.Draw(Match, Hand, pointed);
-            tableHud.Refresh(Match, Hand, GetPointedSlot(), pointed is Vector2Int cell ? Match.Board[cell] : null);
-            hud.Refresh(Match, boardCamera.View, clock.TextPoint);
+            tableHud.Refresh(Match, Hand, GetPointedSlot(), pointed is Vector2Int cell ? Match.Board[cell] : null, GetPointedHint(pointed));
+            hud.Refresh(Match, Hand, boardCamera.View, clock.TextPoint, SceneFlow.SelectedIndex <= 0);
             hud.ShowMirror(boardCamera.IsBentOver);
             opponent.IsPortraitVisible = boardCamera.IsBentOver;
             opponent.IsWaiting = !paused && !Match.IsOver;
@@ -159,11 +159,6 @@ namespace GambitDefense.Match
 
         private void OnSelected()
         {
-            if (paused || hud.IsPointerOver(input.Pointer))
-            {
-                return;
-            }
-
             if (GetPointedSlot() is ShopSlot slot)
             {
                 PickFromBox(slot.Piece);
@@ -172,7 +167,7 @@ namespace GambitDefense.Match
             {
                 Hand.Use(cell);
             }
-            else if (clock.IsHit(boardCamera.View.ScreenPointToRay(input.Pointer)))
+            else if (CanPoint && clock.IsHit(PointerRay))
             {
                 StartWave();
             }
@@ -180,7 +175,7 @@ namespace GambitDefense.Match
 
         private void OnSellPressed()
         {
-            if (!paused && GetPointedCell() is Vector2Int cell)
+            if (GetPointedCell() is Vector2Int cell)
             {
                 Hand.SellOrClear(cell);
             }
@@ -194,16 +189,34 @@ namespace GambitDefense.Match
             }
         }
 
-        private ShopSlot GetPointedSlot()
-        {
-            Vector2 point = input.Pointer;
-            return !paused && !hud.IsPointerOver(point) ? tableHud.FindSlot(boardCamera.View.ScreenPointToRay(point)) : null;
-        }
+        /// <summary>False while the pause or the end of the match lies over the table.</summary>
+        private bool CanPoint => !paused && !Match.IsOver && !hud.IsPointerOver(input.Pointer);
 
-        private Vector2Int? GetPointedCell()
+        private Ray PointerRay => boardCamera.View.ScreenPointToRay(input.Pointer);
+
+        private ShopSlot GetPointedSlot() => CanPoint ? tableHud.FindSlot(PointerRay) : null;
+
+        private Vector2Int? GetPointedCell() => CanPoint ? board.GetCell(PointerRay, Match.Board) : null;
+
+        /// <summary>The explanation of whatever the player points at, or null.</summary>
+        private (string Title, string Text)? GetPointedHint(Vector2Int? pointed)
         {
-            Vector2 point = input.Pointer;
-            return !paused && !hud.IsPointerOver(point) ? board.GetCell(boardCamera.View.ScreenPointToRay(point), Match.Board, Hand.CanUse) : null;
+            if (!CanPoint)
+            {
+                return null;
+            }
+
+            if (hud.IsMirrorAt(input.Pointer))
+            {
+                return (table.opponentName, "Turn the mouse wheel to look up at them.");
+            }
+
+            if (pointed is Vector2Int cell)
+            {
+                return Match.IsSpawnMarked(cell) ? ("Marked square", "One of them starts here.") : null;
+            }
+
+            return tableHud.FindHint(PointerRay) is TableHint hint ? HintTexts.Describe(hint.Subject, Match) : null;
         }
 
         private void OnPhaseChanged(MatchPhase phase)

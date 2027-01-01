@@ -9,6 +9,9 @@ namespace GambitDefense.Match
     {
         private const float BuildDot = 0.16f;
         private const float MoveDot = 0.34f;
+        /// <summary>Fits into the frames of the other marks. Under a piece it has to be larger than the felt.</summary>
+        private const float PointedFrame = 0.72f;
+        private const float PointedFrameUnderPiece = 0.94f;
 
         [SerializeField] private HighlightView view;
         [SerializeField] private MatchTheme theme;
@@ -34,6 +37,13 @@ namespace GambitDefense.Match
         {
             view.Begin();
 
+            bool isOnPiece = pointed is Vector2Int cell && match.Board[cell] != null;
+
+            if (isOnPiece)
+            {
+                view.Mark(pointed.Value, theme.pointed, MarkShape.Frame, PointedFrameUnderPiece);
+            }
+
             if (match.Phase == MatchPhase.Build)
             {
                 DrawBuildPhase(match, hand);
@@ -57,6 +67,11 @@ namespace GambitDefense.Match
             if (hand.Tower != null)
             {
                 DrawOwnMoves(match, hand.Tower);
+            }
+
+            if (pointed.HasValue && !isOnPiece)
+            {
+                view.Mark(pointed.Value, theme.pointed, MarkShape.Frame, PointedFrame);
             }
 
             view.End();

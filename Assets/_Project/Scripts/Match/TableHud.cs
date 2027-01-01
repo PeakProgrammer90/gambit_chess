@@ -11,6 +11,8 @@ namespace GambitDefense.Match
         private const float BoardTagPlace = 8.6f;
         /// <summary>The string leaves the tag at its far edge.</summary>
         private const float TagShift = 0.9f;
+        /// <summary>How long the mouse has to rest on something before it is explained.</summary>
+        private const float HintDelay = 0.35f;
 
         [SerializeField] private TableTexts texts;
         [Tooltip("From the player to the opponent.")]
@@ -20,6 +22,8 @@ namespace GambitDefense.Match
         [SerializeField] private PaperTag paperTag;
 
         private object shown;
+        private string rested;
+        private float restTime;
         private float shownHealth;
         private MatchPhase shownPhase;
         private int shownMaterial = -1;
@@ -54,7 +58,14 @@ namespace GambitDefense.Match
             return Physics.Raycast(ray, out RaycastHit hit) && hit.collider.TryGetComponent(out ShopSlot slot) ? slot : null;
         }
 
-        public void Refresh(MatchSimulation match, PlayerHand hand, ShopSlot pointedSlot, Unit pointedUnit)
+        /// <summary>Whatever can be explained under the pointer, or null.</summary>
+        public TableHint FindHint(Ray ray)
+        {
+            TableHint hint = Physics.Raycast(ray, out RaycastHit hit) ? hit.collider.GetComponentInParent<TableHint>() : null;
+            return hint != null && hint.TryGetComponent(out CapturedPieces pieces) && pieces.IsEmpty ? null : hint;
+        }
+
+        public void Refresh(MatchSimulation match, PlayerHand hand, ShopSlot pointedSlot, Unit pointedUnit, (string Title, string Text)? hint)
         {
             ShopSlot picked = null;
 
@@ -71,8 +82,17 @@ namespace GambitDefense.Match
             }
 
             ShowMaterial(match.Material);
-            ShowTag(match, pointedSlot != null ? pointedSlot : picked, pointedUnit);
-            paperTag.Tie(picked != null && shown as TowerData == picked.Piece ? picked.Neck : null);
+            hint = HasRested(hint?.Text) ? hint : null;
+            ShopSlot described = pointedSlot != null ? pointedSlot : pointedUnit == null && hint == null ? picked : null;
+            ShowTag(match, described, pointedUnit, hint);
+            paperTag.Tie(described != null ? described.Neck : null);
+        }
+
+        private bool HasRested(string text)
+        {
+            restTime = text == rested ? restTime + Time.deltaTime : 0f;
+            rested = text;
+            return text != null && restTime >= HintDelay;
         }
 
         private void ShowMaterial(int amount)
@@ -91,11 +111,11 @@ namespace GambitDefense.Match
             }
         }
 
-        private void ShowTag(MatchSimulation match, ShopSlot slot, Unit unit)
+        private void ShowTag(MatchSimulation match, ShopSlot slot, Unit unit, (string Title, string Text)? hint)
         {
-            object subject = unit != null ? unit : slot != null ? slot.Piece : null;
+            object subject = slot != null ? slot.Piece : unit != null ? unit : hint?.Text;
             float health = unit is Enemy hurt ? hurt.Health : 0f;
-            bool isNew = subject != shown;
+            bool isNew = !Equals(subject, shown);
 
             if (!isNew && Mathf.Approximately(health, shownHealth) && match.Phase == shownPhase)
             {
@@ -121,11 +141,14 @@ namespace GambitDefense.Match
                 case TowerData piece:
                     texts.ShowTag(piece.displayName, piece.description, "Right click: sell for half", false);
                     break;
+                case string text:
+                    texts.ShowTag(hint?.Title, text, string.Empty, false);
+                    break;
             }
 
             if (isNew)
             {
-                paperTag.Drop(unit == null ? slot.transform.position.z + TagShift : BoardTagPlace);
+                paperTag.Drop(slot != null ? slot.transform.position.z + TagShift : BoardTagPlace);
             }
         }
 

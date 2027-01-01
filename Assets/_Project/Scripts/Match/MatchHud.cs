@@ -102,10 +102,11 @@ namespace GambitDefense.Match
         }
 
         /// <param name="clock">Where the words next to the clock are in the scene.</param>
-        public void Refresh(MatchSimulation match, Camera view, Vector3 clock)
+        /// <param name="isFirstMatch">The words next to the clock lead through the first steps.</param>
+        public void Refresh(MatchSimulation match, PlayerHand hand, Camera view, Vector3 clock, bool isFirstMatch)
         {
             clockText.PlaceAt(root, view, clock);
-            clockText.text = match.Phase == MatchPhase.Build ? "Press your clock to begin" : match.CanMakeOwnMove ? "Your move" : "Wait";
+            clockText.text = match.Phase == MatchPhase.Build ? GetNextStep(match, hand, isFirstMatch) : match.CanMakeOwnMove ? "Your move" : "Wait";
             clockText.EnableInClassList("quiet", match.IsOver);
             clockText.EnableInClassList("waiting", match.Phase == MatchPhase.Wave && !match.CanMakeOwnMove);
             keys.EnableInClassList("quiet", match.WaveIndex > 0 || match.Phase != MatchPhase.Build);
@@ -162,10 +163,30 @@ namespace GambitDefense.Match
         public void FadeIn() => fade.In();
         public void FadeOut(Action finished) => fade.Out(finished);
 
+        /// <summary>True for a point of the screen on the mirror with the opponent.</summary>
+        public bool IsMirrorAt(Vector2 screenPoint) => !mirror.ClassListContains("quiet") && mirror.worldBound.Contains(ToPanel(screenPoint));
+
         public bool IsPointerOver(Vector2 screenPoint)
         {
-            Vector2 topDown = new Vector2(screenPoint.x, Screen.height - screenPoint.y);
-            return root.panel.Pick(RuntimePanelUtils.ScreenToPanel(root.panel, topDown)) != null;
+            return root.panel.Pick(ToPanel(screenPoint)) != null;
+        }
+
+        private Vector2 ToPanel(Vector2 screenPoint)
+        {
+            return RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPoint.x, Screen.height - screenPoint.y));
+        }
+
+        private static string GetNextStep(MatchSimulation match, PlayerHand hand, bool isFirstMatch)
+        {
+            // The king is always there.
+            bool hasPlaced = match.Towers.Count > 1;
+
+            if (!isFirstMatch || match.WaveIndex > 0 || hasPlaced)
+            {
+                return "Press your clock to begin";
+            }
+
+            return hand.ShopPiece == null ? "Take a piece from the box" : "Put it on a square with a dot";
         }
 
         private void ShowOverlay(string title, string text, string button)

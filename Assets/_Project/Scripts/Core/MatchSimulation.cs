@@ -62,6 +62,10 @@ namespace GambitDefense.Core
         public bool CanMakeOwnMove => Phase == MatchPhase.Wave && OwnMoveCooldown <= 0f;
         public bool IsOver => Phase == MatchPhase.Won || Phase == MatchPhase.Lost;
         public Tower King => towers[0];
+
+        /// <summary>How much more the enemies of the next or current wave can take, in percent.</summary>
+        public int ExtraHealth => Mathf.RoundToInt((Table.waves[WaveIndex].toughness - 1f) * 100f);
+
         public IReadOnlyList<Tower> Towers => towers;
         public IReadOnlyList<Enemy> Enemies => enemies;
 
@@ -120,6 +124,12 @@ namespace GambitDefense.Core
             Board.Place(tower, cell);
             TowerPlaced?.Invoke(tower);
             return true;
+        }
+
+        /// <summary>True for a square on which an enemy of the next wave will start.</summary>
+        public bool IsSpawnMarked(Vector2Int cell)
+        {
+            return Phase == MatchPhase.Build && cell.y == Board.Rows - 1 && spawns.Exists(spawn => spawn.Column == cell.x);
         }
 
         public int GetRefund(Tower tower) => Mathf.FloorToInt(tower.Data.cost * Table.sellRefund);

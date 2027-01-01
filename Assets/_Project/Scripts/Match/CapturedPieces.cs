@@ -17,6 +17,8 @@ namespace GambitDefense.Match
 
         private readonly List<GameObject> pieces = new List<GameObject>();
 
+        public bool IsEmpty => pieces.Count == 0;
+
         public void Add(PieceData data)
         {
             if (pieces.Count >= RowLength * maxRows)

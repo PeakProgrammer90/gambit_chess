@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using GambitDefense.Core;
 using UnityEngine;
 
@@ -9,7 +8,6 @@ namespace GambitDefense.Match
     public sealed class PlayerHand
     {
         private readonly MatchSimulation match;
-        private readonly List<Vector2Int> moves = new List<Vector2Int>();
 
         /// <summary>The piece picked in the shop, or null.</summary>
         public TowerData ShopPiece { get; private set; }
@@ -36,23 +34,6 @@ namespace GambitDefense.Match
         {
             ShopPiece = null;
             Tower = null;
-        }
-
-        /// <summary>True when a click on the square does something with what the player holds.</summary>
-        public bool CanUse(Vector2Int cell)
-        {
-            if (match.Phase == MatchPhase.Build)
-            {
-                return ShopPiece != null && match.CanBuyAt(ShopPiece, cell);
-            }
-
-            if (Tower == null)
-            {
-                return false;
-            }
-
-            match.Board.CollectOwnMoves(Tower, moves);
-            return moves.Contains(cell);
         }
 
         public void Use(Vector2Int cell)
