@@ -26,19 +26,21 @@ namespace GambitDefense.Core
         public List<WaveGroup> groups = new List<WaveGroup>();
     }
 
-    /// <summary>Everything the opponent says.</summary>
+    /// <summary>Everything the opponent says. Where there are several lines, one is picked that was not heard for a while.</summary>
     [Serializable]
     public sealed class OpponentLines
     {
         [Header("In the cabin")]
         [Tooltip("What the player notices at the locked door to this room.")]
         [TextArea] public string locked;
-        [TextArea] public string open;
-        [TextArea] public string beaten;
+        public string[] open = new string[0];
+        [Tooltip("When the player has just lost here.")]
+        public string[] again = new string[0];
+        public string[] beaten = new string[0];
         [Tooltip("Shown while the table has no waves yet.")]
         [TextArea] public string unfinished;
 
-        [Header("During the match. One line is picked at random.")]
+        [Header("During the match")]
         public string[] greeting = new string[0];
         public string[] waveStart = new string[0];
         public string[] tookPiece = new string[0];
@@ -46,7 +48,7 @@ namespace GambitDefense.Core
         public string[] gotStomped = new string[0];
         [Tooltip("Now and then after the player's own move.")]
         public string[] playerMoved = new string[0];
-        [Tooltip("Once, when the player has not done anything for a while. Needs Bored After.")]
+        [Tooltip("Once, when the player takes long to place pieces. Needs Bored After.")]
         public string[] waiting = new string[0];
         public string[] won = new string[0];
         public string[] lost = new string[0];
@@ -58,8 +60,12 @@ namespace GambitDefense.Core
     {
         [Tooltip("How fast the head turns, in degrees per second. 26 is slow enough to miss the moment when it starts.")]
         [Min(1f)] public float turnSpeed = 26f;
-        [Tooltip("Seconds without a move of the player until the opponent looks away. 0 means never.")]
+        [Tooltip("Seconds before a wave without a new piece until the opponent loses interest and looks around. 0 means never.")]
         [Min(0f)] public float boredAfter;
+        [Tooltip("Follows the pieces on the board while a wave runs, instead of watching the player.")]
+        public bool watchesBoard;
+        [Tooltip("Seconds of silence after a line before the opponent comments on a move or a lost piece.")]
+        [Min(0f)] public float quietTime = 7f;
         [Tooltip("How often the player's own move gets a comment.")]
         [Range(0f, 1f)] public float commentChance = 0.25f;
         [Tooltip("Nods when the player takes a piece, instead of tilting the head.")]
@@ -87,6 +93,9 @@ namespace GambitDefense.Core
         public OpponentHabits habits = new OpponentHabits();
         [Tooltip("Short pieces of whispering, strung together while the opponent talks.")]
         public AudioClip[] voice = new AudioClip[0];
+        [Range(0f, 1f)] public float voiceLoudness = 1f;
+        [Tooltip("Seconds until the voice trails off, even if the line is longer. 0 means it lasts as long as the line.")]
+        [Min(0f)] public float longestWhisper;
         [Tooltip("What lies next to the board on this opponent's side.")]
         public GameObject things;
         public MatchMood mood = new MatchMood();

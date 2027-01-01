@@ -48,6 +48,14 @@ namespace GambitDefense.Hub
             hideName.ExecuteLater(RoomNameDelay + RoomNameLength);
         }
 
+        /// <summary>The player is leaving, so the name of this room should not stay on the screen.</summary>
+        public void HideRoom()
+        {
+            showName?.Pause();
+            hideName?.Pause();
+            roomName.AddToClassList(Quiet);
+        }
+
         public void ShowTalk(HubPlace place, string key)
         {
             SetText(speaker, place.Speaker);
@@ -57,8 +65,8 @@ namespace GambitDefense.Hub
         }
 
         public void HideTalk() => speech.Hide();
-        public void FadeIn() => fade.In();
-        public void FadeOut(Action finished) => fade.Out(finished);
+        public void FadeIn(float seconds) => fade.In(seconds);
+        public void FadeOut(Action finished, float seconds) => fade.Out(finished, seconds);
 
         private static void SetText(Label label, string text)
         {

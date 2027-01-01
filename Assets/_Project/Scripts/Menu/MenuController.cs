@@ -10,7 +10,8 @@ namespace GambitDefense.Menu
         private const float Ajar = 0.45f;
         /// <summary>Counted in footprints before the last one, which lies behind the door.</summary>
         private const float DoorOpensAt = 7.6f;
-        private const float DarkAt = 2.5f;
+        private const float DarkAt = 2.7f;
+        private const float DarkLength = 0.65f;
 
         [SerializeField] private MenuInput input;
         [SerializeField] private MenuHud hud;
@@ -20,22 +21,13 @@ namespace GambitDefense.Menu
         [SerializeField] private MenuTarget settingsTarget;
         [SerializeField] private MenuTarget quitTarget;
         [SerializeField] private SwingDoor door;
-        [Tooltip("Falls out of the open door onto the snow.")]
-        [SerializeField] private Light doorLight;
         [SerializeField] private WindowWatcher watcher;
         [SerializeField] private SoundPlayer player;
         [SerializeField] private SoundSet sounds;
 
         private MenuTarget hovered;
-        private float fullDoorLight;
         private bool isWalking;
         private bool isInside;
-
-        private void Awake()
-        {
-            fullDoorLight = doorLight.intensity;
-            doorLight.intensity = 0f;
-        }
 
         private void OnEnable()
         {
@@ -69,8 +61,6 @@ namespace GambitDefense.Menu
                 watcher.Tick(pointer, view);
                 Hover(hud.IsShowingSettings ? null : FindTarget(pointer));
             }
-
-            doorLight.intensity = Mathf.MoveTowards(doorLight.intensity, fullDoorLight * door.Target, fullDoorLight * Time.deltaTime * 1.5f);
         }
 
         private void Walk()
@@ -92,7 +82,7 @@ namespace GambitDefense.Menu
             if (!isInside)
             {
                 isInside = true;
-                hud.FadeOut(SceneFlow.EnterCabin);
+                hud.FadeOut(SceneFlow.EnterCabin, DarkLength);
             }
         }
 

@@ -1,4 +1,5 @@
 using System.Collections;
+using GambitDefense.Core;
 using UnityEngine;
 
 namespace GambitDefense.Common
@@ -40,17 +41,19 @@ namespace GambitDefense.Common
             source.Play();
         }
 
-        /// <summary>Whispers a line in somebody's voice. Longer lines take longer.</summary>
-        public void Speak(string line, AudioClip[] voice, float loudness)
+        /// <summary>Whispers a line in somebody's voice. Longer lines take longer, unless the speaker trails off before the end.</summary>
+        public void Speak(string line, TableData speaker, float loudness)
         {
             if (speech != null)
             {
                 StopCoroutine(speech);
             }
 
-            if (voice.Length > 0 && line.Trim('.').Length > 0)
+            if (speaker.voice.Length > 0 && line.Trim('.').Length > 0)
             {
-                speech = StartCoroutine(Whisper(line.Length * SecondsPerLetter, voice, loudness));
+                float seconds = line.Length * SecondsPerLetter;
+                seconds = speaker.longestWhisper > 0f ? Mathf.Min(seconds, speaker.longestWhisper) : seconds;
+                speech = StartCoroutine(Whisper(seconds, speaker.voice, loudness * speaker.voiceLoudness));
             }
         }
 

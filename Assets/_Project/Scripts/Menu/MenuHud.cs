@@ -70,7 +70,7 @@ namespace GambitDefense.Menu
         /// <summary>Clears the view for the walk to the door.</summary>
         public void HideTitle() => title.AddToClassList(Quiet);
 
-        public void FadeOut(Action finished) => fade.Out(finished);
+        public void FadeOut(Action finished, float seconds) => fade.Out(finished, seconds);
 
         private void SetFullscreen(bool isFull)
         {

@@ -9,6 +9,15 @@ namespace GambitDefense.Hub
         private const float Ajar = 0.2f;
         /// <summary>How far behind the door the dark begins.</summary>
         private const float DarkDepth = 0.7f;
+        /// <summary>How open the door stands before somebody comes in. It swings the rest of the way by itself.</summary>
+        private const float NearlyOpen = 0.8f;
+        /// <summary>How far to the side and back one has to stand so that the door does not hit anybody.</summary>
+        private const float StepAside = 0.35f;
+        private const float StepBack = 0.25f;
+        private const float StepInside = 0.65f;
+        /// <summary>Between these distances from the door, somebody comes out of the dark.</summary>
+        private const float LightFrom = 0.25f;
+        private const float LightTo = 0.75f;
 
         [SerializeField] private SwingDoor door;
         [Tooltip("The player stands here when coming in, and faces the same way.")]
@@ -23,10 +32,26 @@ namespace GambitDefense.Hub
         public Transform Spot => spot;
         /// <summary>In the dark behind the door.</summary>
         public Vector3 Behind => transform.position - transform.forward * DarkDepth + Vector3.up * (spot.position.y - transform.position.y);
+        /// <summary>In the room, far enough from the door to close it.</summary>
+        public Vector3 Inside => spot.position + transform.forward * StepInside;
+        /// <summary>Next to the door, out of the way of its leaf.</summary>
+        public Vector3 Beside
+        {
+            get
+            {
+                Vector3 aside = Vector3.ProjectOnPlane(spot.position - door.Hinge, transform.forward);
+                aside.y = 0f;
+                return spot.position + aside.normalized * StepAside + transform.forward * StepBack;
+            }
+        }
+
         public override Vector3 Position => spot.position;
         public override string Speaker => string.Empty;
         public override string Line => IsLocked ? lockedLine : string.Empty;
         public override string Action => IsLocked ? string.Empty : action;
+
+        /// <summary>How much light falls on somebody who is walking through the door, from 0 to 1.</summary>
+        public float GetLight(Vector3 walker) => Mathf.InverseLerp(LightFrom, LightTo, Vector3.Dot(walker - transform.position, transform.forward));
 
         /// <summary>An unlocked door stands a little open, so it can be seen from the table.</summary>
         public void Setup(bool isLocked, string whenLocked, bool standsOpen)
@@ -46,5 +71,12 @@ namespace GambitDefense.Hub
 
         /// <summary>Opens the door without the movement, for somebody who comes in.</summary>
         public void StandOpen() => door.Snap(1f);
+
+        /// <summary>The door was pushed from the other side and is still moving a little.</summary>
+        public void SwingWide()
+        {
+            door.Snap(NearlyOpen);
+            door.Target = 1f;
+        }
     }
 }

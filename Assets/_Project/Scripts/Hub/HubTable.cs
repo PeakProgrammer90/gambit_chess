@@ -25,6 +25,8 @@ namespace GambitDefense.Hub
         [SerializeField] private Transform seatView;
 
         private float fullLight;
+        private bool isBack;
+        private string line = string.Empty;
 
         /// <summary>0 is dark, 1 is normal.</summary>
         public float Glow { get; set; } = 1f;
@@ -38,15 +40,23 @@ namespace GambitDefense.Hub
         public override string Speaker => Table.opponentName;
         public override string Action => CanPlay ? "Sit down" : string.Empty;
 
-        public override string Line => State switch
-        {
-            TableState.Open => Table.lines.open,
-            TableState.Beaten => Table.lines.beaten,
-            _ => Table.lines.unfinished
-        };
+        public override string Line => line;
 
-        public void Setup(TableData table, bool isBeaten)
+        /// <summary>The opponent says something else each time.</summary>
+        public override void Approach()
         {
+            line = State switch
+            {
+                TableState.Open => LinePicker.Pick(isBack && Table.lines.again.Length > 0 ? Table.lines.again : Table.lines.open),
+                TableState.Beaten => LinePicker.Pick(Table.lines.beaten),
+                _ => Table.lines.unfinished
+            };
+        }
+
+        /// <param name="wasPlayed">The player has just come back from a match at this table.</param>
+        public void Setup(TableData table, bool isBeaten, bool wasPlayed)
+        {
+            isBack = wasPlayed;
             Table = table;
             State = !table.IsPlayable ? TableState.Unfinished : isBeaten ? TableState.Beaten : TableState.Open;
             fullLight = lamp.intensity;

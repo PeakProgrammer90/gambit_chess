@@ -16,38 +16,75 @@ MonoBehaviour:
   opponentPrefab: {fileID: 2434213852862563105, guid: 53b9036cef5514240b8a79f7706015a4, type: 3}
   lines:
     locked: Locked. You can't hear a thing in there.
-    open: You took the long way.
-    beaten: It is snowing again. You should wait.
+    open:
+    - You took the long way.
+    - Sit.
+    - I heard you with the others.
+    - It is still your move.
+    again:
+    - You came back.
+    - You left your hand on the table a long time.
+    - Nobody has moved the chair.
+    beaten:
+    - It is snowing again. You should wait.
+    - I will stay here a while.
+    - Take the lamp.
     unfinished: I'm still setting up. Come back later.
     greeting:
     - I know this game.
     - You have sat here before.
+    - They let you through.
+    - It is late for you.
+    - You are white. You were last time.
     waveStart:
     - Now.
     - Look at the board.
     - Nobody is behind you.
     - Again.
+    - Listen.
+    - They know the way.
+    - This took him a winter.
+    - Yes. Like that.
+    - You can hear them on the boards.
     tookPiece:
     - Yes.
     - You will not miss it.
     - That one was yours.
+    - Leave it.
+    - It was tired.
+    - Mine.
     gaveCheck:
     - Check.
     - He heard it too.
+    - Check. Sit still.
+    - He is old as well.
     gotStomped:
     - ...
     - Once more.
     - I had forgotten that.
+    - Keep it.
+    - It has been years.
+    - Good wood.
     playerMoved:
     - I played that once.
+    - Slower.
+    - You hold it like he did.
+    - Mm.
     waiting: []
     won:
     - Mate. Stay.
+    - You may go on sitting.
+    - Mate. It always snows after.
+    - That was the last of them.
     lost:
     - Then it is your chair now.
+    - Put out the light. I will find my way.
+    - At last. Sit here.
   habits:
     turnSpeed: 20
     boredAfter: 0
+    watchesBoard: 0
+    quietTime: 10
     commentChance: 0.08
     approvesOfLosses: 0
   voice:
@@ -56,6 +93,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6d7551d8e36f04ff493d5e78c7e4483b, type: 3}
   - {fileID: 8300000, guid: 67886106c3ac84347914386ca2f71862, type: 3}
   - {fileID: 8300000, guid: 844a74698af3d4ebbbc521552d4e4c5c, type: 3}
+  voiceLoudness: 1
+  longestWhisper: 0
   things: {fileID: 919132149155446097, guid: 51d1a6d611337484f80af2981b4272cd, type: 3}
   mood:
     paper: {r: 0.8235294, g: 0.7058824, b: 0.6509804, a: 0.85}

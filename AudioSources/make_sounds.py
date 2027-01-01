@@ -156,15 +156,15 @@ sound("House6", -22, lambda: far(mix(*[(at, cut(405112, BOOT[k], BOOT[k] + .36, 
 sound("House7", -23, lambda: far(cut(221650, 2.8, 6.4, .72, 40, 2000, fall=.5), 620))
 sound("House8", -26, lambda: far(cut(164494, .8, 1.9, .62, 80, 2400, fall=.3), 1300))
 
-# Voices. Leo is small and close, Mira breathes between the words, there is more than one Brandt, and the Champion hardly has a voice.
+# Voices. Leo is small and close, Mira is heard through a wall, without the hiss of a whisper, because this voice talks the most, there is more than one Brandt, and the Champion hardly has a voice.
 LEO = (((.70, 1.02), (1.95, 2.22)), ((3.22, 3.52), (.98, 1.25)), ((4.0, 4.32),), ((2.55, 2.84), (1.33, 1.60)), ((1.66, 1.92), (3.76, 4.05), (.70, .92)))
-MIRA = (((1.25, 1.62), (4.19, 4.42)), ((2.11, 2.34), (3.10, 3.36)), ((3.12, 3.5), (1.93, 2.1)), ((2.84, 3.1), (1.25, 1.5), (2.35, 2.6)))
+MIRA = (((1.25, 1.62), (4.19, 4.42)), ((2.11, 2.34), (3.10, 3.36)), ((1.40, 1.62), (1.93, 2.1)), ((2.84, 3.1), (1.25, 1.5), (2.35, 2.6)))
 BRANDT = ((193809, 2.35, 3.5), (193809, 3.9, 5.1), (193810, 3.3, 4.4), (193811, 2.1, 3.2), (193812, 2.5, 3.6))
 for n, spans in enumerate(LEO):
     sound(f"VoiceLeo{n + 1}", -25, lambda spans=spans: room(words(264051, spans, 1.3, .03, 300, 4600), -20, .3))
 for n, spans in enumerate(MIRA):
-    sound(f"VoiceMira{n + 1}", -25, lambda spans=spans: room(words(271633, spans, .96, .02), -22, .25))
-sound("VoiceMira5", -27, lambda: room(cut(394732, .3, 1.35, 1, 300, 5200, rise=.15, fall=.3), -22, .25))
+    sound(f"VoiceMira{n + 1}", -30, lambda spans=spans: room(words(271633, spans, .86, .05, 180, 1700), -17, .35, 1500))
+sound("VoiceMira5", -33, lambda: room(cut(394732, .3, 1.35, .9, 200, 2200, rise=.2, fall=.4), -17, .35, 1500))
 for n, (number, start, end) in enumerate(BRANDT):
     sound(f"VoiceBrandt{n + 1}", -25, lambda number=number, start=start, end=end: room(cut(number, start, end, .8, 180, 4200, rise=.1, fall=.25), -12, .7, 1800))
 for n, (number, start, end, pitch) in enumerate(((396048, .35, 1.45, .62), (396048, 1.5, 2.1, .5), (429331, 1.0, 1.9, .6), (398944, .25, 1.5, .6), (429331, 1.7, 2.7, .56))):

@@ -16,44 +16,95 @@ MonoBehaviour:
   opponentPrefab: {fileID: 484730548803524333, guid: ccd44630b07754cd6840a1dcd467a327, type: 3}
   lines:
     locked: 
-    open: You can sit down. I've done the first few moves in my head already.
-    beaten: You can go on. I'm playing ours again, from your side.
+    open:
+    - You can sit down. I've done the first few moves in my head already.
+    - You went round the rug. Most people do.
+    - The chair's still warm. It's all right, he's gone.
+    - Are you the next one? You can leave your coat on.
+    again:
+    - I left it how it was, so you can see.
+    - You were gone eleven minutes. I had another game.
+    - It's all right. Grown-ups usually come back.
+    - I thought about your third move. I still don't know why.
+    beaten:
+    - You can go on. I'm playing ours again, from your side.
+    - I found it. It was the fourth move.
+    - I was allowed to stay up until somebody beat me. So I don't know now.
     unfinished: 
     greeting:
     - You can be white. It doesn't change much.
     - I set up your side as well, it's quicker.
+    - Do you want to know how it ends, or do you like waiting?
+    - I wrote your name down. You can check the spelling after.
+    - I've had my dinner already, so we can take as long as you need.
+    - My feet don't reach the floor. So if something touches you, that isn't me.
     waveStart:
     - I'll start, then.
     - This part is always the same.
     - I was four when I learned this one.
     - The man before you put his there too.
+    - They're slow at first. You can breathe.
+    - I usually do this bit with my eyes shut.
+    - It's on page forty. You won't have the book.
+    - I'm going to count along, if that's all right.
+    - They don't mind going first.
+    - That's how I hoped you'd leave it.
+    - My teacher used to stand up at this part.
     tookPiece:
     - You didn't need that one.
     - That was going to happen anyway.
     - Sorry. There wasn't another move.
+    - I nearly felt bad about that one.
+    - It's fine, you weren't using it.
+    - You looked at it for ages. That's how I knew.
+    - I'll put it with the other white ones.
     gaveCheck:
     - Check. You've got one good answer.
     - Check. I thought you'd seen it.
+    - Check. He has to get up now, I think.
+    - Check. I have to say it, it's polite.
+    - Check. Your mouth moved when you saw it.
     gotStomped:
     - Yes, that's the right one.
     - My teacher did that once. He doesn't play any more.
     - I've got more.
+    - You found it. Good.
+    - That took me longer when I was small.
+    - He was my favourite. It doesn't matter.
+    - I'd have done that two moves ago, but it still counts.
     playerMoved:
     - I know.
     - That's what I had.
     - I'd finished that one already.
+    - You nearly went left.
+    - All right.
+    - That's move nineteen in the book.
+    - I'd have been surprised if you hadn't.
     waiting:
     - It's still you.
     - I'm supposed to let people think.
     - I can tell you what you're going to do, if you like.
+    - There's a spider up there. It was there for the last man too.
+    - I thought I heard the car. It wasn't.
+    - You can ask me. I won't tell anyone.
+    - I've counted the boards in the ceiling. There's one more than yesterday.
+    - Did you fall asleep? The last one did.
     won:
     - You can stop looking at it, it's over. Can we start again?
+    - Thank you for the game. You have to say it too.
+    - I'll set it up again. You don't have to get up.
+    - It's the same place every time. I can show you the place.
     lost:
     - Oh. I haven't had that one before. Please close the door behind you.
+    - I have to write this down. Nobody's going to believe me.
+    - Can you stay until they come and get me?
+    - So that's what it's like. It's very quiet.
   habits:
     turnSpeed: 75
-    boredAfter: 12
-    commentChance: 0.35
+    boredAfter: 20
+    watchesBoard: 1
+    quietTime: 7
+    commentChance: 0.3
     approvesOfLosses: 1
   voice:
   - {fileID: 8300000, guid: 5aaee5b7296134d85aaf6ed969f188dd, type: 3}
@@ -61,6 +112,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 649b6b14a464149fd82d12dd90626835, type: 3}
   - {fileID: 8300000, guid: 8c0052340f93743178f56bf3f9a47940, type: 3}
   - {fileID: 8300000, guid: 8cfa0c1cc8e4e4e26843313aa0132957, type: 3}
+  voiceLoudness: 1
+  longestWhisper: 0
   things: {fileID: 919132149155446097, guid: 77be1ef493440466bbf25cd3995e5a26, type: 3}
   mood:
     paper: {r: 0, g: 0, b: 0, a: 0}

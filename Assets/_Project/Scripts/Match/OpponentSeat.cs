@@ -13,11 +13,23 @@ namespace GambitDefense.Match
         private const float PicturesPerSecond = 12f;
         /// <summary>Counted from 0. An enemy this close to the king makes the opponent lean in.</summary>
         private const int ExcitingRow = 3;
-        /// <summary>Seconds after a line before the opponent talks about a move or the waiting.</summary>
-        private const float QuietTime = 7f;
+        /// <summary>A look lasts a little longer than planned, so the eyes do not go back to the player in between.</summary>
+        private const float LookOverlap = 0.3f;
 
-        [Tooltip("Where a bored opponent looks, seen from the seat.")]
-        [SerializeField] private Vector3 boredLook = new Vector3(8f, 3.4f, -2.5f);
+        [Tooltip("Where a bored opponent looks, as degrees to the right and down. Each look strays a little from these.")]
+        [SerializeField] private Vector2[] boredLooks =
+        {
+            new Vector2(-66f, -4f), new Vector2(-38f, -26f), new Vector2(-24f, 38f), new Vector2(8f, -36f),
+            new Vector2(14f, 42f), new Vector2(40f, -14f), new Vector2(68f, 6f)
+        };
+        [Tooltip("How far a look may stray, in degrees.")]
+        [SerializeField] private float lookSpread = 7f;
+        [Tooltip("Shortest and longest time a bored opponent looks at the same thing, in seconds.")]
+        [SerializeField] private Vector2 boredLookLength = new Vector2(0.9f, 3.2f);
+        [Tooltip("The same while following the pieces on the board.")]
+        [SerializeField] private Vector2 boardLookLength = new Vector2(0.8f, 2.4f);
+        [Tooltip("How often a bored opponent looks back at the player to see if anything happens.")]
+        [SerializeField, Range(0f, 1f)] private float hopefulChance = 0.2f;
         [Tooltip("Looks only at the opponent. Its picture is shown while the player is bent over the board.")]
         [SerializeField] private Camera portrait;
         [Tooltip("From where the portrait is taken. The distance depends on the size of the head.")]
@@ -37,6 +49,10 @@ namespace GambitDefense.Match
         private float idleTime;
         private float lastLine;
         private bool isBored;
+        private int lastLook = -1;
+        private float nextLook;
+        private MatchSimulation match;
+        private BoardView board;
 
         public event Action<string> Said;
 
@@ -47,7 +63,7 @@ namespace GambitDefense.Match
         /// <summary>The picture only moves while somebody can see it.</summary>
         public bool IsPortraitVisible { get; set; }
 
-        /// <summary>The player could do something. Only this time makes a bored opponent look away.</summary>
+        /// <summary>The player could do something. Only this time makes an opponent bored.</summary>
         public bool IsWaiting { get; set; }
 
         /// <summary>The highest point of the opponent, so the camera can keep all of them in view.</summary>
@@ -91,6 +107,7 @@ namespace GambitDefense.Match
         private void Update()
         {
             GetBored();
+            LookAround();
             // People move in single pictures, so more of them would only cost time.
             bool isDue = IsPortraitVisible && Time.unscaledTime >= nextPicture;
             portrait.enabled = isDue;
@@ -119,24 +136,27 @@ namespace GambitDefense.Match
             view.transform.LookAt(center);
         }
 
-        public void Bind(MatchSimulation match, BoardView board)
+        public void Bind(MatchSimulation newMatch, BoardView newBoard)
         {
+            match = newMatch;
+            board = newBoard;
             person.LeansIn = false;
             EndBoredom();
-            match.OwnMoveMade += tower => OnOwnMove(board.GetPosition(tower.Cell));
-            match.TowerPlaced += tower => EndBoredomUnlessSummoned(match, tower);
+            match.OwnMoveMade += tower => OnOwnMove(tower.Cell);
+            match.TowerPlaced += OnTowerPlaced;
             match.EnemyMoved += _ => person.LeansIn = IsExciting(match);
-            match.EnemyDamaged += enemy => person.LookAt(board.GetPosition(enemy.Cell), GlanceLength);
+            match.EnemyDamaged += OnEnemyDamaged;
             match.TowerRemoved += (tower, captured) =>
             {
                 if (!captured)
                 {
-                    EndBoredomUnlessSummoned(match, tower);
+                    EndBoredomUnlessSummoned(tower);
                 }
                 else
                 {
-                    person.LookAt(board.GetPosition(tower.Cell), GlanceLength);
-                    React(person.Nod, lines.tookPiece);
+                    Glance(tower.Cell);
+                    person.Nod();
+                    SayIfQuiet(lines.tookPiece);
                 }
             };
             match.EnemyRemoved += OnEnemyRemoved;
@@ -145,41 +165,113 @@ namespace GambitDefense.Match
 
         private void GetBored()
         {
-            if (habits.boredAfter <= 0f || !IsWaiting)
+            if (habits.boredAfter <= 0f || !IsWaiting || match.Phase != MatchPhase.Build)
             {
                 return;
             }
 
             idleTime += Time.deltaTime;
 
-            if (idleTime < habits.boredAfter)
-            {
-                return;
-            }
-
-            // Keeps looking away, whatever happens on the board, until the player does something.
-            person.LookAt(transform.TransformPoint(boredLook), 0.5f);
-
-            if (!isBored)
+            if (idleTime >= habits.boredAfter && !isBored)
             {
                 isBored = true;
+                nextLook = 0f;
                 SayIfQuiet(lines.waiting);
             }
         }
 
-        private void EndBoredom()
+        private void LookAround()
         {
-            if (isBored)
+            if (Time.time < nextLook)
             {
-                person.LookAt(transform.position, 0f);
+                return;
             }
 
+            if (isBored)
+            {
+                LookSomewhere();
+            }
+            else if (habits.watchesBoard && match.Phase == MatchPhase.Wave)
+            {
+                LookAtBoard();
+            }
+        }
+
+        /// <summary>At the walls, the ceiling, the own hands, never twice at the same thing, and now and then at the player.</summary>
+        private void LookSomewhere()
+        {
+            float length = Random.Range(boredLookLength.x, boredLookLength.y);
+            nextLook = Time.time + length;
+            TurnHead();
+
+            if (lastLook >= 0 && Random.value < hopefulChance)
+            {
+                lastLook = -1;
+                person.LookAt(transform.position, 0f);
+                return;
+            }
+
+            int look = Random.Range(0, boredLooks.Length);
+            look = look == lastLook ? (look + 1 + Random.Range(0, boredLooks.Length - 1)) % boredLooks.Length : look;
+            lastLook = look;
+            Vector2 stray = Random.insideUnitCircle * lookSpread;
+            person.LookAside(boredLooks[look].x + stray.x, boredLooks[look].y + stray.y, length + LookOverlap);
+        }
+
+        /// <summary>Mostly at the enemy that is closest to the king, sometimes at another one or at the king himself.</summary>
+        private void LookAtBoard()
+        {
+            Vector2Int cell = match.Table.kingCell;
+            float choice = Random.value;
+
+            if (match.Enemies.Count > 0 && choice < 0.85f)
+            {
+                Enemy watched = match.Enemies[Random.Range(0, match.Enemies.Count)];
+
+                if (choice < 0.55f)
+                {
+                    foreach (Enemy enemy in match.Enemies)
+                    {
+                        watched = enemy.Cell.y < watched.Cell.y ? enemy : watched;
+                    }
+                }
+
+                cell = watched.Cell;
+            }
+            else if (match.Enemies.Count == 0)
+            {
+                cell = new Vector2Int(Random.Range(0, match.Table.columns), Random.Range(match.Table.buildRows, match.Table.rows));
+            }
+
+            float length = Random.Range(boardLookLength.x, boardLookLength.y);
+            nextLook = Time.time + length;
+            TurnHead();
+            person.LookAt(board.GetPosition(cell), length + LookOverlap);
+        }
+
+        /// <summary>Nobody turns the head equally fast every time.</summary>
+        private void TurnHead() => person.TurnSpeed = habits.turnSpeed * Random.Range(0.5f, 1f);
+
+        /// <summary>Looks at something that has just happened.</summary>
+        private void Glance(Vector2Int cell)
+        {
+            person.TurnSpeed = habits.turnSpeed;
+            person.LookAt(board.GetPosition(cell), GlanceLength + LookOverlap);
+            nextLook = Time.time + GlanceLength;
+        }
+
+        private void EndBoredom()
+        {
+            // Back to the player, unless something else comes up at once.
+            person.TurnSpeed = habits.turnSpeed;
+            person.LookAt(transform.position, 0f);
+            nextLook = 0f;
             idleTime = 0f;
             isBored = false;
         }
 
         /// <summary>Soldiers come and go by themselves, everything else is the player's doing.</summary>
-        private void EndBoredomUnlessSummoned(MatchSimulation match, Tower tower)
+        private void EndBoredomUnlessSummoned(Tower tower)
         {
             if (match.Table.shop.Contains(tower.Data))
             {
@@ -187,10 +279,29 @@ namespace GambitDefense.Match
             }
         }
 
-        private void OnOwnMove(Vector3 square)
+        private void OnTowerPlaced(Tower tower)
+        {
+            EndBoredomUnlessSummoned(tower);
+
+            if (habits.watchesBoard && match.Phase == MatchPhase.Build)
+            {
+                Glance(tower.Cell);
+            }
+        }
+
+        private void OnEnemyDamaged(Enemy enemy)
+        {
+            // Whoever follows the board anyway would only jump from hit to hit.
+            if (!habits.watchesBoard)
+            {
+                Glance(enemy.Cell);
+            }
+        }
+
+        private void OnOwnMove(Vector2Int cell)
         {
             EndBoredom();
-            person.LookAt(square, GlanceLength);
+            Glance(cell);
 
             if (Random.value < habits.commentChance)
             {
@@ -219,9 +330,14 @@ namespace GambitDefense.Match
             {
                 React(person.Nod, lines.gaveCheck);
             }
-            else if (exit == EnemyExit.CapturedByPlayer || enemy.Data.isBoss)
+            else if (enemy.Data.isBoss)
             {
                 React(habits.approvesOfLosses ? person.Nod : person.ShakeHead, lines.gotStomped);
+            }
+            else if (exit == EnemyExit.CapturedByPlayer)
+            {
+                (habits.approvesOfLosses ? (Action)person.Nod : person.ShakeHead)();
+                SayIfQuiet(lines.gotStomped);
             }
         }
 
@@ -256,7 +372,7 @@ namespace GambitDefense.Match
 
         private void SayIfQuiet(string[] options)
         {
-            if (Time.time >= lastLine + QuietTime)
+            if (Time.time >= lastLine + habits.quietTime)
             {
                 Say(options);
             }
@@ -267,7 +383,7 @@ namespace GambitDefense.Match
             if (options.Length > 0)
             {
                 lastLine = Time.time;
-                LastLine = options[Random.Range(0, options.Length)];
+                LastLine = LinePicker.Pick(options);
                 Said?.Invoke(LastLine);
             }
         }

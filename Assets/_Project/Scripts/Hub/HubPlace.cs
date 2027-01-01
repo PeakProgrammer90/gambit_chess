@@ -8,6 +8,11 @@ namespace GambitDefense.Hub
         /// <summary>Where the player has to stand, more or less.</summary>
         public abstract Vector3 Position { get; }
 
+        /// <summary>The player has just come near.</summary>
+        public virtual void Approach()
+        {
+        }
+
         /// <summary>Who is talking, or empty when nobody is.</summary>
         public abstract string Speaker { get; }
 

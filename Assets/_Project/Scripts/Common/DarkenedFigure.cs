@@ -1,0 +1,56 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace GambitDefense.Common
+{
+    /// <summary>Lets somebody disappear in the dark and come out of it again. Needs materials with the Woodcut shader.</summary>
+    public sealed class DarkenedFigure
+    {
+        /// <summary>The light line around a figure is either there or not. Below this it is not.</summary>
+        private const float HaloFrom = 0.45f;
+
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        private static readonly int Halo = Shader.PropertyToID("_Halo");
+
+        private readonly Renderer[] parts;
+        private readonly List<Material> materials = new List<Material>();
+        private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+        private float shown = 1f;
+
+        public DarkenedFigure(Component figure)
+        {
+            parts = figure.GetComponentsInChildren<Renderer>(true);
+        }
+
+        /// <param name="light">0 is black, 1 is the usual look.</param>
+        public void Show(float light)
+        {
+            light = Mathf.Clamp01(light);
+
+            if (Mathf.Approximately(light, shown))
+            {
+                return;
+            }
+
+            shown = light;
+
+            foreach (Renderer part in parts)
+            {
+                part.GetSharedMaterials(materials);
+
+                for (int i = 0; i < materials.Count; i++)
+                {
+                    block.Clear();
+
+                    if (light < 1f)
+                    {
+                        block.SetColor(BaseColor, materials[i].GetColor(BaseColor) * light);
+                        block.SetFloat(Halo, light < HaloFrom ? 0f : materials[i].GetFloat(Halo));
+                    }
+
+                    part.SetPropertyBlock(light < 1f ? block : null, i);
+                }
+            }
+        }
+    }
+}

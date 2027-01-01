@@ -25,7 +25,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
   | Mira | The Kibitzer |
   | Brandt | The Arbiters |
   | Champion | The Grandmaster |
-- [x] The Child Prodigy behaves like one: turns his head quickly, looks away when you take longer than 12 seconds, says he knew your move, and nods when you take one of his pieces. The Kibitzer comments on your moves. To adjust: `habits` and `lines` in `Data/Tables`
+- [x] The Child Prodigy behaves like one: turns his head quickly, looks around the room when you take longer than 20 seconds before a wave, follows the pieces while a wave runs, says he knew your move, and nods when you take one of his pieces. The Kibitzer comments on your moves. To adjust: `habits` and `lines` in `Data/Tables`
 
 ## Look
 - [x] Enemy pieces: solid black with a light outline, so they stand apart from yours at a glance
@@ -92,3 +92,11 @@ These replace the colour, piece and player points above.
 - [x] End of a match, pause, title and settings in bare ink: bone-coloured words on black without boxes. At the end of a match the opponent's face looks at you out of the dark
 - [x] Narrow screens like a MacBook's show the same from left to right as 16:9, and more of the room above and below
 - [ ] The cabin still has the old scratched board for spoken lines
+
+## Doors, lines and the Child Prodigy (2027-01-01)
+- [x] Between two rooms there is only black. The player steps aside, the door swings open, and they fade into the dark and come out of it on the other side
+- [x] Into the cabin: the door on the mountain is dark inside, the screen goes black, then the room with its door open and night light on the floor, and after about 1.5 seconds the player walks in. To adjust: the times at the top of `HubController`
+- [x] The Child Prodigy gets bored only before a wave (`boredAfter`), and then looks at the walls, the ceiling, his hands and now and then at you
+- [x] More than twice as many lines. A line comes back only after the others have been heard, and there are new ones for coming back after a loss (`again`)
+- [x] The Kibitzer talks less often, more quietly, for a shorter time and without the hiss. To adjust: `quietTime`, `commentChance`, `voiceLoudness` and `longestWhisper` in `Data/Tables/Table2_Mira`
+- [ ] Listen to the Kibitzer's new voice. It was only measured

@@ -16,39 +16,78 @@ MonoBehaviour:
   opponentPrefab: {fileID: 3909962780554878068, guid: 313c6098ecf9343a19ba4eb1c572ae8a, type: 3}
   lines:
     locked: Locked. The light under the door just went out.
-    open: Do sit down, we have your name here already.
-    beaten: We went to write down the result, but it was already there.
+    open:
+    - Do sit down, we have your name here already.
+    - We were told somebody was coming. You are a little early.
+    - Your seat has been checked.
+    - Please leave your pockets as they are.
+    again:
+    - The result has been entered. You may play for a different one.
+    - We kept your chair. Nobody else has asked for it.
+    - We thought you would be back by now, so we waited.
+    beaten:
+    - We went to write down the result, but it was already there.
+    - You are free to go up. We will clear your side.
+    - There was a question about your last move. It has been settled.
     unfinished: I'm still setting up. Come back later.
     greeting:
     - There are usually more of us.
     - We need you to sign first. No, further down.
+    - You may begin when the lamp stops moving.
+    - We have two spellings of your name. Either will do.
+    - The last player left his glasses. Are they yours?
+    - We will be quiet. You will soon forget how many of us there are.
     waveStart:
     - White's clock is running.
     - Could you keep your voice down? The others are still playing.
     - We have had to move your chair a little.
     - Somebody is coming down the stairs, but you needn't get up.
+    - We have started a new page.
+    - Please remain seated during this part.
+    - It is ten past. It has been ten past for a while.
+    - One of us will be watching your hands.
+    - The door stays shut until this is finished.
+    - That knocking is for somebody else.
     tookPiece:
     - We will keep it with the others.
     - You had touched it, so it counts.
     - Thank you, that was the last one we needed.
+    - We have taken it off the list.
+    - You will get it back at the end.
+    - There is a box for those.
     gaveCheck:
     - Check. We have to say it out loud.
     - Check. The others didn't see it either.
+    - Check. We have put down four minutes past.
+    - Check. Your king may stand up, we looked into it.
     gotStomped:
     - That is allowed.
     - We will have to look that one up.
     - Quite right.
+    - We counted that twice.
+    - It was signed out this morning. Somebody will have to be told.
+    - Very well.
     playerMoved:
     - We have written that down.
     - Please use the same hand.
+    - One of us saw it.
+    - That square was free, yes.
+    - You may let go of it now.
     waiting: []
     won:
     - Please stay in your seat until somebody comes for you.
+    - We have your signature already, thank you.
+    - You may collect your coat. We believe it is this one.
+    - The game is over. The clock will go on a little.
     lost:
     - That is not the result we had here. Do go up.
+    - We shall have to start the book again.
+    - Congratulations. Please be gone before the others hear of it.
   habits:
     turnSpeed: 26
     boredAfter: 0
+    watchesBoard: 0
+    quietTime: 7
     commentChance: 0.2
     approvesOfLosses: 0
   voice:
@@ -57,6 +96,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 2e2f709fab3004a5482d56990785928b, type: 3}
   - {fileID: 8300000, guid: c916f964c7c064b67a2c2e8827fe149c, type: 3}
   - {fileID: 8300000, guid: 3eb9ada03f4a6409088662d9c026ad83, type: 3}
+  voiceLoudness: 1
+  longestWhisper: 0
   things: {fileID: 919132149155446097, guid: 1650d677c4b5b42888950b93957bfaf9, type: 3}
   mood:
     paper: {r: 0.8784314, g: 0.7529412, b: 0.47843128, a: 0.8}

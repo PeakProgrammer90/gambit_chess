@@ -16,6 +16,9 @@ namespace GambitDefense.Common
         /// <summary>0 is closed, 1 is wide open.</summary>
         public float Target { get; set; }
 
+        /// <summary>Where the door leaf hangs.</summary>
+        public Vector3 Hinge => leaf.position;
+
         /// <summary>Opens the door at once, without the movement.</summary>
         public void Snap(float openness)
         {

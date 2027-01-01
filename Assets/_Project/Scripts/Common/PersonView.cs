@@ -87,6 +87,13 @@ namespace GambitDefense.Common
             lookUntil = Time.time + seconds;
         }
 
+        /// <summary>Turns the head away for a while. The angles are in degrees, seen from a head that looks straight ahead: right and down are positive.</summary>
+        public void LookAside(float yaw, float pitch, float seconds)
+        {
+            Vector3 direction = head.parent.rotation * headRotation * Quaternion.Euler(pitch, yaw, 0f) * Vector3.forward;
+            LookAt(head.position + direction * 50f, seconds);
+        }
+
         /// <summary>Keeps the face turned to somebody whenever there is nothing else to look at. Null ends it.</summary>
         public void Watch(Transform somebody, float height = 0f)
         {

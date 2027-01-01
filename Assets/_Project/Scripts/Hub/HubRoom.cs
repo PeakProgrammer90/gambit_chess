@@ -46,12 +46,13 @@ namespace GambitDefense.Hub
         }
 
         /// <param name="next">The opponent behind the exit, or null if it leads outside.</param>
-        public void Setup(TableData data, TableData next, bool isBeaten)
+        /// <param name="wasPlayed">The player has just come back from a match in this room.</param>
+        public void Setup(TableData data, TableData next, bool isBeaten, bool wasPlayed)
         {
             // The lamp and the fire change their brightness on their own.
             lights = Array.FindAll(GetComponentsInChildren<Light>(true), light => light != table.Lamp && !light.TryGetComponent(out FlickeringLight _));
             fullLights = Array.ConvertAll(lights, light => light.intensity);
-            table.Setup(data, isBeaten);
+            table.Setup(data, isBeaten, wasPlayed);
             entry.Setup(false, string.Empty, false);
             exit.Setup(!isBeaten, next != null ? next.lines.locked : "Locked. There's snow on the floor in front of it.", true);
         }

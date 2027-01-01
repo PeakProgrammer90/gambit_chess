@@ -32,7 +32,7 @@ namespace GambitDefense.Match
             hand.Refused += _ => player.Play(sounds.refuse);
         }
 
-        public void Speak(string line, AudioClip[] voice) => player.Speak(line, voice, sounds.voiceVolume);
+        public void Speak(string line, TableData speaker) => player.Speak(line, speaker, sounds.voiceVolume);
 
         private void Update()
         {

@@ -38,7 +38,7 @@ namespace GambitDefense.Match
             opponent.Seat(table, boardCamera.View.transform);
             mood.Apply(table);
             opponent.Said += hud.Say;
-            opponent.Said += line => sounds.Speak(line, table.voice);
+            opponent.Said += line => sounds.Speak(line, table);
             tableHud.Setup(table);
             hud.Setup(table, opponent.Portrait, faceStage.Picture);
             hud.OverlayClicked += OnOverlayClicked;
