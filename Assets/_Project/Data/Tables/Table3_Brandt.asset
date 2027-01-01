@@ -61,7 +61,7 @@ MonoBehaviour:
   kingCell: {x: 4, y: 0}
   king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}
   kingStrikes: 3
-  ownMoveCooldown: 8
+  ownMoveCooldown: 4
   pawnWaitTurns: 3
   startMaterial: 140
   waveBonusBase: 10
@@ -74,7 +74,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9db265c3de9d34d4ca34b3f3be326b1a, type: 2}
   waves:
   - infoText: Rooks are new here. Their armour takes 5 off every hit.
-    toughness: 1.2
+    toughness: 1.02
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 1
@@ -87,7 +87,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 1.45
+    toughness: 1.23
     groups:
     - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
       count: 10
@@ -100,7 +100,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
-    toughness: 1.6
+    toughness: 1.36
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 2
@@ -113,7 +113,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 2.1
+    toughness: 1.78
     groups:
     - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
       count: 4
@@ -126,7 +126,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 2.45
+    toughness: 2.08
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 2
@@ -144,7 +144,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 2.8
+    toughness: 2.38
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 6
@@ -162,7 +162,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 3.15
+    toughness: 2.68
     groups:
     - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
       count: 11
@@ -170,7 +170,7 @@ MonoBehaviour:
       spawnInterval: 2
       columns: 
   - infoText: 
-    toughness: 3.65
+    toughness: 3.1
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 5
@@ -183,7 +183,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: The queen is new here. She attacks from every direction.
-    toughness: 3.5
+    toughness: 2.98
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 1
@@ -196,7 +196,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 4
+    toughness: 3.4
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 4
@@ -214,7 +214,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 3.9
+    toughness: 3.31
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 2
@@ -232,7 +232,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 4.2
+    toughness: 3.57
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 5
@@ -250,7 +250,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 4
+    toughness: 3.4
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 2

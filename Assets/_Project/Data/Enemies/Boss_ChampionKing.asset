@@ -19,7 +19,7 @@ MonoBehaviour:
   scale: 2.9
   turn: 0
   leapHeight: 0
-  maxHealth: 3000
+  maxHealth: 2400
   armor: 0
   reward: 0
   behaviour: 0

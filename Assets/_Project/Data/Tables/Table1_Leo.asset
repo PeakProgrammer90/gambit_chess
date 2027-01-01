@@ -61,7 +61,7 @@ MonoBehaviour:
   kingCell: {x: 4, y: 0}
   king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}
   kingStrikes: 3
-  ownMoveCooldown: 8
+  ownMoveCooldown: 4
   pawnWaitTurns: 3
   startMaterial: 60
   waveBonusBase: 10
@@ -72,7 +72,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
   waves:
   - infoText: Pawns only walk straight ahead. Get in their way.
-    toughness: 0.8
+    toughness: 0.83
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
@@ -81,7 +81,7 @@ MonoBehaviour:
       columns: 
   - infoText: If an enemy reaches your king, he takes it himself. He can do that
       three times.
-    toughness: 1
+    toughness: 1.03
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
@@ -89,7 +89,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 1.2
+    toughness: 1.24
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
@@ -102,7 +102,7 @@ MonoBehaviour:
       spawnInterval: 0
       columns: 
   - infoText: Knights are new here. They jump over your pieces.
-    toughness: 1.5
+    toughness: 1.55
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 1.75
+    toughness: 1.81
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
@@ -123,7 +123,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
-    toughness: 1.95
+    toughness: 2.02
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
@@ -136,7 +136,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
-    toughness: 2.2
+    toughness: 2.28
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
@@ -144,7 +144,7 @@ MonoBehaviour:
       spawnInterval: 2
       columns: 
   - infoText: 
-    toughness: 2.4
+    toughness: 2.48
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 8
@@ -157,7 +157,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
-    toughness: 2.6
+    toughness: 2.69
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10

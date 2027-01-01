@@ -4,15 +4,17 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 
 ## Decisions
 - [x] First boss: 500 HP and a move every 4 seconds instead of DESIGN's 2,000 HP and 2 seconds. 1,000 HP was still too much when played
-- [x] Bosses 2 to 4 are also weaker than in DESIGN, because simulated players lost every or nearly every game against DESIGN's values. Kept after playing, except for the Great Rook, which was halved (`Assets/_Project/Data/Enemies/Boss_*`):
+- [x] Bosses 2 to 4 are also weaker than in DESIGN, because simulated players lost every or nearly every game against DESIGN's values. Weakened again after playing (`Assets/_Project/Data/Enemies/Boss_*`):
 
-  | Boss | DESIGN | In the game | Simulated games won |
+  | Boss | DESIGN | In the game | Simulated matches won at this table |
   |---|---|---|---|
-  | The Great Rook (Leo) | 2,000 HP, 2 s | 500 HP, 4 s | 10 of 10 |
-  | The Twin Knights (Mira) | 2 x 1,500 HP, 2 s | 2 x 1,500 HP, 3 s | 4 of 10 |
-  | The Bishop Pair (Brandt) | 2 x 2,000 HP, 2 s | 2 x 2,000 HP, 3 s | 5 of 10 |
-  | The Champion King | 6,000 HP, 2 s | 3,000 HP, 3 s | 6 of 10 |
+  | The Great Rook (Leo) | 2,000 HP, 2 s | 500 HP, 4 s | 45% |
+  | The Twin Knights (Mira) | 2 x 1,500 HP, 2 s | 2 x 1,500 HP, 3 s | 38% |
+  | The Bishop Pair (Brandt) | 2 x 2,000 HP, 2 s | 2 x 1,500 HP, 3 s | 40% |
+  | The Champion King | 6,000 HP, 2 s | 2,400 HP, 3 s | 45% |
 - [x] King's strikes instead of DESIGN's three lives, to be judged by playing: when an enemy beside the king would give check, he takes it, stands on its square until the wave ends and then goes home. Three times per match (`kingStrikes` in `Data/Tables`), never against a boss. Pawns on the last row no longer cost a life, they turn and walk to the king
+- [x] Your own move every 4 seconds instead of DESIGN's 8 (`ownMoveCooldown` in `Data/Tables`), so there is more to do during a wave
+- [x] Difficulty: every opponent should be beaten after 2 to 3 attempts. Waves and bosses are set with simulated players who get about as far at Leo's table as the user did
 - [x] One room for each opponent instead of DESIGN's hub with four tables in one room. Beating an opponent unlocks the door to the next room
 
 ## Look
