@@ -4,8 +4,8 @@
 .opponent { font-size: 27px; padding: 0; margin: 0 0 10px 0; white-space: normal; }
 .heart { width: 62px; height: 78px; margin-right: 10px; background-color: var(--paper-light); background-image: url("Pictures/heart.png"); -unity-background-scale-mode: scale-to-fit; border-width: 3px; border-color: var(--ink); rotate: -3deg; transition-property: rotate, translate; transition-duration: 0.3s; }
 .heart.lost { background-color: var(--ink); -unity-background-image-tint-color: rgb(70, 60, 50); rotate: 9deg; translate: 0 6px; }
-.stat { margin-top: 14px; }
-.coin { width: 40px; height: 40px; background-image: url("Pictures/coin.png"); }
+.stat { margin-top: 14px; flex-wrap: wrap; }
+.coin { width: 40px; height: 40px; flex-shrink: 0; background-image: url("Pictures/coin.png"); }
 .number { font-size: 36px; padding: 0; margin: 0 0 0 8px; }
 .stat-name { font-size: 22px; padding: 0; margin: 6px 0 0 24px; }
 
@@ -53,3 +53,24 @@
 .compact .price { font-size: 24px; min-width: 40px; padding: 0 6px; }
 #waveList { flex-direction: row; flex-wrap: wrap; }
 .wave-row { width: 50%; }
+
+/* Every kind of piece has its colour: a strip under the picture and paint on the piece itself. */
+.piece-icon { background-color: rgb(92, 62, 44); border-width: 3px; border-bottom-width: 9px; border-color: var(--ink); border-bottom-color: var(--paper-dark); }
+
+.info { margin-top: 0; border-color: var(--blue); }
+.info.enemy { border-color: var(--red); }
+.info-picture { width: 58px; height: 80px; }
+.info-title { flex-shrink: 1; margin-left: 12px; }
+.info-side { font-size: 21px; padding: 0; margin: 0; color: var(--blue); }
+.info.enemy .info-side { color: var(--red); }
+.info-health { height: 16px; margin: 10px 0 4px 0; background-color: var(--ink); border-width: 3px; border-color: var(--ink); }
+.info-health-fill { height: 100%; background-color: var(--red); }
+.info .small { margin-top: 8px; }
+
+.volume-row { margin: 0 0 26px 0; }
+.volume-name { font-size: 32px; padding: 0; margin: 0 20px 0 0; }
+.volume { flex-grow: 1; height: 44px; margin: 0; }
+.volume .unity-base-slider__tracker { height: 14px; margin-top: -7px; background-color: var(--paper-dark); border-width: 3px; border-color: var(--ink); border-radius: 0; }
+.volume .unity-base-slider__dragger { width: 26px; height: 44px; margin-top: -22px; background-color: var(--gold); border-width: 4px; border-color: var(--ink); border-radius: 0; }
+.volume .unity-base-slider__dragger-border { display: none; }
+.wave-health { color: var(--red); }

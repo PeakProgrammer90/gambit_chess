@@ -1,15 +1,18 @@
 Shader "Gambit Defense/Woodcut"
 {
-    // Turns light and shadow into cuts of a printing block. The outlines come from WoodcutOutline.shader.
+    // A colour woodcut: light falls in a few printed steps, and fine cuts darken the shadows.
+    // The outlines come from WoodcutOutline.shader.
     Properties
     {
         [MainTexture] _BaseMap ("Picture", 2D) = "white" {}
-        [MainColor] _BaseColor ("Tone", Color) = (1, 1, 1, 1)
-        [Enum(Paper, 0, Red, 1, Gold, 2, Blue, 3, From Picture, 4, From Picture Without Blue, 5)] _Ink ("Ink", Float) = 0
-        [Toggle] _Solid ("Solid Black With Light Outline", Float) = 0
+        [MainColor] _BaseColor ("Color", Color) = (1, 1, 1, 1)
+        _Accent ("Paint On The Upper Part (Alpha: Amount)", Color) = (1, 1, 1, 0)
+        _AccentFrom ("Height In The Model Where The Paint Starts", Float) = 0
+        [Toggle] _Solid ("Light Outline Instead Of Black", Float) = 0
         [Toggle] _Halo ("Light Line Around It", Float) = 0
         [Toggle] _Parts ("Texture Coordinates Number The Parts", Float) = 0
         _Glow ("Glow", Range(0, 1)) = 0
+        _Cuts ("Cuts In The Shadows", Range(0, 1)) = 1
         _CutSize ("Pixels Between Cuts", Range(4, 24)) = 9
         _CutAngle ("Cut Angle", Range(0, 180)) = 90
         _AngleSpread ("Angle Spread Between Objects", Range(0, 180)) = 30
@@ -24,11 +27,13 @@ Shader "Gambit Defense/Woodcut"
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;
-            float _Ink;
+            half4 _Accent;
+            float _AccentFrom;
             float _Solid;
             float _Halo;
             float _Parts;
             half _Glow;
+            half _Cuts;
             float _CutSize;
             float _CutAngle;
             float _AngleSpread;
@@ -67,6 +72,7 @@ Shader "Gambit Defense/Woodcut"
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
                 float2 uv : TEXCOORD2;
+                float height : TEXCOORD3;
             };
 
             Varyings Vert(Attributes input)
@@ -76,10 +82,11 @@ Shader "Gambit Defense/Woodcut"
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.height = input.positionOS.y;
                 return output;
             }
 
-            half Brightness(float3 positionWS, half3 normalWS, float4 positionCS)
+            half3 Lighting(float3 positionWS, half3 normalWS, float4 positionCS)
             {
                 Light sun = GetMainLight(TransformWorldToShadowCoord(positionWS));
                 half3 light = SampleSH(normalWS) + sun.color * (saturate(dot(normalWS, sun.direction)) * sun.shadowAttenuation);
@@ -95,7 +102,7 @@ Shader "Gambit Defense/Woodcut"
                 LIGHT_LOOP_END
                 #endif
 
-                return dot(light, half3(0.3, 0.59, 0.11));
+                return light;
             }
 
             // Where on the surface a point lies: x across the cuts, y along them.
@@ -109,21 +116,12 @@ Shader "Gambit Defense/Woodcut"
                 return float2(place.x * c + place.y * s, place.y * c - place.x * s);
             }
 
-            half3 PickInk(half3 picture, out bool isSpot)
+            // Light falls in a few steps with short transitions, as if every step had its own printing block.
+            half Printed(half tone)
             {
-                float ink = _Ink;
-
-                if (ink > 3.5)
-                {
-                    // Linear colours: strong ones become the matching ink, the rest stays black on paper.
-                    bool isBlue = picture.b > picture.r * 1.7 && picture.b > 0.03;
-                    ink = isBlue ? (_Ink > 4.5 ? 0.0 : 3.0)
-                        : picture.r > picture.g * 4.0 && picture.r > 0.08 ? 1.0
-                        : picture.r > 0.5 && picture.g > 0.18 && picture.b < picture.g * 0.35 ? 2.0 : 0.0;
-                }
-
-                isSpot = ink > 0.5;
-                return ink < 0.5 ? PAPER : ink < 1.5 ? RED : ink < 2.5 ? GOLD : BLUE;
+                half steps = tone * 5.0;
+                half stepped = (floor(steps) + smoothstep(0.3, 0.7, frac(steps))) / 5.0;
+                return lerp(tone, stepped, 0.65);
             }
 
             half4 Frag(Varyings input, bool isFront : SV_IsFrontFace) : SV_Target
@@ -133,31 +131,23 @@ Shader "Gambit Defense/Woodcut"
                 float random = Hash(origin.xz * 7.13 + origin.y * 3.7 + 11.0);
                 // Carved models number their parts, so each one gets its own cuts and outline.
                 random = _Parts > 0.5 ? frac(random + input.uv.x) : random;
-                half3 picture = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
 
-                bool isSpot;
-                half3 ink = PickInk(picture, isSpot);
-                half bright = sqrt(max(picture.r, max(picture.g, picture.b)));
-                half own = isSpot ? 0.35 + 0.5 * bright : bright;
-                half light = Brightness(input.positionWS, normalWS, input.positionCS);
-                half tone = saturate(own * lerp(sqrt(light), 1.0, _Glow) * 1.12);
+                half3 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
+                color = lerp(color, _Accent.rgb, input.height > _AccentFrom ? _Accent.a : 0.0);
+
+                half3 light = Lighting(input.positionWS, normalWS, input.positionCS);
+                half brightness = max(dot(light, half3(0.3, 0.59, 0.11)), 0.0001);
+                half3 hue = lerp(light / brightness, 1.0, _Glow);
+                half tone = Printed(saturate(lerp(sqrt(brightness), 1.0, _Glow)));
+                half3 lit = Tinted(color * hue) * (tone * tone);
+
+                half dark = saturate((1.0 - tone) * 1.2 - 0.12) * CUT_WIDTH * _Cuts;
+                float cuts = dark < 0.05 ? 0.0 : Cuts(CutPlace(input.positionWS - origin, normalWS, random), dark, _CutSize);
+                lit *= 1.0 - cuts * CUT_STRENGTH;
 
                 // Alpha tells the outline pass where one object ends and the next begins.
-                half id = _Halo > 0.5 ? 0.80 : 0.05 + random * 0.40;
-
-                if (_Solid > 0.5)
-                {
-                    // Black wood stays black, only the brightest side gets a few thin cuts.
-                    float glint = tone > 0.93 ? 1.0 - Cuts(CutPlace(input.positionWS - origin, normalWS, random), 0.80, _CutSize * 0.8) : 0.0;
-                    return half4(lerp(BLACK, ink, glint * 0.8), 1.0);
-                }
-
-                half dark = 1.0 - tone;
-                dark = isSpot ? saturate(dark * 1.25 - 0.32) : saturate(dark * 1.32 - 0.16);
-                float2 place = CutPlace(input.positionWS - origin, normalWS, random);
-                float cuts = dark < 0.07 ? 0.0 : Cuts(place, dark, _CutSize);
-                cuts = dark > 0.86 ? 1.0 : cuts;
-                return half4(lerp(ink, BLACK, cuts), id);
+                half id = _Solid > 0.5 ? 1.0 : _Halo > 0.5 ? 0.80 : 0.05 + random * 0.40;
+                return half4(lit, id);
             }
             ENDHLSL
         }

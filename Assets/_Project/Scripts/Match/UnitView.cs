@@ -13,11 +13,14 @@ namespace GambitDefense.Match
         private const float SquashLength = 0.16f;
         private const float DeathLength = 0.55f;
         private const float BarWidth = 0.8f;
+        private const float BaseWidth = 0.9f;
+        private const float UsualScale = 2.1f;
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
         private Transform model;
         private Transform healthFill;
         private GameObject healthBar;
+        private GameObject felt;
         private Vector3 modelScale;
         private Vector3 from;
         private Vector3 to;
@@ -34,7 +37,7 @@ namespace GambitDefense.Match
         /// <summary>Raised when the piece touches the board after dropping in, moving or stomping.</summary>
         public event System.Action<UnitView> Landed;
 
-        public static UnitView Create(Unit unit, Vector3 position, Transform parent)
+        public static UnitView Create(Unit unit, Vector3 position, Transform parent, MatchTheme theme)
         {
             PieceData data = unit.Piece;
             UnitView view = new GameObject(data.prefab.name).AddComponent<UnitView>();
@@ -47,6 +50,8 @@ namespace GambitDefense.Match
             view.modelScale = view.model.localScale;
             view.model.localRotation = Quaternion.Euler(0f, data.turn, 0f) * view.model.localRotation;
             view.model.localPosition = Vector3.up * DropHeight;
+            PieceLook.Paint(view.model.gameObject, data);
+            view.AddFelt(theme.pieceBase, unit is Tower ? theme.ownBase : theme.enemyBase, BaseWidth * Mathf.Max(1f, data.scale / UsualScale));
             return view;
         }
 
@@ -85,6 +90,7 @@ namespace GambitDefense.Match
         public void Topple(Vector3 pushedTowards)
         {
             deathAge = 0f;
+            felt.SetActive(false);
             fallAxis = Vector3.Cross(Vector3.up, pushedTowards.normalized);
 
             if (healthBar != null)
@@ -163,20 +169,35 @@ namespace GambitDefense.Match
             }
         }
 
+        /// <summary>A round piece of felt that shows from afar whose piece this is.</summary>
+        private void AddFelt(Material material, Color color, float width)
+        {
+            felt = CreateQuad(transform, material, color).gameObject;
+            felt.transform.localPosition = Vector3.up * 0.045f;
+            felt.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            felt.transform.localScale = new Vector3(width, width, 1f);
+        }
+
         private Transform CreateBar(Material material, Color color, Vector3 size, float depth)
         {
-            GameObject bar = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            Destroy(bar.GetComponent<Collider>());
-            bar.transform.SetParent(healthBar.transform, false);
-            bar.transform.localPosition = new Vector3(0f, 0f, depth);
-            bar.transform.localScale = size;
-            MeshRenderer meshRenderer = bar.GetComponent<MeshRenderer>();
+            Transform bar = CreateQuad(healthBar.transform, material, color);
+            bar.localPosition = new Vector3(0f, 0f, depth);
+            bar.localScale = size;
+            return bar;
+        }
+
+        private static Transform CreateQuad(Transform parent, Material material, Color color)
+        {
+            GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            Destroy(quad.GetComponent<Collider>());
+            quad.transform.SetParent(parent, false);
+            MeshRenderer meshRenderer = quad.GetComponent<MeshRenderer>();
             meshRenderer.sharedMaterial = material;
             meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             block.SetColor(BaseColor, color);
             meshRenderer.SetPropertyBlock(block);
-            return bar.transform;
+            return quad.transform;
         }
     }
 }

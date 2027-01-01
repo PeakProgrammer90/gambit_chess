@@ -72,7 +72,7 @@ namespace GambitDefense.Core
         public EnemyData Data { get; }
         public override PieceData Piece => Data;
         public float Health { get; private set; }
-        public float MaxHealth => Data.maxHealth;
+        public float MaxHealth { get; }
         public bool IsAlive => Health > 0f && !Removed;
         public EnemyPlan Plan { get; internal set; }
         public int WaitedTurns { get; internal set; }
@@ -82,10 +82,11 @@ namespace GambitDefense.Core
         internal int BeatsUntilSummon;
         internal int BeatsUntilStun;
 
-        internal Enemy(EnemyData data)
+        internal Enemy(EnemyData data, float toughness)
         {
             Data = data;
-            Health = data.maxHealth;
+            // Bosses are balanced one by one and stay as they are.
+            Health = MaxHealth = data.isBoss ? data.maxHealth : data.maxHealth * toughness;
         }
 
         public void TakeDamage(float amount)

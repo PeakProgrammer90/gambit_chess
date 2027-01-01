@@ -26,12 +26,22 @@ namespace GambitDefense.Match
         private VisualElement ownMoveCard;
         private VisualElement ownMoveFill;
         private Label waveTitle;
+        private Label waveHealth;
         private VisualElement waveList;
         private Label message;
         private Button startButton;
         private VisualElement overlay;
         private Label overlayTitle;
         private Label overlayText;
+        private VisualElement volumeRow;
+        private VisualElement info;
+        private VisualElement infoIcon;
+        private Label infoName;
+        private Label infoSide;
+        private Label infoText;
+        private VisualElement infoHealth;
+        private VisualElement infoHealthFill;
+        private Unit shownUnit;
         private Button overlayButton;
         private TypedText speech;
         private VisualElement floating;
@@ -55,6 +65,7 @@ namespace GambitDefense.Match
             ownMoveCard = root.Q("ownMoveCard");
             ownMoveFill = root.Q("ownMoveFill");
             waveTitle = root.Q<Label>("waveTitle");
+            waveHealth = root.Q<Label>("waveHealth");
             waveList = root.Q("waveList");
             message = root.Q<Label>("message");
             startButton = root.Q<Button>("startButton");
@@ -66,6 +77,17 @@ namespace GambitDefense.Match
             floating = root.Q("floating");
             danger = root.Q("danger");
             fade = new ScreenFade(root.Q("fade"));
+            info = root.Q("info");
+            infoIcon = root.Q("infoIcon");
+            infoName = root.Q<Label>("infoName");
+            infoSide = root.Q<Label>("infoSide");
+            infoText = root.Q<Label>("infoText");
+            infoHealth = root.Q("infoHealth");
+            infoHealthFill = root.Q("infoHealthFill");
+            volumeRow = root.Q("volumeRow");
+            Slider volume = root.Q<Slider>("volume");
+            volume.SetValueWithoutNotify(SoundVolume.Level * 100f);
+            volume.RegisterValueChangedCallback(change => SoundVolume.Level = change.newValue / 100f);
             startButton.clicked += () => StartClicked?.Invoke();
             overlayButton.clicked += () => OverlayClicked?.Invoke();
             root.Q<Button>("leaveButton").clicked += () => LeaveClicked?.Invoke();
@@ -167,8 +189,42 @@ namespace GambitDefense.Match
             messageAge = 0f;
         }
 
-        public void ShowOverlay(string title, string text, string button)
+        /// <summary>Describes the piece the player points at, or hides the card for null.</summary>
+        public void ShowInfo(Unit unit)
         {
+            info.EnableInClassList(Hidden, unit == null);
+
+            if (unit == null)
+            {
+                shownUnit = null;
+                return;
+            }
+
+            Enemy enemy = unit as Enemy;
+            infoHealth.EnableInClassList(Hidden, enemy == null);
+
+            if (enemy != null)
+            {
+                infoHealthFill.style.width = Length.Percent(100f * enemy.Health / enemy.MaxHealth);
+            }
+
+            if (unit == shownUnit)
+            {
+                return;
+            }
+
+            shownUnit = unit;
+            infoName.text = unit.Piece.displayName;
+            infoSide.text = enemy == null ? "Your piece" : "Enemy";
+            infoText.text = enemy == null ? ((Tower)unit).Data.description : Describe(enemy);
+            info.EnableInClassList("enemy", enemy != null);
+            infoIcon.Clear();
+            infoIcon.Add(CreateIcon(unit.Piece, "info-picture"));
+        }
+
+        public void ShowOverlay(string title, string text, string button, bool withVolume = false)
+        {
+            volumeRow.EnableInClassList(Hidden, !withVolume);
             overlayTitle.text = title;
             overlayText.text = text;
             overlayButton.text = button;
@@ -190,9 +246,7 @@ namespace GambitDefense.Match
             // Space starts the wave, so cards must not take the keyboard focus.
             Button card = new Button(() => ShopClicked?.Invoke(tower)) { focusable = false };
             card.AddToClassList("shop-card");
-            Image icon = new Image { image = tower.icon, pickingMode = PickingMode.Ignore };
-            icon.AddToClassList("shop-icon");
-            card.Add(icon);
+            card.Add(CreateIcon(tower, "shop-icon"));
             VisualElement text = new VisualElement { pickingMode = PickingMode.Ignore };
             text.AddToClassList("shop-text");
             card.Add(text);
@@ -216,15 +270,16 @@ namespace GambitDefense.Match
         private void ShowWave(MatchSimulation match)
         {
             waveTitle.text = match.Phase == MatchPhase.Build ? "Next wave" : "This wave";
+            float toughness = match.Table.waves[match.WaveIndex].toughness;
+            waveHealth.text = $"Enemy health +{Mathf.RoundToInt((toughness - 1f) * 100f)}%";
+            waveHealth.EnableInClassList(Hidden, toughness < 1.01f);
             waveList.Clear();
 
             foreach (IGrouping<EnemyData, PlannedSpawn> group in match.Spawns.GroupBy(spawn => spawn.Enemy))
             {
                 VisualElement row = new VisualElement();
                 row.AddToClassList("wave-row");
-                Image icon = new Image { image = group.Key.icon };
-                icon.AddToClassList("wave-icon");
-                row.Add(icon);
+                row.Add(CreateIcon(group.Key, "wave-icon"));
                 AddLabel(row, group.Key.isBoss ? group.Key.displayName : $"{group.Count()} x {group.Key.displayName}", "wave-name");
                 waveList.Add(row);
             }
@@ -256,6 +311,29 @@ namespace GambitDefense.Match
             label.PlaceAt(floating, view, position);
             label.schedule.Execute(() => label.AddToClassList("rising")).ExecuteLater(30);
             label.schedule.Execute(label.RemoveFromHierarchy).ExecuteLater(900);
+        }
+
+        private static string Describe(Enemy unit)
+        {
+            EnemyData enemy = unit.Data;
+            string text = $"{unit.MaxHealth:0} health. Moves every {enemy.secondsPerMove:0.#} seconds.";
+            text += enemy.armor > 0f ? $" Armour takes {enemy.armor} off every hit." : string.Empty;
+            return text + (enemy.promotesTo != null ? $" Becomes a {enemy.promotesTo.displayName.ToLowerInvariant()} on row {enemy.promotionRow + 1}." : string.Empty);
+        }
+
+        /// <summary>The picture of a piece on the colour of its kind.</summary>
+        private static Image CreateIcon(PieceData piece, string style)
+        {
+            Image icon = new Image { image = piece.icon, pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("piece-icon");
+            icon.AddToClassList(style);
+
+            if (piece.accent.a > 0f)
+            {
+                icon.style.borderBottomColor = piece.accent;
+            }
+
+            return icon;
         }
 
         private static Label AddLabel(VisualElement parent, string text, string style)

@@ -67,6 +67,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
   waves:
   - infoText: Pawns only walk straight ahead. Get in their way!
+    toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
@@ -74,6 +75,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 1.25
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
@@ -81,6 +83,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 1.5
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 4
@@ -93,6 +96,7 @@ MonoBehaviour:
       spawnInterval: 0
       columns: 
   - infoText: 'New: knights! They jump over your pieces.'
+    toughness: 1.75
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 1
@@ -105,6 +109,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
@@ -112,6 +117,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.25
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
@@ -124,6 +130,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
+    toughness: 2.5
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 6
@@ -131,6 +138,7 @@ MonoBehaviour:
       spawnInterval: 2
       columns: 
   - infoText: 
+    toughness: 2.75
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 8
@@ -143,6 +151,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
+    toughness: 3
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}
       count: 10
@@ -155,6 +164,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 'Boss: the Great Rook! It must not reach your king.'
+    toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: b95897f50836c4eb0a68d9365a4bb7cf, type: 2}
       count: 1

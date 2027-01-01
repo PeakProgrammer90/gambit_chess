@@ -70,6 +70,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d1596916074674dfea9f2fb9c0c8fe85, type: 2}
   waves:
   - infoText: Now he uses everything you have seen so far.
+    toughness: 1.5
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 3
@@ -82,6 +83,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 1.6
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 2
@@ -99,6 +101,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 1.7
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 8
@@ -111,6 +114,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 1.8
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 4
@@ -123,6 +127,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 2
@@ -140,6 +145,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.1
     groups:
     - enemy: {fileID: 11400000, guid: 1193628606d8840f9a8b5cbbd6b1c229, type: 2}
       count: 9
@@ -152,6 +158,7 @@ MonoBehaviour:
       spawnInterval: 4
       columns: 
   - infoText: 
+    toughness: 2.3
     groups:
     - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
       count: 15
@@ -159,6 +166,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.5
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 3
@@ -176,6 +184,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.6
     groups:
     - enemy: {fileID: 11400000, guid: 4b193b867b85e492f8f6c15158e2053e, type: 2}
       count: 8
@@ -193,6 +202,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.8
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 8
@@ -205,6 +215,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.8
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 4
@@ -222,6 +233,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 3
     groups:
     - enemy: {fileID: 11400000, guid: aa173bdcbe9f04f7ab4ff5cf6aed8e86, type: 2}
       count: 6
@@ -239,6 +251,7 @@ MonoBehaviour:
       spawnInterval: 3
       columns: 
   - infoText: 
+    toughness: 3
     groups:
     - enemy: {fileID: 11400000, guid: cb8de731ce97c4ca796af549282eab24, type: 2}
       count: 18
@@ -251,6 +264,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 
+    toughness: 2.9
     groups:
     - enemy: {fileID: 11400000, guid: 8cd545a2f549948398c72766fc320d32, type: 2}
       count: 4
@@ -278,6 +292,7 @@ MonoBehaviour:
       spawnInterval: 1.5
       columns: 
   - infoText: 'Boss: the Champion King! When he calls check, a row of yours freezes.'
+    toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 4c04a984a49ad46dea2e6f5cf3197ccb, type: 2}
       count: 1

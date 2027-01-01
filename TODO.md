@@ -4,7 +4,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 
 ## Decisions
 - [x] First boss: 1,000 HP and a move every 4 seconds instead of DESIGN's 2,000 HP and 2 seconds, which could hardly be beaten
-- [ ] Bosses 2 to 4 are also weaker than in DESIGN, because simulated players lost every or nearly every game against DESIGN's values. Keep or change them after playing (`Assets/_Project/Data/Enemies/Boss_*`):
+- [x] Bosses 2 to 4 are also weaker than in DESIGN, because simulated players lost every or nearly every game against DESIGN's values. Kept after playing: they are about right (`Assets/_Project/Data/Enemies/Boss_*`):
 
   | Boss | DESIGN | In the game | Simulated games won |
   |---|---|---|---|
@@ -25,19 +25,27 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] A different mood for each table, using `Data/MatchTheme`
 
 ## Game
-- [ ] Check the look and speed in the open Unity window, so far it was only tested in a copy
+- [ ] Check the new look and its speed in the open Unity window, so far it was only tested in a copy
 - [x] Sound: pieces on wood, clock ticking, wind outside, a murmur for each opponent
 - [x] Waves and bosses for Mira, Brandt and the Champion (`Data/Tables`)
 - [x] Rook, bishop and queen as pieces to buy
-- [ ] Playtest prices, damage and wave sizes on 16 rows: so far only simulated players tried them
+- [ ] Playtest the tougher waves: so far only simulated players tried them
 - [ ] Listen to the sounds and adjust their volume in `Assets/_Project/Data/Sounds`. They are made by `AudioSources/make_sounds.py` and nobody has heard them yet
-- [ ] A volume setting in the pause menu
+- [x] A volume setting in the pause menu
 
-- Make the opponents more challanging, player should fail at least 1 - 2 times on average. The bosses are about right difficulty wise, but the waves before that are too easy. But by adjusting the waves before more pieces die and the boss becomes harder. There needs to be a balance.
-- Add back more color, keep the shader though, but tone the shader a bit down, it may be a tad bit much, it gets exhausting on the eyes after a while.
-- Add a bit more UI and general contrast along with color, so it is easier to differentiate elements more clearly.
-- Make it a bit darker and moodier. The lights should supply a warm orange hue, that should be the primary source of moody atmosphere.
-- Pieces on the board are hard to tell apart. That makes it hard to actually build a strategy instead of just spamming pieces everywhere.
-- Player can walk through some objects such as the barrels.
-- The player character still looks a bit too blocky.
-- The player does not need a light that strong, just enought to see them.
+## From playing (2026-12-31)
+- [x] Opponents more challenging: every wave now has a toughness that raises the health of its enemies but not the reward, bosses stay as they were. Simulated players win 40 to 52 of 100 matches, so they fail about once or one and a half times first, and lose lives before the boss as well. To adjust: `toughness` of each wave in `Data/Tables`
+
+  | Table | Won before | Won now | Reached the boss now |
+  |---|---|---|---|
+  | Leo | 36 of 48 | 25 of 60 | 39 of 60 |
+  | Mira | 30 of 48 | 27 of 60 | 34 of 60 |
+  | Brandt | 30 of 48 | 31 of 60 | 48 of 60 |
+  | Champion | 14 of 20 | 16 of 40 | 34 of 40 |
+- [x] More colour, and a softer shader: every surface has its own colour, fine cuts only darken the shadows
+- [x] More UI and contrast: a card about the piece under the mouse, colours on the shop cards and in the wave list
+- [x] Darker and moodier, with warm orange lamps as the main light
+- [x] Pieces easy to tell apart: each kind has its own colour, yours stand on blue felt, enemies are black with a light outline, and the camera looks a little more from above
+- [x] The player can no longer walk through barrels, barriers, chairs, the stove and the shelves
+- [x] Rounder player character
+- [x] Weaker light on the player

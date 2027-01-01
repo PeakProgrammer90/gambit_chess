@@ -3,10 +3,9 @@ Shader "Gambit Defense/Woodcut Outline"
     // Full-screen pass: draws the outlines around every shape and prints everything on rough paper.
     Properties
     {
-        _Width ("Line Width At 1080p", Range(0.5, 6)) = 1.9
+        _Width ("Line Width At 1080p", Range(0.5, 6)) = 1.5
         _NormalEdge ("Edge Between Surfaces", Range(0.05, 2)) = 0.55
-        _PaperGrain ("Paper Grain", Range(0, 0.3)) = 0.09
-        _Wear ("Missing Ink", Range(0, 1)) = 0.3
+        _PaperGrain ("Paper Grain", Range(0, 0.3)) = 0.05
     }
     SubShader
     {
@@ -29,7 +28,10 @@ Shader "Gambit Defense/Woodcut Outline"
             float _Width;
             float _NormalEdge;
             float _PaperGrain;
-            float _Wear;
+
+            // How bright the light line around enemy pieces and around the player is.
+            static const half SOLID_HALO = 0.85;
+            static const half PERSON_HALO = 0.16;
 
             static const float2 Around[8] =
             {
@@ -53,7 +55,7 @@ Shader "Gambit Defense/Woodcut Outline"
                 bool isSolid = here.a > 0.95;
                 bool hasHalo = here.a > 0.75;
                 float edge = 0.0;
-                float halo = 0.0;
+                half halo = 0.0;
 
                 for (int i = 0; i < 8; i++)
                 {
@@ -70,18 +72,18 @@ Shader "Gambit Defense/Woodcut Outline"
                     edge = max(edge, differs && isBehind ? 1.0 : 0.0);
 
                     half wide = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv + Around[i] * width * 1.5 / screen).a;
-                    halo = max(halo, step(0.75, wide));
+                    halo = max(halo, wide > 0.95 ? SOLID_HALO : wide > 0.75 ? PERSON_HALO : 0.0);
                 }
 
                 half3 color = here.rgb;
-                half3 cutLine = lerp(BLACK, PAPER, 0.6);
-                color = isSolid ? (edge > 0.5 && halo > 0.5 ? cutLine : color) : (halo > 0.5 && !hasHalo ? PAPER : lerp(color, BLACK, edge));
+                // Black lines hold the picture together, but keep a little of the colour they lie on.
+                half3 blackLine = lerp(BLACK, color, 0.18);
+                color = isSolid ? (edge > 0.5 && halo > 0.5 ? PAPER * 0.6 : color)
+                    : halo > 0.0 && !hasHalo ? lerp(color, PAPER, halo)
+                    : lerp(color, blackLine, edge);
 
-                // Ink does not reach every fibre of the paper.
                 float grain = Noise(spot / 1.7) * 0.6 + Noise(spot / 60.0) * 0.4 - 0.5;
-                float missing = step(1.0 - 0.09 * _Wear, Noise(spot / 1.5)) * step(0.62, Noise(spot / 34.0));
-                bool isInk = dot(color, 1) < 0.1;
-                color = isInk && !isSolid ? lerp(color, PAPER, missing * 0.25) : color * (1.0 + grain * _PaperGrain * 2.0);
+                color *= 1.0 + grain * _PaperGrain * 2.0;
                 return half4(color, 1);
             }
             ENDHLSL

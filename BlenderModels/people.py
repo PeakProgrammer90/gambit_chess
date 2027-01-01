@@ -51,17 +51,23 @@ class Sculpt(Shape):
         uvs = [self.atlas.flat(paint)] * len(points) if isinstance(paint, str) else paint(points, normal.normalized())
         self.face(points, uvs)
 
-    def block(self, levels, paint, cut_corner=1.0):
-        """Stacked rectangles with cut corners: (z, x0, x1, y0, y1) from bottom to top."""
+    def block(self, levels, paint, corner=1.0):
+        """Stacked outlines with round corners: (z, x0, x1, y0, y1) from bottom to top."""
         rings = []
         for z, x0, x1, y0, y1 in levels:
-            c = min(cut_corner, (x1 - x0) * .45, (y1 - y0) * .45)
-            rings.append([Vector(p + (z,)) for p in ((x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c),
-                                                     (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c))])
+            r = min(corner * ROUNDING, (x1 - x0) * .48, (y1 - y0) * .48)
+            ring = []
+            for cx, cy, start in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+                for i in range(CORNER_STEPS + 1):
+                    angle = math.radians(start + 90 * i / CORNER_STEPS)
+                    ring.append(Vector((cx + r * math.cos(angle), cy + r * math.sin(angle), z)))
+            rings.append(ring)
+        count = len(rings[0])
         for a, b in zip(rings, rings[1:]):
-            for i in range(8):
-                j = (i + 1) % 8
-                self.add([a[i], a[j], b[j], b[i]], paint)
+            for i in range(count):
+                j = (i + 1) % count
+                if (a[i] - a[j]).length > 1e-4 or (b[i] - b[j]).length > 1e-4:
+                    self.add([a[i], a[j], b[j], b[i]], paint)
         self.add(rings[0][::-1], paint)
         self.add(rings[-1], paint)
 
@@ -133,6 +139,8 @@ class Sculpt(Shape):
         return self.build(name, Vector((origin[0], origin[1], origin[2] + lift)) * PIXEL, parent)
 
 
+ROUNDING = 2.0   # how much of a side its two corners take
+CORNER_STEPS = 5
 SEATED = -2.0  # a chair is two pixels lower than the hips
 TABLE = 17.1   # height of an arm that rests on a table
 HIP = 12.0
@@ -142,14 +150,14 @@ HIP = 12.0
 
 def player_body(s):
     front, back = cut(PLAYER_FRONT, 4, 8, 11, 13, {"l": "b"}), cut(PLAYER_BACK, 4, 8, 11, 13, {"l": "b", "h": "b"})
-    s.block([(11.4, -4.9, 4.9, -3.1, 3.0), (13, -5.2, 5.2, -3.6, 3.4), (19.5, -5.5, 5.5, -3.9, 3.5), (22.3, -5.7, 5.7, -3.6, 3.4), (23.5, -5.0, 5.0, -3.0, 2.9), (24.3, -3.6, 3.6, -2.1, 2.3)],
+    s.block([(11.2, -4.7, 4.7, -3.2, 3.1), (12.6, -4.6, 4.6, -3.3, 3.2), (15.4, -4.2, 4.2, -3.2, 2.9), (18.6, -4.8, 4.8, -3.7, 3.3), (21.0, -5.2, 5.2, -3.7, 3.4), (22.6, -4.9, 4.9, -3.3, 3.2), (23.7, -3.8, 3.8, -2.7, 2.8), (24.5, -2.4, 2.4, -2.0, 2.2)],
             s.paint(front, back, side=["bbbBbbb"] * 13, top="B", bottom="B", x0=-5.5, z1=24, y0=-3.5), 1.5)
-    s.block([(9.6, -5.4, 5.4, -2.6, 2.6), (12.2, -5.2, 5.2, -2.8, 2.8)], s.paint(fill="l", bottom="n"), 1.2)
+    s.block([(9.8, -4.0, 4.0, -2.4, 2.5), (11.0, -4.4, 4.4, -2.8, 2.8), (12.2, -4.3, 4.3, -2.8, 2.8)], s.paint(fill="l", bottom="n"), 1.2)
     # A frayed hem and creases that are cut like the rest of the print.
-    for i, x in enumerate((-4.6, -3.1, -1.5, .1, 1.7, 3.2, 4.6)):
-        for y in (-3.0, 2.9):
+    for i, x in enumerate((-3.6, -2.4, -1.2, .1, 1.3, 2.5, 3.6)):
+        for y in (-2.9, 2.8):
             s.tuft((x, y, 11.9), (x + .3, y * 1.04, 10.3 - .5 * (i % 2)), 1.6, .5, "b" if y < 0 else "B")
-    for a, b in (((-4.9, -3.7, 14.6), (-1.6, -4.0, 13.6)), ((4.8, -3.7, 16.0), (2.0, -4.1, 14.6)), ((3.6, -3.9, 21.4), (1.6, -4.0, 19.4)), ((-4.2, 3.4, 20.4), (-1.4, 3.6, 18.2)), ((4.4, 3.4, 15.6), (1.2, 3.6, 14.4))):
+    for a, b in (((-3.0, -3.1, 14.8), (-1.0, -3.4, 14.0)), ((3.0, -3.1, 15.8), (1.2, -3.4, 14.8)), ((-2.6, 2.9, 15.6), (-.8, 3.1, 14.6)), ((2.8, 2.9, 16.4), (1.0, 3.1, 15.2))):
         s.tuft(a, b, .5, .35, "k", (0, 1, 0), .1)
     # The open collar: a flap on each side of the bare neck.
     s.block([(22.4, -1.6, 1.6, -3.3, 1.2), (25, -1.7, 1.7, -2.2, 1.6)], s.paint(fill="s"), .7)
@@ -160,7 +168,7 @@ def player_body(s):
 def player_head(s, eyes):
     face = ["hhhhhhhhh", "hhshssshh", "hssssssss", "hsssssssh", "hsssssssh", "hsssssssh", "ssssssssss"]
     side = ["hhhhhhhhh", "hhhhhsssh", "hhhhsssss", "hhhssssss", "hhhssssss", "hhsssssss", "hhhhsssss"]
-    s.block([(23.4, -2.3, 2.3, -3.7, 2.4), (24.6, -3.1, 3.1, -4.5, 3.2), (27, -3.6, 3.6, -4.6, 3.6), (30, -3.7, 3.7, -4.4, 3.8)],
+    s.block([(23.2, -1.5, 1.5, -3.5, 1.8), (23.8, -2.3, 2.3, -4.2, 2.6), (25.0, -3.2, 3.2, -4.6, 3.3), (27, -3.8, 3.8, -4.7, 3.8), (29, -3.9, 3.9, -4.5, 4.0), (30.4, -3.4, 3.4, -4.0, 3.6)],
             s.paint(face, ["hhhhhhhhh"] * 7, side=side, bottom="t", fill="h", x0=-4.5, z1=30, y0=-4.6), 1.25)
     s.tuft((0, -4.2, 26.8), (0, -5.6, 26.0), 1.5, 1.6, "s", (0, 0, 1), .5)
     # Angular eyes under slanted brows, with skin in between, so the look stays grumpy and human.
@@ -172,8 +180,8 @@ def player_head(s, eyes):
     eyes.plate([(-.9, 24.75), (1.0, 24.95), (.9, 24.55), (-.9, 24.35)], -4.75, .9, "k")
 
     # Hair: a heavy cap, a mop at the back and ragged strands exactly where the sprite has them.
-    s.block([(28.2, -4.8, 4.8, -4.3, 4.7), (29.4, -5.5, 5.5, -4.9, 5.2), (30.6, -5.3, 5.3, -4.6, 5.0), (31.6, -4.4, 4.5, -3.6, 4.2), (32.4, -2.7, 2.9, -1.9, 2.6)], s.paint(fill="h", bottom="H"), 2.3)
-    s.block([(22.4, -3.1, 3.1, 2.6, 4.2), (24, -3.9, 3.9, 2.0, 4.9), (28.6, -4.9, 4.9, .6, 5.1)], s.paint(fill="h", bottom="H"), 1.2)
+    s.block([(27.8, -4.5, 4.5, -4.0, 4.5), (29.0, -5.0, 5.0, -4.7, 5.0), (30.3, -4.9, 4.9, -4.6, 4.9), (31.4, -4.2, 4.2, -3.8, 4.2), (32.2, -3.0, 3.0, -2.6, 3.0), (32.7, -1.5, 1.5, -1.2, 1.6)], s.paint(fill="h", bottom="H"), 2.3)
+    s.block([(22.0, -2.2, 2.2, 2.2, 3.8), (23.4, -3.4, 3.4, 1.8, 4.6), (25.6, -4.2, 4.2, 1.2, 5.0), (28.8, -4.8, 4.8, .4, 5.1)], s.paint(fill="h", bottom="H"), 1.2)
     locks = {-1: ["hh", "hh", "hH", "HH", "HH"], 1: ["hh", "hh", "Hh", "HH", "HH"]}
     for side in (-1, 1):
         x0, x1 = sorted((side * 3.3, side * 5.4))
@@ -203,7 +211,7 @@ CAST = {}
 
 def character(name, **values):
     CAST[name] = dict(dict(sleeve="b", sleeve_dark="B", cuff=None, hand="s", hand_dark="t", legs="l", legs_dark="n", shoes="f", shoes_dark="d",
-                           shoulder=(6.65, 23.4), arm=(3.1, 3.7), leg=(3.5, 4.0), head=24.0), **values)
+                           shoulder=(5.9, 22.9), arm=(2.7, 3.0), leg=(2.35, 3.5), head=24.0), **values)
 
 
 character("Player", body=player_body, skull=player_head)
@@ -225,13 +233,13 @@ def arm(s, look, side, seated):
     paint = s.paint(front, side=s_view, top=light, bottom=dark, fill=outer, x0=x - 2, z1=z + .6, y0=-2)
     mid, wrist = z - 4.6, z - 9.4
     start = s.mark()
-    s.block([(mid - .5, x - w * .95, x + w * .95, -d * .95, d * .95), (z - 1.6, x - w, x + w, -d, d), (z - .3, x - w * .9 - side * .2, x + w * .9 - side * .2, -d * .88, d * .88), (z + .7, x - w * .55 - side * .6, x + w * .55 - side * .6, -d * .5, d * .5)], paint, .8)
+    s.block([(mid - .5, x - w * .95, x + w * .95, -d * .95, d * .95), (z - 1.6, x - w, x + w, -d, d), (z - .4, x - w * .9 - side * .2, x + w * .9 - side * .2, -d * .9, d * .9), (z + .3, x - w * .7 - side * .4, x + w * .7 - side * .4, -d * .7, d * .7), (z + .75, x - w * .35 - side * .6, x + w * .35 - side * .6, -d * .35, d * .35)], paint, .8)
     if seated:
         elbow, reach = Vector((x + side * 1.6, -3.6, TABLE - SEATED)), look.get("reach", 1.0)
         hand = Vector((side * (2.6 if side > 0 else 4.2) * reach, -9.6, TABLE - SEATED))
         s.pose(start, (x, 0, z), (x, 0, z), elbow, (0, -1, 0), 4.6)
     start = s.mark()
-    s.block([(wrist, x - w * 1.12, x + w * 1.12, -d * 1.08, d * 1.08), (wrist + 1.6, x - w * 1.1, x + w * 1.1, -d * 1.05, d * 1.05), (mid + .6, x - w * .95, x + w * .95, -d * .95, d * .95)], paint, .8)
+    s.block([(wrist, x - w * .98, x + w * .98, -d * .95, d * .95), (wrist + 1.2, x - w * .92, x + w * .92, -d * .9, d * .9), (mid + .6, x - w * .98, x + w * .98, -d * .98, d * .98)], paint, .8)
     skin = s.paint(fill=look["hand"], bottom=look["hand_dark"])
     s.block([(wrist - 2.5, x - 1.2, x + 1.2, -1.5, 1.3), (wrist - 1.6, x - 1.6, x + 1.6, -1.8, 1.6), (wrist + .2, x - 1.4, x + 1.4, -1.5, 1.4)], skin, .6)
     s.block([(wrist - 1.6, x - side * 1.4 - .55, x - side * 1.4 + .55, -2.3, -.9), (wrist - .1, x - side * 1.1 - .55, x - side * 1.1 + .55, -2.0, -.6)], skin, .25)
@@ -249,19 +257,19 @@ def leg(s, look, side, seated):
     light, dark = look["legs"], look["legs_dark"]
     paint = s.paint([light * 4] * 11, left=[(light if side > 0 else dark) * 5] * 11, right=[(light if side < 0 else dark) * 5] * 11, fill=light if seated else dark, x0=x - 2, z1=12, y0=-2.4)
     start = s.mark()
-    s.block([(6.4, x - w, x + w, -d, d), (11.6, x - w, x + w, -d, d)], paint, .7)
+    s.block([(6.2, x - w * .86, x + w * .86, -d * .86, d * .9), (8.5, x - w * .96, x + w * .96, -d * .95, d * .98), (11.6, x - w, x + w, -d, d)], paint, 1.0)
     if seated:
         hip, knee, foot = Vector((x, .4, 12)), Vector((x * 1.2, -6.2, 12.2)), Vector((x * 1.25, -6.6, 2 - SEATED))
         s.pose(start, (x, 0, 11.6), hip, knee, (0, 0, 1), 5.2)
     start = s.mark()
-    s.block([(1.6, x - w * 1.02, x + w * 1.02, -d, d * 1.05), (6.8, x - w, x + w, -d, d)], paint, .7)
+    s.block([(1.4, x - w * .78, x + w * .78, -d * .74, d * .84), (4.6, x - w * .86, x + w * .86, -d * .8, d * .98), (6.8, x - w * .87, x + w * .87, -d * .86, d * .9)], paint, 1.0)
     if seated:
         s.pose(start, (x, 0, 6.8), knee + Vector((0, 0, .6)), foot, (0, -1, 0), 4.8)
     start = s.mark()
     shoe = s.paint([look["shoes"] * 8] + [look["shoes_dark"] * 8], side=[look["shoes"] * 9] + [look["shoes_dark"] * 9], top=look["shoes"], bottom=look["shoes_dark"],
                    fill=look["shoes"], x0=x - 4, z1=1.7, y0=-5.6)
-    x0, x1 = sorted((x - side * w, x + side * (w + 1.7)))
-    s.block([(0, x0, x1, -5.4, 2.6), (.9, x0, x1, -5.6, 2.7), (1.7, x0 + .2, x1 - .4, -4.4, 2.6), (2.3, x - w * .95, x + w * .95, -2.6, 2.4)], shoe, 1.0)
+    x0, x1 = sorted((x - side * w * .95, x + side * (w + .7)))
+    s.block([(0, x0 + .1, x1 - .1, -5.0, 2.4), (.5, x0, x1, -5.3, 2.6), (1.3, x0 + .1, x1 - .1, -5.0, 2.6), (2.0, x0 + .3, x1 - .4, -3.8, 2.5), (2.7, x - w * .84, x + w * .84, -2.1, 2.2)], shoe, 1.1)
     if seated:
         for v in s.verts[start:]:
             v.xyz = v + Vector((x * .25, -6.6, -SEATED))

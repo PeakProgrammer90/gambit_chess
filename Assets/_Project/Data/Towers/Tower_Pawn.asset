@@ -16,9 +16,11 @@ MonoBehaviour:
   displayName: Pawn
   icon: {fileID: 2800000, guid: fa09739dd829b4df4817bbcada89b219, type: 3}
   prefab: {fileID: 5644132666713611804, guid: b20892a277f4b4d7ca3ee1d99e24d676, type: 3}
-  scale: 2.1
+  scale: 1.95
   turn: 0
   leapHeight: 0
+  accent: {r: 0, g: 0, b: 0, a: 0}
+  accentFrom: 0.5
   description: Hits up to 3 squares diagonally ahead. Holds up enemy pawns.
   cost: 10
   attackMode: 0

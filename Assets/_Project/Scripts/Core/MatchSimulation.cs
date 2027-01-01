@@ -611,7 +611,7 @@ namespace GambitDefense.Core
 
         private Enemy CreateEnemy(EnemyData data, Vector2Int cell)
         {
-            Enemy enemy = new Enemy(data)
+            Enemy enemy = new Enemy(data, Table.waves[WaveIndex].toughness)
             {
                 BeatsUntilMove = ToBeats(data.secondsPerMove),
                 BeatsUntilSummon = ToBeats(data.summonInterval),

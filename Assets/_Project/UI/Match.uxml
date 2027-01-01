@@ -11,8 +11,10 @@
                 <ui:VisualElement class="row stat">
                     <ui:VisualElement class="coin" />
                     <ui:Label name="material" class="number" />
-                    <ui:Label text="Wave" class="stat-name" />
-                    <ui:Label name="wave" class="number" />
+                    <ui:VisualElement class="row">
+                        <ui:Label text="Wave" class="stat-name" />
+                        <ui:Label name="wave" class="number" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="ownMoveCard" class="paper row own-move">
@@ -25,6 +27,19 @@
                     <ui:Label name="ownMove" class="small" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:VisualElement name="info" class="paper info hidden" picking-mode="Ignore">
+                <ui:VisualElement class="row" picking-mode="Ignore">
+                    <ui:VisualElement name="infoIcon" picking-mode="Ignore" />
+                    <ui:VisualElement class="info-title" picking-mode="Ignore">
+                        <ui:Label name="infoName" class="heading" picking-mode="Ignore" />
+                        <ui:Label name="infoSide" class="info-side" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="infoHealth" class="info-health" picking-mode="Ignore">
+                    <ui:VisualElement name="infoHealthFill" class="info-health-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="infoText" class="small" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="right-column" picking-mode="Ignore">
             <ui:VisualElement name="shop" picking-mode="Ignore" />
@@ -32,6 +47,7 @@
             <ui:VisualElement class="spacer" picking-mode="Ignore" />
             <ui:VisualElement class="paper">
                 <ui:Label name="waveTitle" class="heading" />
+                <ui:Label name="waveHealth" class="small wave-health" />
                 <ui:VisualElement name="waveList" />
             </ui:VisualElement>
             <ui:Button name="startButton" class="main-button" focusable="false" />
@@ -47,6 +63,10 @@
             <ui:VisualElement class="paper overlay-paper">
                 <ui:Label name="overlayTitle" class="overlay-title" />
                 <ui:Label name="overlayText" class="overlay-text" />
+                <ui:VisualElement name="volumeRow" class="row volume-row">
+                    <ui:Label text="Volume" class="volume-name" />
+                    <ui:Slider name="volume" class="volume" low-value="0" high-value="100" focusable="false" />
+                </ui:VisualElement>
                 <ui:Button name="overlayButton" class="main-button" focusable="false" />
                 <ui:Button name="leaveButton" text="Back to the hall" class="second-button" focusable="false" />
             </ui:VisualElement>

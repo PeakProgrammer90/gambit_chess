@@ -20,6 +20,8 @@ namespace GambitDefense.Core
     {
         [Tooltip("Shown when the wave starts, for example to introduce a new enemy.")]
         public string infoText;
+        [Tooltip("Multiplies the health of all enemies in this wave except bosses. The reward stays the same.")]
+        [Min(0.1f)] public float toughness = 1f;
         public List<WaveGroup> groups = new List<WaveGroup>();
     }
 

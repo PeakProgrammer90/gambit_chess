@@ -69,7 +69,9 @@ namespace GambitDefense.Match
             }
 
             clock.IsRunning = Match.Phase == MatchPhase.Wave && !paused;
-            marks.Draw(Match, Hand, GetPointedCell());
+            Vector2Int? pointed = GetPointedCell();
+            marks.Draw(Match, Hand, pointed);
+            hud.ShowInfo(pointed is Vector2Int cell ? Match.Board[cell] : null);
             hud.Refresh(Match, Hand);
         }
 
@@ -112,7 +114,7 @@ namespace GambitDefense.Match
 
             if (paused)
             {
-                hud.ShowOverlay("Paused", string.Empty, "Continue");
+                hud.ShowOverlay("Paused", string.Empty, "Continue", true);
             }
             else
             {

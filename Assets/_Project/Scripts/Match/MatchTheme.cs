@@ -13,6 +13,8 @@ namespace GambitDefense.Match
         public Color ownMoveWaiting = Color.gray;
         public Color stomp = Color.white;
         public Color ownChips = Color.white;
+        [Tooltip("The round felt under the player's pieces.")]
+        public Color ownBase = Color.blue;
 
         [Header("Enemy")]
         public Color spawn = Color.yellow;
@@ -20,6 +22,11 @@ namespace GambitDefense.Match
         public Color danger = Color.red;
         public Color enemyChips = Color.black;
         public Color dust = Color.white;
+        [Tooltip("The round felt under enemy pieces.")]
+        public Color enemyBase = Color.red;
+
+        [Header("Pieces")]
+        public Material pieceBase;
 
         [Header("Health")]
         public Material healthBar;

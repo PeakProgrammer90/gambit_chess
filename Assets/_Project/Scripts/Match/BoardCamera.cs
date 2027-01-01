@@ -16,7 +16,7 @@ namespace GambitDefense.Match
         private const float LeanStep = 0.34f;
 
         [Tooltip("View from the chair. 90 looks straight down, smaller values show more depth.")]
-        [SerializeField, Range(20f, 90f)] private float seatedTilt = 45f;
+        [SerializeField, Range(20f, 90f)] private float seatedTilt = 50f;
         [Tooltip("View while leaning over the board with the mouse wheel.")]
         [SerializeField, Range(20f, 90f)] private float leaningTilt = 62f;
         [Tooltip("Part of the screen the scene may fill, from 0 to 1. The rest belongs to the HUD.")]

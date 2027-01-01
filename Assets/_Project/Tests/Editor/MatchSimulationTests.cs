@@ -405,6 +405,20 @@ namespace GambitDefense.Tests
             Assert.That(enemy.Health, Is.EqualTo(data.maxHealth - 16f));
         }
 
+        [TestCase(false, 2.5f)]
+        [TestCase(true, 1f)]
+        public void ToughWavesRaiseTheHealthOfAllButBosses(bool isBoss, float expected)
+        {
+            EnemyData data = Enemy(PieceType.Rook, new MovePattern(1, Straight));
+            data.isBoss = isBoss;
+            MatchSimulation match = CreateMatch(data);
+            match.Table.waves[0].toughness = 2.5f;
+            match.StartWave();
+            match.Tick(1f);
+            Assert.That(match.Enemies[0].MaxHealth, Is.EqualTo(data.maxHealth * expected));
+            Assert.That(match.Enemies[0].Health, Is.EqualTo(match.Enemies[0].MaxHealth));
+        }
+
         [Test]
         public void OwnPiecesBlockAttackLinesButKnightsJump()
         {

@@ -19,6 +19,8 @@ MonoBehaviour:
   scale: 2.1
   turn: 0
   leapHeight: 0
+  accent: {r: 0.18431373, g: 0.70980394, b: 0.64705884, a: 1}
+  accentFrom: 0.55
   description: Shoots through every enemy on its row and column.
   cost: 50
   attackMode: 1

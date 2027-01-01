@@ -19,6 +19,8 @@ MonoBehaviour:
   scale: 2.1
   turn: 0
   leapHeight: 0
+  accent: {r: 0.9490196, g: 0.77254903, b: 0.23921569, a: 1}
+  accentFrom: 0.5
   description: Hits the 8 squares around him.
   cost: 0
   attackMode: 0

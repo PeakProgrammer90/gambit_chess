@@ -1,15 +1,21 @@
 #ifndef GAMBIT_WOODCUT_INK
 #define GAMBIT_WOODCUT_INK
 
-// The only colours of the print. Change them here and the whole 3D world follows.
-// Blue belongs to the player, red to danger and gold to the enemy's next moves.
-// Each table may tint its paper through this global colour, see TableMood.
-half4 _PaperTint;
-#define PAPER lerp(half3(0.725, 0.603, 0.392), _PaperTint.rgb, _PaperTint.a)
+// Every surface is printed in its own colour. These inks are the ones all surfaces share.
+#define PAPER half3(0.725, 0.603, 0.392)
 #define BLACK half3(0.0070, 0.0050, 0.0044)
-#define RED   half3(0.448, 0.0160, 0.0072)
-#define GOLD  half3(0.708, 0.319, 0.0273)
-#define BLUE  half3(0.0513, 0.171, 0.474)
+
+// How strongly the cuts darken a surface, and how much of it they may cover at most.
+#define CUT_STRENGTH 0.42
+#define CUT_WIDTH 0.55
+
+// Each table may tint its print through this global colour, see TableMood.
+half4 _PaperTint;
+
+half3 Tinted(half3 color)
+{
+    return color * lerp(half3(1, 1, 1), _PaperTint.rgb / PAPER, _PaperTint.a * 0.5);
+}
 
 float Hash(float2 p)
 {

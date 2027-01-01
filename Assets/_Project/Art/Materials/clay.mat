@@ -42,15 +42,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AccentFrom: 0
     - _AngleSpread: 30
     - _CutAngle: 90
     - _CutSize: 9
+    - _Cuts: 1
     - _Glow: 0
     - _Halo: 0
     - _Ink: 5
     - _Parts: 0
     - _Solid: 0
     m_Colors:
+    - _Accent: {r: 1, g: 1, b: 1, a: 0}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

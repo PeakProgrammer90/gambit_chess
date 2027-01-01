@@ -50,7 +50,7 @@ namespace GambitDefense.Match
 
         private void Add(Unit unit)
         {
-            UnitView view = UnitView.Create(unit, board.GetPosition(unit.Cell), transform);
+            UnitView view = UnitView.Create(unit, board.GetPosition(unit.Cell), transform, theme);
             view.Landed += OnLanded;
             views.Add(unit, view);
         }
