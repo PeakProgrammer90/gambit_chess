@@ -12,18 +12,21 @@ namespace GambitDefense.Core
         public int Rows { get; }
         public int BuildRows { get; }
         public int SpawnRows { get; }
-        public Vector2Int KingCell { get; }
+        /// <summary>Where the king starts and where he returns after every wave.</summary>
+        public Vector2Int KingHome { get; }
+        /// <summary>Where the king stands right now.</summary>
+        public Vector2Int KingCell { get; private set; }
 
         /// <summary>Changes whenever one of the player's pieces appears, disappears or moves.</summary>
         public int TowerVersion { get; private set; }
 
-        public Board(int columns, int rows, int buildRows, int spawnRows, Vector2Int kingCell)
+        public Board(int columns, int rows, int buildRows, int spawnRows, Vector2Int kingHome)
         {
             Columns = columns;
             Rows = rows;
             BuildRows = buildRows;
             SpawnRows = spawnRows;
-            KingCell = kingCell;
+            KingHome = KingCell = kingHome;
             units = new Unit[columns, rows];
         }
 
@@ -43,6 +46,12 @@ namespace GambitDefense.Core
         {
             units[cell.x, cell.y] = unit;
             unit.Cell = cell;
+
+            if (unit is Tower { IsKing: true })
+            {
+                KingCell = cell;
+            }
+
             MarkChanged(unit);
         }
 
@@ -138,7 +147,8 @@ namespace GambitDefense.Core
             }
         }
 
-        private bool IsOwnMoveZone(Vector2Int cell) => Contains(cell) && !IsSpawnZone(cell);
+        /// <summary>The square of the king stays free for him while he is out.</summary>
+        private bool IsOwnMoveZone(Vector2Int cell) => Contains(cell) && !IsSpawnZone(cell) && cell != KingHome;
 
         private bool IsCapturable(Vector2Int cell) => this[cell] is Enemy enemy && !enemy.Data.isBoss;
 

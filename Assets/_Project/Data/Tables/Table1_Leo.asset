@@ -60,7 +60,7 @@ MonoBehaviour:
   spawnRows: 2
   kingCell: {x: 4, y: 0}
   king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}
-  lives: 3
+  kingStrikes: 3
   ownMoveCooldown: 8
   pawnWaitTurns: 3
   startMaterial: 60
@@ -79,7 +79,8 @@ MonoBehaviour:
       startDelay: 0
       spawnInterval: 1.5
       columns: 
-  - infoText: 
+  - infoText: If an enemy reaches your king, he takes it himself. He can do that
+      three times.
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}

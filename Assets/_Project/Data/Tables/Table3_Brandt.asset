@@ -60,7 +60,7 @@ MonoBehaviour:
   spawnRows: 2
   kingCell: {x: 4, y: 0}
   king: {fileID: 11400000, guid: bb7ff2adce57e4b6387e0a2990ee6276, type: 2}
-  lives: 3
+  kingStrikes: 3
   ownMoveCooldown: 8
   pawnWaitTurns: 3
   startMaterial: 140

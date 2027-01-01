@@ -16,7 +16,8 @@ namespace GambitDefense.Core
     {
         Shot,
         CapturedByPlayer,
-        GaveCheck
+        /// <summary>It reached the king, and he took it himself.</summary>
+        StruckByKing
     }
 
     /// <summary>
@@ -28,6 +29,8 @@ namespace GambitDefense.Core
         public const float BeatLength = 0.5f;
         private const int StepsPerBeat = 10;
         private const float StepLength = BeatLength / StepsPerBeat;
+        /// <summary>A wave never ends sooner after a strike, so the player sees the king out on the board.</summary>
+        private const float PauseAfterStrike = 1.5f;
         private static readonly int[] SoldierSides = { 0, 1, -1 };
 
         private readonly System.Random random;
@@ -40,6 +43,7 @@ namespace GambitDefense.Core
         private readonly List<Vector2Int> cells = new List<Vector2Int>();
         private readonly List<int> rows = new List<int>();
         private float unprocessedTime;
+        private float untilWaveMayEnd;
         private int step;
         private int beat;
         private int nextSpawn;
@@ -48,7 +52,8 @@ namespace GambitDefense.Core
         public Board Board { get; }
         public MatchPhase Phase { get; private set; }
         public int Material { get; private set; }
-        public int Lives { get; private set; }
+        /// <summary>How often the king can still take an enemy that reached him.</summary>
+        public int KingStrikes { get; private set; }
 
         /// <summary>Counted from 0. During the build phase this is the wave that comes next.</summary>
         public int WaveIndex { get; private set; }
@@ -87,7 +92,7 @@ namespace GambitDefense.Core
             Board = new Board(table.columns, table.rows, table.buildRows, table.spawnRows, table.kingCell);
             planner = new EnemyPlanner(Board, table.pawnWaitTurns);
             Material = table.startMaterial;
-            Lives = table.lives;
+            KingStrikes = table.kingStrikes;
 
             Tower king = new Tower(table.king);
             towers.Add(king);
@@ -190,6 +195,7 @@ namespace GambitDefense.Core
         private void Step()
         {
             OwnMoveCooldown = Mathf.Max(0f, OwnMoveCooldown - StepLength);
+            untilWaveMayEnd = Mathf.Max(0f, untilWaveMayEnd - StepLength);
 
             if (step++ % StepsPerBeat == 0)
             {
@@ -203,7 +209,7 @@ namespace GambitDefense.Core
 
             ActTowers();
 
-            if (nextSpawn >= spawns.Count && enemies.Count == 0)
+            if (nextSpawn >= spawns.Count && enemies.Count == 0 && untilWaveMayEnd <= 0f)
             {
                 FinishWave();
             }
@@ -325,13 +331,13 @@ namespace GambitDefense.Core
                     enemy.WaitedTurns = 0;
                     EnemyMoved?.Invoke(enemy);
 
-                    if (plan.BreaksThrough)
-                    {
-                        GiveCheck(enemy);
-                    }
-                    else if (enemy.Data.promotesTo != null && enemy.Cell.y <= enemy.Data.promotionRow)
+                    if (enemy.Data.promotesTo != null && enemy.Cell.y <= enemy.Data.promotionRow)
                     {
                         Promote(enemy);
+                    }
+                    else if (enemy.Data.behaviour == EnemyBehaviour.MarchForward && enemy.Cell.y == 0)
+                    {
+                        enemy.HasTurned = true;
                     }
 
                     break;
@@ -352,13 +358,34 @@ namespace GambitDefense.Core
 
         private void GiveCheck(Enemy enemy)
         {
-            Lives = enemy.Data.isBoss ? 0 : Lives - 1;
-            RemoveEnemy(enemy, EnemyExit.GaveCheck);
-
-            if (Lives <= 0)
+            if (enemy.Data.isBoss || KingStrikes <= 0)
             {
                 SetPhase(MatchPhase.Lost);
+                return;
             }
+
+            // The king captures like in chess: he takes the square and stays there until the wave is over.
+            KingStrikes--;
+            untilWaveMayEnd = PauseAfterStrike;
+            RemoveEnemy(enemy, EnemyExit.StruckByKing);
+            MoveKing(enemy.Cell);
+
+            // Whoever he now stands next to needs a full turn first, so one strike never triggers the next at once.
+            foreach (Enemy other in enemies)
+            {
+                if (Board.IsNextToKing(other.Cell))
+                {
+                    // Enemies later in this beat still count it down.
+                    bool comesLater = turnOrder.IndexOf(other) > turnOrder.IndexOf(enemy);
+                    other.BeatsUntilMove = ToBeats(other.Data.secondsPerMove) + (comesLater ? 1 : 0);
+                }
+            }
+        }
+
+        private void MoveKing(Vector2Int cell)
+        {
+            Board.Move(King, cell);
+            TowerMoved?.Invoke(King);
         }
 
         private void ActTowers()
@@ -539,6 +566,11 @@ namespace GambitDefense.Core
                 }
             }
 
+            if (Board.KingCell != Board.KingHome)
+            {
+                MoveKing(Board.KingHome);
+            }
+
             Material += Table.waveBonusBase + Table.waveBonusPerWave * (WaveIndex + 1);
 
             if (WaveIndex + 1 >= Table.waves.Count)
@@ -636,7 +668,7 @@ namespace GambitDefense.Core
             enemies.Remove(enemy);
             Board.Remove(enemy);
 
-            if (exit != EnemyExit.GaveCheck)
+            if (exit != EnemyExit.StruckByKing)
             {
                 Material += enemy.Data.reward;
             }

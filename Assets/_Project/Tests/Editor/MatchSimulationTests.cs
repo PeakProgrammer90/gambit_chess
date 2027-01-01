@@ -35,17 +35,104 @@ namespace GambitDefense.Tests
         }
 
         [Test]
-        public void EnemyPawnWalksStraightAndCostsALifeOnTheLastRow()
+        public void EnemyPawnWalksStraightThenTurnsToTheKing()
         {
             MatchSimulation match = StartMatch(Enemy(PieceType.Pawn, new MovePattern(1, Vector2Int.down)), out Enemy pawn, 0);
-            HashSet<int> columns = new HashSet<int> { pawn.Cell.x };
-            match.EnemyMoved += enemy => columns.Add(enemy.Cell.x);
+            List<Vector2Int> way = new List<Vector2Int>();
+            match.EnemyMoved += enemy => way.Add(enemy.Cell);
 
             Run(match, 60f);
 
-            Assert.That(columns, Is.EqualTo(new[] { 0 }));
-            Assert.That(match.Lives, Is.EqualTo(match.Table.lives - 1));
-            Assert.That(match.Phase, Is.EqualTo(MatchPhase.Won), "Losing a life must not stop the wave from ending.");
+            Assert.That(way.Where(cell => cell.y > 0).All(cell => cell.x == 0), "It must not leave its column before the last row.");
+            Assert.That(way.Last(), Is.EqualTo(new Vector2Int(3, 0)), "It walks along the last row up to the king.");
+            Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 1));
+            Assert.That(match.Phase, Is.EqualTo(MatchPhase.Won), "A strike must not stop the wave from ending.");
+        }
+
+        [Test]
+        public void KingTakesTheSquareAndReturnsAfterTheWave()
+        {
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Rook, new MovePattern(4, Straight)), 2);
+            match.Table.waves[0].groups[0].spawnInterval = 30f;
+            match = new MatchSimulation(match.Table, 1);
+            Vector2Int struck = default;
+            match.EnemyRemoved += (enemy, exit) => struck = exit == EnemyExit.StruckByKing ? enemy.Cell : struck;
+            match.StartWave();
+
+            for (float time = 0f; time < 29f; time += 0.05f)
+            {
+                match.Tick(0.05f);
+            }
+
+            Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 1));
+            Assert.That(struck, Is.Not.EqualTo(match.Table.kingCell));
+            Assert.That(match.King.Cell, Is.EqualTo(struck), "He stays where he struck while the wave runs.");
+            Assert.That(match.Board.KingCell, Is.EqualTo(struck), "Enemies must look for him there.");
+
+            Run(match, 120f);
+            Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 2));
+            Assert.That(match.King.Cell, Is.EqualTo(match.Table.kingCell));
+            Assert.That(match.Board[match.Table.kingCell], Is.EqualTo(match.King));
+        }
+
+        [Test]
+        public void EnemyAfterTheLastStrikeIsCheckmate()
+        {
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Rook, new MovePattern(4, Straight)), 4);
+            match.Table.kingStrikes = 3;
+            match = new MatchSimulation(match.Table, 1);
+            int struck = 0;
+            match.EnemyRemoved += (_, exit) => struck += exit == EnemyExit.StruckByKing ? 1 : 0;
+            match.StartWave();
+            Run(match, 120f);
+
+            Assert.That(struck, Is.EqualTo(3));
+            Assert.That(match.Phase, Is.EqualTo(MatchPhase.Lost));
+        }
+
+        [Test]
+        public void StrikesNeverFollowEachOtherAtOnce()
+        {
+            for (int seed = 0; seed < 20; seed++)
+            {
+                MatchSimulation match = CreateMatch(Enemy(PieceType.Rook, new MovePattern(4, Straight)), 8, seed);
+                float now = 0f;
+                float last = -10f;
+                float shortest = 10f;
+                match.EnemyRemoved += (_, _) =>
+                {
+                    shortest = Mathf.Min(shortest, now - last);
+                    last = now;
+                };
+                match.StartWave();
+
+                for (; now < 120f; now += 0.05f)
+                {
+                    match.Tick(0.05f);
+                }
+
+                Assert.That(shortest, Is.GreaterThan(0.9f), $"Seed {seed}: no time to react.");
+            }
+        }
+
+        [Test]
+        public void OwnPieceCannotTakeTheSquareOfTheAbsentKing()
+        {
+            MatchSimulation match = CreateMatch(Enemy(PieceType.Rook, new MovePattern(4, Straight)), 2);
+            match.Table.waves[0].groups[0].spawnInterval = 40f;
+            match = new MatchSimulation(match.Table, 1);
+            TowerData rook = Tower(PieceType.Rook, 0f);
+            rook.ownMove = new MovePattern(14, Straight);
+            match.TryBuy(rook, new Vector2Int(0, 0));
+            match.StartWave();
+
+            for (float time = 0f; time < 35f; time += 0.05f)
+            {
+                match.Tick(0.05f);
+            }
+
+            Assert.That(match.King.Cell, Is.Not.EqualTo(match.Table.kingCell));
+            Assert.That(match.TryOwnMove(match.Towers[1], match.Table.kingCell), Is.False);
         }
 
         [Test]
@@ -94,7 +181,7 @@ namespace GambitDefense.Tests
             Run(match, 120f);
 
             Assert.That(captures, Is.Zero);
-            Assert.That(match.Lives, Is.EqualTo(match.Table.lives - 1), "It must have reached the king through the gap.");
+            Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 1), "It must have reached the king through the gap.");
         }
 
         [Test]
@@ -113,7 +200,7 @@ namespace GambitDefense.Tests
             Run(match, 120f);
 
             Assert.That(captures, Is.EqualTo(1));
-            Assert.That(match.Lives, Is.EqualTo(match.Table.lives - 1));
+            Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 1));
         }
 
         [TestCase(PieceType.Knight)]
@@ -131,7 +218,7 @@ namespace GambitDefense.Tests
                 match.StartWave();
                 Run(match, 120f);
                 Assert.That(match.Phase, Is.EqualTo(MatchPhase.Won), $"Seed {seed} never finished.");
-                Assert.That(match.Lives, Is.EqualTo(match.Table.lives - 1));
+                Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 1));
             }
         }
 
@@ -147,7 +234,7 @@ namespace GambitDefense.Tests
             Run(match, 60f);
 
             Assert.That(cell, Is.EqualTo(new Vector2Int(0, 3)));
-            Assert.That(match.Lives, Is.EqualTo(match.Table.lives - 1), "The queen goes on to the king.");
+            Assert.That(match.KingStrikes, Is.EqualTo(match.Table.kingStrikes - 1), "The queen goes on to the king.");
         }
 
         [Test]
@@ -466,7 +553,7 @@ namespace GambitDefense.Tests
             TableData table = Create<TableData>();
             table.king = Tower(PieceType.King, 0f);
             table.startMaterial = 1000;
-            table.lives = count + 2;
+            table.kingStrikes = count + 2;
             WaveData wave = new WaveData();
             wave.groups.Add(new WaveGroup { enemy = enemy, count = count });
             table.waves.Add(wave);

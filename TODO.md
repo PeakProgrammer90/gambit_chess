@@ -12,6 +12,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
   | The Twin Knights (Mira) | 2 x 1,500 HP, 2 s | 2 x 1,500 HP, 3 s | 4 of 10 |
   | The Bishop Pair (Brandt) | 2 x 2,000 HP, 2 s | 2 x 2,000 HP, 3 s | 5 of 10 |
   | The Champion King | 6,000 HP, 2 s | 3,000 HP, 3 s | 6 of 10 |
+- [x] King's strikes instead of DESIGN's three lives, to be judged by playing: when an enemy beside the king would give check, he takes it, stands on its square until the wave ends and then goes home. Three times per match (`kingStrikes` in `Data/Tables`), never against a boss. Pawns on the last row no longer cost a life, they turn and walk to the king
 - [x] One room for each opponent instead of DESIGN's hub with four tables in one room. Beating an opponent unlocks the door to the next room
 
 ## Look
@@ -31,7 +32,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] Waves and bosses for Mira, Brandt and the Champion (`Data/Tables`)
 - [x] Rook, bishop and queen as pieces to buy
 - [x] Waves easier after playing (stuck at wave 3 of Leo): 20% less enemy health in the first three waves of every table, about 13% in the rest, bosses unchanged
-- [ ] Playtest the easier waves
+- [ ] Playtest the easier waves and the king's strikes
 - [ ] Listen to the sounds and adjust their volume in `Assets/_Project/Data/Sounds`. They are made by `AudioSources/make_sounds.py` and nobody has heard them yet
 - [x] A volume setting in the pause menu
 

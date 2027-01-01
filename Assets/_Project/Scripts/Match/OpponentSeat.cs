@@ -71,7 +71,7 @@ namespace GambitDefense.Match
 
         private void OnEnemyRemoved(Enemy enemy, EnemyExit exit)
         {
-            if (exit == EnemyExit.GaveCheck)
+            if (exit == EnemyExit.StruckByKing)
             {
                 React(person.Nod, lines.gaveCheck);
             }

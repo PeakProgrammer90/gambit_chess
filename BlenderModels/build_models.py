@@ -18,6 +18,7 @@ from mathutils import Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures
 from cabin import CABIN
+from crown import CROWN
 from mountain import MOUNTAIN
 from opponents import OPPONENTS, opponent
 from people import person
@@ -59,7 +60,7 @@ def main():
         cast.append(opponent(name))
     for seated in (True, False):
         cast.append(person("Player", seated))
-    for make in PROPS + CABIN + MOUNTAIN:
+    for make in PROPS + CABIN + MOUNTAIN + CROWN:
         props.append(make())
     for folder, roots in (("Characters", cast), ("Props", props)):
         os.makedirs(os.path.join(ART, folder), exist_ok=True)

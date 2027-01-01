@@ -26,7 +26,8 @@ namespace GambitDefense.Match
                     view.AddFlash(new Vector2Int(column, row), theme.danger);
                 }
             };
-            match.EnemyRemoved += (_, exit) => FlashIf(exit == EnemyExit.GaveCheck, match.Board.KingCell);
+            match.EnemyRemoved += (enemy, exit) => FlashIf(exit == EnemyExit.StruckByKing, enemy.Cell);
+            match.PhaseChanged += phase => FlashIf(phase == MatchPhase.Lost, match.Board.KingCell);
         }
 
         public void Draw(MatchSimulation match, PlayerHand hand, Vector2Int? pointed)

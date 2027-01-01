@@ -46,7 +46,7 @@ namespace GambitDefense.Core
         Capture,
         /// <summary>A pawn stands in front of one of the player's pieces and will capture it later.</summary>
         Blocked,
-        /// <summary>The enemy stands next to the king and costs a life on its next turn.</summary>
+        /// <summary>The enemy stands next to the king. On its next turn he strikes, or it is checkmate.</summary>
         Check
     }
 
@@ -54,17 +54,14 @@ namespace GambitDefense.Core
     {
         public readonly EnemyIntent Intent;
         public readonly Vector2Int Cell;
-        /// <summary>True when the move itself costs a life, because a pawn reaches the last row.</summary>
-        public readonly bool BreaksThrough;
 
-        public EnemyPlan(EnemyIntent intent, Vector2Int cell, bool breaksThrough = false)
+        public EnemyPlan(EnemyIntent intent, Vector2Int cell)
         {
             Intent = intent;
             Cell = cell;
-            BreaksThrough = breaksThrough;
         }
 
-        public bool IsDangerous => Intent == EnemyIntent.Capture || Intent == EnemyIntent.Check || BreaksThrough;
+        public bool IsDangerous => Intent == EnemyIntent.Capture || Intent == EnemyIntent.Check;
     }
 
     public sealed class Enemy : Unit, IDamageable
@@ -76,6 +73,8 @@ namespace GambitDefense.Core
         public bool IsAlive => Health > 0f && !Removed;
         public EnemyPlan Plan { get; internal set; }
         public int WaitedTurns { get; internal set; }
+        /// <summary>A pawn that reached the last row and now looks for the king.</summary>
+        public bool HasTurned { get; internal set; }
 
         internal bool Removed;
         internal int BeatsUntilMove;

@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace GambitDefense.Match
 {
-    /// <summary>Everything printed on paper around the board: shop cards, lives, coins, messages and the end screens.</summary>
+    /// <summary>Everything printed on paper around the board: shop cards, crowns, coins, messages and the end screens.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MatchHud : MonoBehaviour
     {
@@ -16,10 +16,10 @@ namespace GambitDefense.Match
         private const string Hidden = "hidden";
 
         private readonly Dictionary<TowerData, Button> shopCards = new Dictionary<TowerData, Button>();
-        private readonly List<VisualElement> hearts = new List<VisualElement>();
+        private readonly List<VisualElement> crowns = new List<VisualElement>();
         private VisualElement root;
         private VisualElement shop;
-        private VisualElement lives;
+        private VisualElement crownRow;
         private Label material;
         private Label wave;
         private Label ownMove;
@@ -58,7 +58,7 @@ namespace GambitDefense.Match
         {
             root = GetComponent<UIDocument>().rootVisualElement;
             shop = root.Q("shop");
-            lives = root.Q("lives");
+            crownRow = root.Q("crowns");
             material = root.Q<Label>("material");
             wave = root.Q<Label>("wave");
             ownMove = root.Q<Label>("ownMove");
@@ -108,15 +108,18 @@ namespace GambitDefense.Match
                 shopCards.Add(tower, card);
             }
 
-            lives.Clear();
-            hearts.Clear();
+            crownRow.Clear();
+            crowns.Clear();
 
-            for (int i = 0; i < table.lives; i++)
+            for (int i = 0; i < table.kingStrikes; i++)
             {
-                VisualElement heart = new VisualElement();
-                heart.AddToClassList("heart");
-                lives.Add(heart);
-                hearts.Add(heart);
+                VisualElement crown = new VisualElement();
+                crown.AddToClassList("crown");
+                VisualElement cross = new VisualElement();
+                cross.AddToClassList("crown-cross");
+                crown.Add(cross);
+                crownRow.Add(crown);
+                crowns.Add(crown);
             }
 
             message.text = string.Empty;
@@ -134,7 +137,7 @@ namespace GambitDefense.Match
             };
             match.EnemyRemoved += (enemy, exit) =>
             {
-                if (exit != EnemyExit.GaveCheck)
+                if (exit != EnemyExit.StruckByKing)
                 {
                     ShowFloating($"+{enemy.Data.reward}", view, units.GetPosition(enemy) + Vector3.up);
                     return;
@@ -142,10 +145,12 @@ namespace GambitDefense.Match
 
                 FlashDanger();
 
-                if (match.Lives > 0)
+                ShowMessage(match.KingStrikes switch
                 {
-                    ShowMessage("Check. You lost a life.");
-                }
+                    0 => "That was your king's last strike. The next one is checkmate.",
+                    1 => "Your king took it himself. He can strike once more.",
+                    _ => $"Your king took it himself. He can strike {match.KingStrikes} more times."
+                });
             };
             match.EnemyPromoted += (_, promoted) => ShowMessage($"A pawn became a {promoted.Data.displayName.ToLowerInvariant()}.");
             match.RowStunned += row => ShowMessage($"Check. Your pieces on row {row + 1} freeze.");
@@ -160,9 +165,9 @@ namespace GambitDefense.Match
             startButton.SetEnabled(building);
             startButton.text = building ? "Start wave" : "Wave running";
 
-            for (int i = 0; i < hearts.Count; i++)
+            for (int i = 0; i < crowns.Count; i++)
             {
-                hearts[i].EnableInClassList("lost", i >= match.Lives);
+                crowns[i].EnableInClassList("used", i >= match.KingStrikes);
             }
 
             foreach (KeyValuePair<TowerData, Button> entry in shopCards)
@@ -261,6 +266,11 @@ namespace GambitDefense.Match
             ShowWave(match);
             string info = match.Table.waves[match.WaveIndex].infoText;
 
+            if (phase == MatchPhase.Lost)
+            {
+                FlashDanger();
+            }
+
             if (phase == MatchPhase.Wave && !string.IsNullOrEmpty(info))
             {
                 ShowMessage(info);
@@ -318,6 +328,7 @@ namespace GambitDefense.Match
             EnemyData enemy = unit.Data;
             string text = $"{unit.MaxHealth:0} health. Moves every {enemy.secondsPerMove:0.#} seconds.";
             text += enemy.armor > 0f ? $" Armour takes {enemy.armor} off every hit." : string.Empty;
+            text += enemy.behaviour == EnemyBehaviour.MarchForward && enemy.promotesTo == null ? " On the last row it turns towards your king." : string.Empty;
             return text + (enemy.promotesTo != null ? $" Becomes a {enemy.promotesTo.displayName.ToLowerInvariant()} on row {enemy.promotionRow + 1}." : string.Empty);
         }
 

@@ -6,10 +6,12 @@ namespace GambitDefense.Core
     /// <summary>
     /// Decides the next move of each enemy with a breadth-first search over that enemy's own chess moves.
     /// Enemies walk around the player's pieces. Only when no way is free do they capture what blocks them.
+    /// Pawns walk straight down first and start to search on the last row.
     /// </summary>
     public sealed class EnemyPlanner
     {
         private const int Unreachable = int.MaxValue;
+        private static readonly MovePattern TurnedPawn = new MovePattern(1, Vector2Int.left, Vector2Int.right, Vector2Int.up, Vector2Int.down);
 
         private sealed class DistanceFields
         {
@@ -20,7 +22,7 @@ namespace GambitDefense.Core
 
         private readonly Board board;
         private readonly int pawnWaitTurns;
-        private readonly Dictionary<EnemyData, DistanceFields> cache = new Dictionary<EnemyData, DistanceFields>();
+        private readonly Dictionary<(Vector2Int[], int), DistanceFields> cache = new Dictionary<(Vector2Int[], int), DistanceFields>();
         private readonly Queue<Vector2Int> queue = new Queue<Vector2Int>();
 
         public EnemyPlanner(Board board, int pawnWaitTurns)
@@ -36,30 +38,34 @@ namespace GambitDefense.Core
                 return new EnemyPlan(EnemyIntent.Check, board.KingCell);
             }
 
-            return enemy.Data.behaviour == EnemyBehaviour.MarchForward ? PlanMarcher(enemy) : PlanHunter(enemy);
+            if (enemy.HasTurned)
+            {
+                return PlanHunter(enemy, TurnedPawn);
+            }
+
+            return enemy.Data.behaviour == EnemyBehaviour.MarchForward ? PlanMarcher(enemy) : PlanHunter(enemy, enemy.Data.move);
         }
 
         private EnemyPlan PlanMarcher(Enemy enemy)
         {
             Vector2Int ahead = enemy.Cell + Vector2Int.down;
-            bool breaksThrough = ahead.y == 0 && !board.IsNextToKing(ahead);
 
             switch (board[ahead])
             {
                 case null:
-                    return new EnemyPlan(EnemyIntent.Move, ahead, breaksThrough);
+                    return new EnemyPlan(EnemyIntent.Move, ahead);
                 case Tower _:
                     return enemy.WaitedTurns < pawnWaitTurns
                         ? new EnemyPlan(EnemyIntent.Blocked, ahead)
-                        : new EnemyPlan(EnemyIntent.Capture, ahead, breaksThrough);
+                        : new EnemyPlan(EnemyIntent.Capture, ahead);
                 default:
                     return new EnemyPlan(EnemyIntent.Wait, enemy.Cell);
             }
         }
 
-        private EnemyPlan PlanHunter(Enemy enemy)
+        private EnemyPlan PlanHunter(Enemy enemy, MovePattern pattern)
         {
-            DistanceFields fields = GetFields(enemy.Data);
+            DistanceFields fields = GetFields(pattern);
             bool mustCapture = fields.AroundTowers[enemy.Cell.x, enemy.Cell.y] == Unreachable;
             int[,] distances = mustCapture ? fields.ThroughTowers : fields.AroundTowers;
 
@@ -70,9 +76,9 @@ namespace GambitDefense.Core
             Vector2Int best = enemy.Cell;
             bool found = false;
 
-            foreach (Vector2Int direction in enemy.Data.move.directions)
+            foreach (Vector2Int direction in pattern.directions)
             {
-                for (int step = 1; step <= enemy.Data.move.range; step++)
+                for (int step = 1; step <= pattern.range; step++)
                 {
                     Vector2Int cell = enemy.Cell + direction * step;
 
@@ -114,22 +120,22 @@ namespace GambitDefense.Core
             return new EnemyPlan(board[best] is Tower ? EnemyIntent.Capture : EnemyIntent.Move, best);
         }
 
-        private DistanceFields GetFields(EnemyData data)
+        private DistanceFields GetFields(MovePattern pattern)
         {
-            if (!cache.TryGetValue(data, out DistanceFields fields))
+            if (!cache.TryGetValue((pattern.directions, pattern.range), out DistanceFields fields))
             {
                 fields = new DistanceFields
                 {
                     AroundTowers = new int[board.Columns, board.Rows],
                     ThroughTowers = new int[board.Columns, board.Rows]
                 };
-                cache.Add(data, fields);
+                cache.Add((pattern.directions, pattern.range), fields);
             }
 
             if (fields.TowerVersion != board.TowerVersion)
             {
-                Fill(fields.AroundTowers, data.move, false);
-                Fill(fields.ThroughTowers, data.move, true);
+                Fill(fields.AroundTowers, pattern, false);
+                Fill(fields.ThroughTowers, pattern, true);
                 fields.TowerVersion = board.TowerVersion;
             }
 

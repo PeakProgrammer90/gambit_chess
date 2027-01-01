@@ -28,15 +28,33 @@ def cuts(x, y, dark, gap=9.0, lean=.35):
     return abs(((y + x * lean + wave) / gap) % 1 - .5) * 2 < dark
 
 
-def heart(x, y):
-    u, v = (x - 48) / 37, (56 - y) / 37
-    inside = (u * u + v * v - .62) ** 3 - 1.35 * u * u * v ** 3
-    if inside > .02:
+def crown(x, y):
+    """Three points with a ball on each, a little crooked."""
+    u, v = x - 60 + math.sin(y * .09) * 1.2, y
+    for at, top, r in ((-43, 27, 7), (0, 15, 8), (43, 25, 7)):
+        ball = math.hypot(u - at, v - top)
+        if ball < r:
+            return INK if ball > r - 3 else GOLD
+    if abs(u) > 44 or v > 90:
         return None
-    if inside > -.055:
+    # The rim runs down from each point to the notch beside it.
+    top = 31 + (1 - abs(abs(u) - 22) / 22) * 30 - (8 if abs(u) < 22 else 0) * (1 - abs(u) / 22)
+    if abs(u) > 44 - max(0, v - 30) * .09 or v < top:
+        return None
+    if v < top + 6 or v > 85 or 72 < v < 76 or abs(u) > 39 - max(0, v - 30) * .09:
         return INK
-    dark = (u * .8 - v * .7) * .75 - .05
-    return INK if dark > .12 and cuts(x, y, dark) else RED
+    dark = (u / 44 + v / 90) * .5
+    return INK if dark > .2 and cuts(x, y, dark, 8) else GOLD
+
+
+def crossed(x, y):
+    """Two strokes of a pen over a used crown."""
+    for lean, shift, wide in ((.86, 0, 5.2), (-.80, 3, 4.4)):
+        u = x - 60
+        line = (y - 52 - shift) - u * lean * .9 + math.sin(u * .13) * 1.8
+        if abs(u) < 50 and abs(line) < wide * (1.15 - (u / 62) ** 2) + math.sin(u * .5) * .6:
+            return INK
+    return None
 
 
 def coin(x, y):
@@ -72,5 +90,5 @@ def hourglass(x, y):
 
 
 if __name__ == "__main__":
-    for name, size, picture in (("heart", (96, 104), heart), ("coin", (96, 96), coin), ("hourglass", (116, 168), hourglass)):
+    for name, size, picture in (("crown", (120, 104), crown), ("crossed", (120, 104), crossed), ("coin", (96, 96), coin), ("hourglass", (116, 168), hourglass)):
         png(os.path.join(sys.argv[1], name + ".png"), *size, picture)

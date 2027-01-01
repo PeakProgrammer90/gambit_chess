@@ -7,7 +7,7 @@
         <ui:VisualElement class="left-column" picking-mode="Ignore">
             <ui:VisualElement class="paper">
                 <ui:Label name="opponent" class="opponent" />
-                <ui:VisualElement name="lives" class="row" />
+                <ui:VisualElement name="crowns" class="row" />
                 <ui:VisualElement class="row stat">
                     <ui:VisualElement class="coin" />
                     <ui:Label name="material" class="number" />

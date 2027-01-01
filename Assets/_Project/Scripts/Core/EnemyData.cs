@@ -7,7 +7,7 @@ namespace GambitDefense.Core
         /// <summary>Finds the shortest way to the king with its own moves.</summary>
         HuntKing,
 
-        /// <summary>Walks straight down its column and costs a life on the last row, like a pawn.</summary>
+        /// <summary>Walks straight down its column like a pawn. On the last row it turns and goes for the king.</summary>
         MarchForward
     }
 

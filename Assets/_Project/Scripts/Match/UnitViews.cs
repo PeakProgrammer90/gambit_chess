@@ -36,15 +36,26 @@ namespace GambitDefense.Match
             match.TowerMoved += Move;
             match.EnemyMoved += Move;
             match.TowerRemoved += OnTowerRemoved;
-            match.EnemyRemoved += OnEnemyRemoved;
+            match.EnemyRemoved += (enemy, exit) => OnEnemyRemoved(match, enemy, exit);
             match.EnemyDamaged += OnEnemyDamaged;
             match.TowerFired += OnTowerFired;
             match.TowerHit += OnTowerHit;
             match.EnemyPromoted += OnEnemyPromoted;
+            match.PhaseChanged += phase => OnPhaseChanged(match, phase);
 
             foreach (Tower tower in match.Towers)
             {
                 Add(tower);
+            }
+
+            ShowCrown(match);
+        }
+
+        private void ShowCrown(MatchSimulation match)
+        {
+            if (views[match.King].GetComponentInChildren<KingCrown>() is KingCrown crown)
+            {
+                crown.Show(match.KingStrikes);
             }
         }
 
@@ -90,18 +101,27 @@ namespace GambitDefense.Match
             Remove(tower, Vector3.back, theme.ownChips);
         }
 
-        private void OnEnemyRemoved(Enemy enemy, EnemyExit exit)
+        private void OnEnemyRemoved(MatchSimulation match, Enemy enemy, EnemyExit exit)
         {
-            if (exit == EnemyExit.GaveCheck)
+            beatenEnemies.Add(enemy.Data);
+
+            if (exit == EnemyExit.StruckByKing)
             {
                 boardCamera.Shake(0.2f);
-            }
-            else
-            {
-                beatenEnemies.Add(enemy.Data);
+                bursts.Chips(views[match.King].transform.position + Vector3.up * 1.8f, theme.ownChips, 8);
+                ShowCrown(match);
             }
 
             Remove(enemy, Vector3.forward, theme.enemyChips);
+        }
+
+        private void OnPhaseChanged(MatchSimulation match, MatchPhase phase)
+        {
+            if (phase == MatchPhase.Lost)
+            {
+                boardCamera.Shake(0.25f);
+                Remove(match.King, Vector3.back, theme.ownChips);
+            }
         }
 
         private void OnEnemyDamaged(Enemy enemy)

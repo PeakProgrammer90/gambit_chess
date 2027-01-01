@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace GambitDefense.Core
 {
@@ -83,7 +84,9 @@ namespace GambitDefense.Core
         public TowerData king;
 
         [Header("Rules")]
-        [Min(1)] public int lives = 3;
+        [Tooltip("How often per match the king takes an enemy that reached him. The next one after that is checkmate.")]
+        [FormerlySerializedAs("lives")]
+        [Min(0)] public int kingStrikes = 3;
         [Min(0f)] public float ownMoveCooldown = 8f;
         [Tooltip("Turns an enemy pawn waits in front of a piece before it captures it.")]
         [Min(0)] public int pawnWaitTurns = 3;

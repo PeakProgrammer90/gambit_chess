@@ -2,8 +2,10 @@
 .right-column { position: absolute; right: 24px; top: 24px; bottom: 18px; width: 330px; }
 
 .opponent { font-size: 27px; padding: 0; margin: 0 0 10px 0; white-space: normal; }
-.heart { width: 62px; height: 78px; margin-right: 10px; background-color: var(--paper-light); background-image: url("Pictures/heart.png"); -unity-background-scale-mode: scale-to-fit; border-width: 3px; border-color: var(--ink); rotate: -3deg; transition-property: rotate, translate; transition-duration: 0.3s; }
-.heart.lost { background-color: var(--ink); -unity-background-image-tint-color: rgb(70, 60, 50); rotate: 9deg; translate: 0 6px; }
+.crown { width: 72px; height: 64px; margin-right: 8px; background-color: var(--paper-light); background-image: url("Pictures/crown.png"); -unity-background-scale-mode: scale-to-fit; border-width: 3px; border-color: var(--ink); rotate: -3deg; transition-property: rotate, translate; transition-duration: 0.3s; }
+.crown.used { -unity-background-image-tint-color: rgb(150, 140, 122); rotate: 4deg; translate: 0 4px; }
+.crown-cross { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("Pictures/crossed.png"); -unity-background-scale-mode: stretch-to-fill; opacity: 0; scale: 1.5 1.5; transition-property: opacity, scale; transition-duration: 0.18s; }
+.crown.used .crown-cross { opacity: 1; scale: 1 1; }
 .stat { margin-top: 14px; flex-wrap: wrap; }
 .coin { width: 40px; height: 40px; flex-shrink: 0; background-image: url("Pictures/coin.png"); }
 .number { font-size: 36px; padding: 0; margin: 0 0 0 8px; }
@@ -32,8 +34,8 @@
 .wave-icon { width: 34px; height: 46px; }
 .wave-name { font-size: 21px; padding: 0; margin: 0 0 0 4px; white-space: normal; flex-shrink: 1; }
 
-.message-area { position: absolute; left: 0; right: 0; bottom: 34px; align-items: center; }
-.message { padding: 12px 28px; font-size: 32px; background-color: var(--paper-light); border-width: 4px; border-color: var(--ink); rotate: -0.8deg; }
+.message-area { position: absolute; left: 0; right: 0; bottom: 8px; align-items: center; }
+.message { padding: 8px 26px; font-size: 29px; background-color: var(--paper-light); border-width: 4px; border-color: var(--ink); rotate: -0.8deg; }
 .speech { position: absolute; left: 60%; top: 40px; max-width: 400px; }
 
 .overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(19, 16, 14, 0.72); }

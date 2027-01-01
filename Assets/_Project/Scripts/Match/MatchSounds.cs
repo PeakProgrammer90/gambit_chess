@@ -25,7 +25,7 @@ namespace GambitDefense.Match
             match.TowerFired += (tower, _) => player.Play(SoundOf(tower.Data));
             match.EnemySpawned += enemy => player.Play(enemy.Data.isBoss ? sounds.boss : sounds.move);
             match.EnemyMoved += enemy => player.Play(enemy.Data.isBoss ? sounds.stomp : sounds.move, enemy.Data.isBoss ? 0.7f : 1f);
-            match.EnemyRemoved += (_, exit) => player.Play(exit == EnemyExit.GaveCheck ? sounds.check : sounds.topple);
+            match.EnemyRemoved += (_, exit) => player.Play(exit == EnemyExit.StruckByKing ? sounds.check : sounds.topple);
             match.EnemyPromoted += (_, _) => player.Play(sounds.promote);
             match.RowStunned += _ => player.Play(sounds.freeze);
             match.PhaseChanged += OnPhaseChanged;
