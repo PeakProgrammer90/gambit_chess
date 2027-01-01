@@ -3,12 +3,12 @@
 Ideas and open ends, most useful first. Tick things off as they get done.
 
 ## Decisions
-- [x] First boss: 1,000 HP and a move every 4 seconds instead of DESIGN's 2,000 HP and 2 seconds, which could hardly be beaten
-- [x] Bosses 2 to 4 are also weaker than in DESIGN, because simulated players lost every or nearly every game against DESIGN's values. Kept after playing: they are about right (`Assets/_Project/Data/Enemies/Boss_*`):
+- [x] First boss: 500 HP and a move every 4 seconds instead of DESIGN's 2,000 HP and 2 seconds. 1,000 HP was still too much when played
+- [x] Bosses 2 to 4 are also weaker than in DESIGN, because simulated players lost every or nearly every game against DESIGN's values. Kept after playing, except for the Great Rook, which was halved (`Assets/_Project/Data/Enemies/Boss_*`):
 
   | Boss | DESIGN | In the game | Simulated games won |
   |---|---|---|---|
-  | The Great Rook (Leo) | 2,000 HP, 2 s | 1,000 HP, 4 s | 6 of 10 |
+  | The Great Rook (Leo) | 2,000 HP, 2 s | 500 HP, 4 s | 10 of 10 |
   | The Twin Knights (Mira) | 2 x 1,500 HP, 2 s | 2 x 1,500 HP, 3 s | 4 of 10 |
   | The Bishop Pair (Brandt) | 2 x 2,000 HP, 2 s | 2 x 2,000 HP, 3 s | 5 of 10 |
   | The Champion King | 6,000 HP, 2 s | 3,000 HP, 3 s | 6 of 10 |
