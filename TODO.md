@@ -107,4 +107,13 @@ These replace the colour, piece and player points above.
 - [x] Leaving the cabin: the view backs away from the open door, the door falls shut, and the title comes back. Times at the top of `MenuController` and `MenuCamera`
 - [x] Any key skips the climb, the door and the way back
 - [x] The steps lie on a broad back of the mountain (`PATH` and `SHOULDER` in `BlenderModels/mountain.py`), and the small pawn is gone
-- [ ] Pieces that slide over the board still change their ink strokes while they move. `SteadyInk.Hold` would stop that
+- [x] Pieces that slide over the board keep their ink strokes while they move (`SteadyInk.Hold`)
+
+## Feedback on the match (2027-01-01)
+- [x] After a checkmate no button could be clicked, at every table, and neither could the ones in the pause. The writing on the table lay over the whole screen and took the clicks. Fixed in `TableTexts`
+- [x] Pointing goes by the square under the mouse, no matter which piece stands in front of it. A thin frame shows the square (`pointed` in `Data/MatchTheme`)
+- [x] The string ties the paper tag to the piece in the box that it describes, and is gone together with the tag. Pieces on the board have no string, because it ran across half the board
+- [x] Larger and clearer writing on the slates and the paper tag. Sizes in `UI/TableTexts.uss`
+- [x] Rest the mouse on the slates, crowns, clock, mirror, marked squares or taken pieces, and the tag explains them (`HintTexts`). In the first match the words next to the clock lead through the first steps
+- [x] Checked from 4:3 to 32:9: the match fills every screen
+- [ ] On very wide screens (32:9) the cabin's side walls end inside the picture, and one mountain on the title screen has a straight edge
