@@ -14,6 +14,11 @@ Shader "Gambit Defense/Woodcut Outline"
         Tags { "RenderPipeline" = "UniversalPipeline" }
         ZTest Always ZWrite Off Cull Off
 
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
+        ENDHLSL
+
         Pass
         {
             Name "WoodcutOutline"
@@ -21,11 +26,11 @@ Shader "Gambit Defense/Woodcut Outline"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareNormalsTexture.hlsl"
             #include "WoodcutInk.hlsl"
+
+            TEXTURE2D(_Hand);
 
             float _Width;
             float _NormalEdge;
@@ -52,19 +57,18 @@ Shader "Gambit Defense/Woodcut Outline"
                 float2 uv = input.texcoord;
                 float2 screen = _BlitTexture_TexelSize.zw;
                 float scale = screen.y / 1080.0;
-                float2 spot = uv * screen / scale;
                 float2 page = uv - 0.5;
 
                 // Nobody draws a straight line by hand, so the whole picture wavers a little.
-                float2 slip = float2(Noise(spot / 31.0) + 0.4 * Noise(spot / 9.0), Noise(spot / 31.0 + 57.0) + 0.4 * Noise(spot / 9.0 + 23.0)) - 0.7;
-                uv += slip * 2.0 * _Slip * scale / screen;
+                float4 hand = LOAD_TEXTURE2D(_Hand, uint2(input.positionCS.xy));
+                uv += hand.xy * 2.0 * _Slip * scale / screen;
 
                 half4 here = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv);
                 float depth = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
                 float3 normal = SampleSceneNormals(uv);
 
                 // The knife slips a little, so lines change their width.
-                float width = _Width * scale * (0.45 + 1.1 * Noise(spot / 21.0));
+                float width = _Width * scale * (0.45 + 1.1 * hand.z);
                 bool isFine = here.a > 0.55 && here.a < 0.72;
                 width = isFine ? _Width * scale * 0.5 : width;
                 bool isSolid = here.a > 0.95;
@@ -100,10 +104,31 @@ Shader "Gambit Defense/Woodcut Outline"
                     : halo > 0.0 && !hasHalo ? lerp(lerp(color, blackLine, edge * (1.0 - shine)), PAPER, halo)
                     : lerp(color, blackLine, edge);
 
-                float grain = Noise(spot / 1.7) * 0.6 + Noise(spot / 60.0) * 0.4 - 0.5;
-                color *= 1.0 + grain * _PaperGrain * 2.0;
+                color *= 1.0 + hand.w * _PaperGrain * 2.0;
                 color *= 1.0 - _Vignette * smoothstep(0.12, 0.5, dot(page, page));
                 return half4(color, 1);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            // What stays the same in every picture: how the hand slips, how wide the knife cuts, and the grain of the paper.
+            // WoodcutOutlineFeature draws it once for each picture size and hands it to the pass above.
+            Name "WoodcutHand"
+
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #include "WoodcutInk.hlsl"
+
+            float4 Frag(Varyings input) : SV_Target
+            {
+                float2 screen = _ScreenParams.xy;
+                float2 spot = input.texcoord * screen / (screen.y / 1080.0);
+                float2 slip = float2(Noise(spot / 31.0) + 0.4 * Noise(spot / 9.0), Noise(spot / 31.0 + 57.0) + 0.4 * Noise(spot / 9.0 + 23.0)) - 0.7;
+                float grain = Noise(spot / 1.7) * 0.6 + Noise(spot / 60.0) * 0.4 - 0.5;
+                return float4(slip, Noise(spot / 21.0), grain);
             }
             ENDHLSL
         }

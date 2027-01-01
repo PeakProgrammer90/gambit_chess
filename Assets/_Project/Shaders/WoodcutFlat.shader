@@ -8,7 +8,8 @@ Shader "Gambit Defense/Woodcut Flat"
     }
     SubShader
     {
-        Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "AlphaTest+10" }
+        // After all solid things: those are only drawn where the depth pass has seen them, and marks are not in it.
+        Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" }
 
         Pass
         {
