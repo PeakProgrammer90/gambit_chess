@@ -10,6 +10,7 @@ namespace YourMoveStranger.Rendering
     {
         /// <summary>One picture for every picture the screen shows.</summary>
         public const int MatchScreen = 0;
+        /// <summary>As many as the computer can draw. A Mac shows them less evenly than with the limit of the screen.</summary>
         public const int Unlimited = -1;
 
         private const string LimitKey = "YourMoveStranger.FrameRate";
@@ -56,13 +57,6 @@ namespace YourMoveStranger.Rendering
             Apply();
             RenderPipelineManager.beginContextRendering -= LookAtScreen;
             RenderPipelineManager.beginContextRendering += LookAtScreen;
-
-            if (Application.platform == RuntimePlatform.OSXPlayer)
-            {
-                RenderPipelineManager.beginContextRendering -= LeaveRoom;
-                RenderPipelineManager.beginContextRendering += LeaveRoom;
-            }
-
             Application.quitting -= Stop;
             Application.quitting += Stop;
         }
@@ -71,7 +65,6 @@ namespace YourMoveStranger.Rendering
         private static void Stop()
         {
             RenderPipelineManager.beginContextRendering -= LookAtScreen;
-            RenderPipelineManager.beginContextRendering -= LeaveRoom;
             QualitySettings.vSyncCount = 1;
             Application.targetFrameRate = -1;
         }
@@ -90,17 +83,8 @@ namespace YourMoveStranger.Rendering
             }
         }
 
-        private static void LeaveRoom(ScriptableRenderContext context, List<Camera> cameras)
-        {
-            if (limit == Unlimited && !isFree)
-            {
-                Application.targetFrameRate = RoomForScreen.GetRate((float)knownScreen);
-            }
-        }
-
         private static void Apply()
         {
-            RoomForScreen.Restart();
             knownScreen = Screen.currentResolution.refreshRateRatio.value;
             int wait = isFree || limit == Unlimited ? 0 : limit == MatchScreen ? 1 : GetWait((float)knownScreen / limit);
             QualitySettings.vSyncCount = wait;
