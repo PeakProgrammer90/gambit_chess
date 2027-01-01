@@ -118,3 +118,12 @@ These replace the colour, piece and player points above.
 - [x] Checked from 4:3 to 32:9: the match fills every screen
 - [x] On screens wider than 16:9 the rooms of the cabin go on towards the camera (`RoomFront`), and the ridges and stars on the title screen go on to both sides (`far_sides` in `BlenderModels/mountain.py`). At 16:9 nothing changed
 - [x] Spoken lines in the cabin are as large on narrow screens as on 16:9, measured by the height of the screen
+
+## Performance (2027-01-01)
+- [x] A frame takes about half as long as before in the cabin and in matches, and the picture looks the same. Measured on an M5 in a build: a wave at 1920x1080 went from 3.5 to 1.8 ms
+- [x] The renderer no longer works out ambient occlusion and a copy of the picture that nothing used
+- [x] The outlines have their own pass (`WoodcutOutlineFeature`). The unsteady hand and the grain of the paper are drawn only once for each picture size
+- [x] `Woodcut.shader` only looks up shadows where a lamp shines, and only works out cuts where it is dark enough for them. Hidden surfaces are skipped before the expensive part (depth priming)
+- [x] The writing on the table is drawn only after it changes, so every new text in `TableTexts` has to call `Redraw`
+- [x] The frame rate follows the screen (`vSyncCount` in the quality settings). Before, the game drew as many frames as it could
+- [ ] Try the game on a real low-end Windows laptop. Everything outside this Mac is an estimate
