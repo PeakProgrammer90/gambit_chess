@@ -17,7 +17,7 @@ namespace GambitDefense.Common
         [NonSerialized] internal float LastPlayed = float.NegativeInfinity;
     }
 
-    /// <summary>Every sound of the game. The clips are made by AudioSources/make_sounds.py.</summary>
+    /// <summary>Every sound of the game. The clips are cut out of real recordings by AudioSources/make_sounds.py.</summary>
     [CreateAssetMenu(menuName = "Gambit Defense/Sound Set")]
     public sealed class SoundSet : ScriptableObject
     {
@@ -48,9 +48,12 @@ namespace GambitDefense.Common
         [Range(0f, 1f)] public float voiceVolume = 0.5f;
         public SoundCue step;
         public SoundCue snowStep;
+        public SoundCue stairStep;
 
         [Header("House")]
+        public SoundCue doorAjar;
         public SoundCue doorOpen;
+        public SoundCue doorClose;
         public SoundCue doorLocked;
         public SoundCue doorUnlocked;
         [Tooltip("Played on their own after long breaks.")]

@@ -26,7 +26,11 @@ namespace GambitDefense.Hub
 
         private float fullLight;
 
+        /// <summary>0 is dark, 1 is normal.</summary>
+        public float Glow { get; set; } = 1f;
+
         public TableData Table { get; private set; }
+        public Light Lamp => lamp;
         public Transform SeatView => seatView;
         public TableState State { get; private set; }
         public bool CanPlay => State != TableState.Unfinished;
@@ -65,7 +69,7 @@ namespace GambitDefense.Hub
         {
             // Old bulbs flicker now and then.
             float noise = Mathf.PerlinNoise(Time.time * 3f, transform.position.x * 7.3f);
-            lamp.intensity = noise > 0.9f ? fullLight * 0.5f : fullLight;
+            lamp.intensity = Glow * (noise > 0.9f ? fullLight * 0.5f : fullLight);
         }
     }
 }

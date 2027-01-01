@@ -15,7 +15,6 @@ namespace GambitDefense.Menu
         private VisualElement root;
         private VisualElement title;
         private VisualElement settings;
-        private Label hint;
         private Button fullscreen;
         private Button startOver;
         private ScreenFade fade;
@@ -30,7 +29,6 @@ namespace GambitDefense.Menu
             root = GetComponent<UIDocument>().rootVisualElement;
             title = root.Q("title");
             settings = root.Q("settings");
-            hint = root.Q<Label>("hint");
             fade = new ScreenFade(root.Q("fade"));
 
             Slider volume = root.Q<Slider>("volume");
@@ -45,8 +43,6 @@ namespace GambitDefense.Menu
             fade.In();
         }
 
-        public void ShowHint(string text) => hint.text = text;
-
         public void ShowSettings()
         {
             isSure = false;
@@ -58,11 +54,7 @@ namespace GambitDefense.Menu
         public void HideSettings() => settings.AddToClassList(Hidden);
 
         /// <summary>Clears the view for the walk to the door.</summary>
-        public void HideTitle()
-        {
-            title.AddToClassList(Quiet);
-            hint.AddToClassList(Quiet);
-        }
+        public void HideTitle() => title.AddToClassList(Quiet);
 
         public void FadeOut(Action finished) => fade.Out(finished);
 

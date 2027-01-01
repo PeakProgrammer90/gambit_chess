@@ -20,6 +20,7 @@ namespace GambitDefense.Match
         private VisualElement root;
         private VisualElement shop;
         private VisualElement crownRow;
+        private VisualElement tallyRow;
         private Label material;
         private Label wave;
         private Label ownMove;
@@ -44,6 +45,8 @@ namespace GambitDefense.Match
         private Unit shownUnit;
         private Button overlayButton;
         private TypedText speech;
+        private VisualElement speechBox;
+        private VisualElement portrait;
         private VisualElement floating;
         private VisualElement danger;
         private ScreenFade fade;
@@ -59,6 +62,7 @@ namespace GambitDefense.Match
             root = GetComponent<UIDocument>().rootVisualElement;
             shop = root.Q("shop");
             crownRow = root.Q("crowns");
+            tallyRow = root.Q("tallies");
             material = root.Q<Label>("material");
             wave = root.Q<Label>("wave");
             ownMove = root.Q<Label>("ownMove");
@@ -73,7 +77,9 @@ namespace GambitDefense.Match
             overlayTitle = root.Q<Label>("overlayTitle");
             overlayText = root.Q<Label>("overlayText");
             overlayButton = root.Q<Button>("overlayButton");
-            speech = new TypedText(root.Q("speech"), root.Q<Label>("speechText"));
+            portrait = root.Q("portrait");
+            speechBox = root.Q("speech");
+            speech = new TypedText(speechBox, root.Q<Label>("speechText"));
             floating = root.Q("floating");
             danger = root.Q("danger");
             fade = new ScreenFade(root.Q("fade"));
@@ -93,8 +99,9 @@ namespace GambitDefense.Match
             root.Q<Button>("leaveButton").clicked += () => LeaveClicked?.Invoke();
         }
 
-        public void Setup(TableData table)
+        public void Setup(TableData table, Texture opponent)
         {
+            root.Q<Image>("portraitPicture").image = opponent;
             root.Q<Label>("opponent").text = table.opponentName;
             // With many pieces to choose from, the cards move closer together.
             root.Q("screen").EnableInClassList("compact", table.shop.Count > 3);
@@ -120,6 +127,17 @@ namespace GambitDefense.Match
                 crown.Add(cross);
                 crownRow.Add(crown);
                 crowns.Add(crown);
+            }
+
+            tallyRow.Clear();
+
+            // One scratch for every wave, like on the wall of somebody who waits.
+            for (int i = 0; i < table.waves.Count; i++)
+            {
+                VisualElement tally = new VisualElement();
+                tally.AddToClassList("tally");
+                tally.EnableInClassList("odd", i % 3 == 1);
+                tallyRow.Add(tally);
             }
 
             message.text = string.Empty;
@@ -165,6 +183,12 @@ namespace GambitDefense.Match
             startButton.SetEnabled(building);
             startButton.text = building ? "Start wave" : "Wave running";
 
+            for (int i = 0; i < tallyRow.childCount; i++)
+            {
+                tallyRow[i].EnableInClassList("done", i < match.WaveIndex);
+                tallyRow[i].EnableInClassList("now", i == match.WaveIndex);
+            }
+
             for (int i = 0; i < crowns.Count; i++)
             {
                 crowns[i].EnableInClassList("used", i >= match.KingStrikes);
@@ -186,6 +210,13 @@ namespace GambitDefense.Match
         public void Say(string line)
         {
             speech.Show(line, 3.5f);
+        }
+
+        /// <summary>A small picture of the opponent, for as long as the player cannot see them across the table.</summary>
+        public void ShowPortrait(bool isVisible)
+        {
+            portrait.EnableInClassList("away", !isVisible);
+            speechBox.EnableInClassList("below-portrait", isVisible);
         }
 
         public void ShowMessage(string text)
@@ -289,6 +320,7 @@ namespace GambitDefense.Match
             {
                 VisualElement row = new VisualElement();
                 row.AddToClassList("wave-row");
+                row.EnableInClassList("boss-row", group.Key.isBoss);
                 row.Add(CreateIcon(group.Key, "wave-icon"));
                 AddLabel(row, group.Key.isBoss ? group.Key.displayName : $"{group.Count()} x {group.Key.displayName}", "wave-name");
                 waveList.Add(row);
@@ -301,7 +333,7 @@ namespace GambitDefense.Match
             float cooldown = match.Table.ownMoveCooldown;
             float ready = cooldown > 0f ? 1f - match.OwnMoveCooldown / cooldown : 1f;
             ownMoveFill.style.height = Length.Percent(inWave ? ready * 100f : 0f);
-            ownMove.text = !inWave ? "Once the wave runs"
+            ownMove.text = !inWave ? "Not before the wave"
                 : match.CanMakeOwnMove ? "Ready, pick a piece"
                 : $"Ready in {Mathf.CeilToInt(match.OwnMoveCooldown)}";
             ownMoveCard.EnableInClassList("ready", match.CanMakeOwnMove);

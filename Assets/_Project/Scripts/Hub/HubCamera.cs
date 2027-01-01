@@ -8,6 +8,8 @@ namespace GambitDefense.Hub
         [SerializeField] private Transform player;
         [SerializeField] private Vector3 offset = new Vector3(0f, 2.95f, -5.9f);
         [SerializeField] private float settleTime = 0.45f;
+        [Tooltip("The same while somebody walks through a door.")]
+        [SerializeField] private float passingTime = 0.8f;
         [SerializeField] private float glideLength = 1.5f;
 
         private HubRoom room;
@@ -18,10 +20,15 @@ namespace GambitDefense.Hub
         private Quaternion startRotation;
         private Quaternion roomRotation;
         private float glide;
+        private float settle;
+
+        /// <summary>Follows the player through the wall instead of staying inside the room.</summary>
+        public bool IsPassing { get; set; }
 
         private void Awake()
         {
             roomRotation = transform.rotation;
+            settle = settleTime;
         }
 
         /// <summary>Jumps into a room.</summary>
@@ -30,9 +37,12 @@ namespace GambitDefense.Hub
             room = next;
             target = null;
             velocity = Vector3.zero;
-            focus = room.GetFocus(player.position);
+            focus = GetFocus();
             transform.position = focus + offset;
         }
+
+        /// <summary>Moves on to the next room without a cut.</summary>
+        public void Follow(HubRoom next) => room = next;
 
         public void GlideTo(Transform view)
         {
@@ -46,7 +56,9 @@ namespace GambitDefense.Hub
         {
             if (target == null)
             {
-                focus = Vector3.SmoothDamp(focus, room.GetFocus(player.position), ref velocity, settleTime);
+                // Comes back to its usual speed slowly, or the camera would jerk as soon as the door is closed.
+                settle = Mathf.MoveTowards(settle, IsPassing ? passingTime : settleTime, Time.deltaTime * 0.3f);
+                focus = Vector3.SmoothDamp(focus, GetFocus(), ref velocity, settle);
                 transform.SetPositionAndRotation(focus + offset, roomRotation);
                 return;
             }
@@ -54,6 +66,13 @@ namespace GambitDefense.Hub
             glide = Mathf.Min(1f, glide + Time.deltaTime / glideLength);
             float eased = Mathf.SmoothStep(0f, 1f, glide);
             transform.SetPositionAndRotation(Vector3.Lerp(startPosition, target.position, eased), Quaternion.Slerp(startRotation, target.rotation, eased));
+        }
+
+        private Vector3 GetFocus()
+        {
+            Vector3 point = room.GetFocus(player.position);
+            point.x = IsPassing ? player.position.x : point.x;
+            return point;
         }
     }
 }

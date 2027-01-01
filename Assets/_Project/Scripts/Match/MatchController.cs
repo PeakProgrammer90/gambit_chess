@@ -20,6 +20,9 @@ namespace GambitDefense.Match
         [SerializeField] private MatchSounds sounds;
         [SerializeField] private MatchHud hud;
 
+        /// <summary>The player looks at the opponent first, and then bends over the board.</summary>
+        private const float FirstLook = 3.2f;
+
         private bool paused;
 
         public MatchSimulation Match { get; private set; }
@@ -32,13 +35,14 @@ namespace GambitDefense.Match
             mood.Apply(table);
             opponent.Said += hud.Say;
             opponent.Said += line => sounds.Speak(line, table.voice);
-            hud.Setup(table);
+            hud.Setup(table, opponent.Portrait);
             hud.ShopClicked += piece => Hand.ToggleShopPiece(piece);
             hud.StartClicked += StartWave;
             hud.OverlayClicked += OnOverlayClicked;
             hud.LeaveClicked += () => hud.FadeOut(SceneFlow.ReturnToHub);
             NewMatch();
             boardCamera.Arrive();
+            Invoke(nameof(BendOver), FirstLook);
             hud.FadeIn();
             opponent.Greet();
         }
@@ -49,7 +53,7 @@ namespace GambitDefense.Match
             input.SellPressed += OnSellPressed;
             input.WavePressed += StartWave;
             input.PausePressed += TogglePause;
-            input.Leaned += boardCamera.Lean;
+            input.Leaned += OnLeaned;
         }
 
         private void OnDisable()
@@ -58,7 +62,7 @@ namespace GambitDefense.Match
             input.SellPressed -= OnSellPressed;
             input.WavePressed -= StartWave;
             input.PausePressed -= TogglePause;
-            input.Leaned -= boardCamera.Lean;
+            input.Leaned -= OnLeaned;
         }
 
         private void Update()
@@ -73,6 +77,16 @@ namespace GambitDefense.Match
             marks.Draw(Match, Hand, pointed);
             hud.ShowInfo(pointed is Vector2Int cell ? Match.Board[cell] : null);
             hud.Refresh(Match, Hand);
+            hud.ShowPortrait(boardCamera.IsBentOver);
+            opponent.IsPortraitVisible = boardCamera.IsBentOver;
+        }
+
+        private void BendOver() => boardCamera.BendOver(!Match.IsOver);
+
+        private void OnLeaned(float direction)
+        {
+            CancelInvoke(nameof(BendOver));
+            boardCamera.Lean(direction);
         }
 
         private void NewMatch()
@@ -127,6 +141,7 @@ namespace GambitDefense.Match
             if (Match.IsOver)
             {
                 NewMatch();
+                BendOver();
             }
             else
             {
@@ -167,11 +182,17 @@ namespace GambitDefense.Match
 
         private void OnPhaseChanged(MatchPhase phase)
         {
+            if (Match.IsOver)
+            {
+                CancelInvoke(nameof(BendOver));
+                boardCamera.BendOver(false);
+            }
+
             switch (phase)
             {
                 case MatchPhase.Won:
                     PlayerProgress.RecordWin(Mathf.Max(0, SceneFlow.SelectedIndex));
-                    hud.ShowOverlay("You won", table.victoryText, "Play again");
+                    hud.ShowOverlay("You won", table.victoryText, "Play once more");
                     break;
                 case MatchPhase.Lost:
                     hud.ShowOverlay("Checkmate", $"Your king fell in wave {Match.WaveIndex + 1}.", "Try again");

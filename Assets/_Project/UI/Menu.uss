@@ -1,10 +1,11 @@
-.title { position: absolute; left: 84px; top: 60px; font-size: 128px; color: var(--paper-light); -unity-text-outline-width: 2px; -unity-text-outline-color: var(--ink); transition-property: opacity; transition-duration: 0.8s; }
-.title.quiet, .hint.quiet { opacity: 0; }
-.hint { position: absolute; left: 92px; top: 212px; font-size: 30px; color: var(--paper); transition-property: opacity; transition-duration: 0.8s; }
+.title { position: absolute; left: 84px; top: 46px; transition-property: opacity; transition-duration: 1.6s; }
+.title.quiet { opacity: 0; }
+.title-line { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 158px; padding: 0; margin: 0; color: var(--paper-light); -unity-text-outline-width: 2px; -unity-text-outline-color: var(--ink); }
+.title-line.second { margin: -62px 0 0 96px; }
 
 .settings { align-items: center; justify-content: center; background-color: rgba(19, 16, 14, 0.6); }
-.sheet { width: 640px; padding: 30px 48px 30px 48px; margin: 0; rotate: -0.8deg; background-color: var(--paper-light); }
-.sheet-title { font-size: 64px; margin: 0 0 22px 0; padding: 0; color: var(--red); -unity-text-align: upper-center; }
+.sheet { width: 640px; padding: 30px 48px 30px 48px; margin: 0; rotate: -0.8deg; }
+.sheet-title { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 78px; margin: 0 0 22px 0; padding: 0; color: var(--ink); -unity-text-align: upper-center; }
 .sheet-button { margin: 0 0 14px 0; }
 .sheet-button:disabled { opacity: 1; color: var(--paper-dark); }
 .sheet .main-button { margin: 12px 0 0 0; }

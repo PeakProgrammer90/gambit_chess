@@ -7,6 +7,8 @@ namespace GambitDefense.Hub
     public sealed class HubDoor : HubPlace
     {
         private const float Ajar = 0.2f;
+        /// <summary>How far behind the door the dark begins.</summary>
+        private const float DarkDepth = 0.7f;
 
         [SerializeField] private SwingDoor door;
         [Tooltip("The player stands here when coming in, and faces the same way.")]
@@ -19,6 +21,8 @@ namespace GambitDefense.Hub
 
         public bool IsLocked { get; private set; }
         public Transform Spot => spot;
+        /// <summary>In the dark behind the door.</summary>
+        public Vector3 Behind => transform.position - transform.forward * DarkDepth + Vector3.up * (spot.position.y - transform.position.y);
         public override Vector3 Position => spot.position;
         public override string Speaker => string.Empty;
         public override string Line => IsLocked ? lockedLine : string.Empty;
@@ -38,5 +42,9 @@ namespace GambitDefense.Hub
         }
 
         public void Open() => door.Target = 1f;
+        public void Close() => door.Target = 0f;
+
+        /// <summary>Opens the door without the movement, for somebody who comes in.</summary>
+        public void StandOpen() => door.Snap(1f);
     }
 }

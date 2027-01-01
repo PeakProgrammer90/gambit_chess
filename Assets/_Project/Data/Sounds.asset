@@ -17,6 +17,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a502d5a625d4b422592bd17a74cc7483, type: 3}
     - {fileID: 8300000, guid: 68457446dcb6b4efda76c834d0302d7e, type: 3}
     - {fileID: 8300000, guid: 6f1a7c9472f3b46ef99f64c85ab420ea, type: 3}
+    - {fileID: 8300000, guid: 743ca154a3f9a4d83b168914e630d7a1, type: 3}
     volume: 0.45
     pitchSpread: 0.08
     shortestGap: 0.04
@@ -24,6 +25,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 7a6f974b39d5248498f0d1f3542d6552, type: 3}
     - {fileID: 8300000, guid: 4d5af9aee3bf941728405a206f9f0106, type: 3}
+    - {fileID: 8300000, guid: 3e94ec3973bde48cb8e6015ad790862a, type: 3}
     volume: 0.7
     pitchSpread: 0.06
     shortestGap: 0.03
@@ -32,6 +34,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2fd04e08b266d41c880ffc0aaac8054e, type: 3}
     - {fileID: 8300000, guid: d0ca829dc24224ee4b1f779fcc13c12d, type: 3}
     - {fileID: 8300000, guid: 8f5c78c99a8984042a040004ddf03591, type: 3}
+    - {fileID: 8300000, guid: 51c7c9273649942008654282124e177d, type: 3}
     volume: 0.6
     pitchSpread: 0.08
     shortestGap: 0.06
@@ -132,6 +135,9 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 4255c3a38682948a48b2047b267aea4b, type: 3}
     - {fileID: 8300000, guid: f175ac5c9579747f3bab47b4ac7aa75d, type: 3}
+    - {fileID: 8300000, guid: 087d19c44198149638389eb13ca55a45, type: 3}
+    - {fileID: 8300000, guid: 3ec007eaa384c40e49784749b4e0d8c0, type: 3}
+    - {fileID: 8300000, guid: c255fd772c2fa423e9ecef61980bcfd5, type: 3}
     volume: 0.4
     pitchSpread: 0.1
     shortestGap: 0.1
@@ -139,13 +145,36 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 2eb97f4be2a7045f899e27af0fcdda4f, type: 3}
     - {fileID: 8300000, guid: 28119e0b6a4c1498fb641f8b3a00e206, type: 3}
+    - {fileID: 8300000, guid: b26cd33ab180346abaf5749f015762fb, type: 3}
+    - {fileID: 8300000, guid: a328f76d39ac64659931d9845bfdc29d, type: 3}
+    - {fileID: 8300000, guid: 6dc8ca00a5fc04b4698b0ed5ba0e82bb, type: 3}
     volume: 0.5
     pitchSpread: 0.12
     shortestGap: 0.1
+  stairStep:
+    clips:
+    - {fileID: 8300000, guid: 00c5bb401c77243c9a2bfba805fd1508, type: 3}
+    - {fileID: 8300000, guid: 5d820527cf1a548aba657c00c5329fb6, type: 3}
+    volume: 0.55
+    pitchSpread: 0.1
+    shortestGap: 0.1
+  doorAjar:
+    clips:
+    - {fileID: 8300000, guid: fab3ffbebc7394854bd9c4ab21dbb1a4, type: 3}
+    - {fileID: 8300000, guid: 9130f98198e0d41a49bd62062043910a, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
+    shortestGap: 0.5
   doorOpen:
     clips:
     - {fileID: 8300000, guid: 2f2c50b75515647d2afd9f16e426eee7, type: 3}
     volume: 0.7
+    pitchSpread: 0.05
+    shortestGap: 0.2
+  doorClose:
+    clips:
+    - {fileID: 8300000, guid: 7e7bc6ea59e3c43d7a79c45507b1a767, type: 3}
+    volume: 0.6
     pitchSpread: 0.05
     shortestGap: 0.2
   doorLocked:

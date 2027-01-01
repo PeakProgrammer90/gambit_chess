@@ -4,25 +4,28 @@ using UnityEngine;
 namespace GambitDefense.Match
 {
     /// <summary>
-    /// Looks at the board from the player's chair. It moves so far back that the whole board and the
-    /// opponent fit next to the HUD at any window size.
+    /// Looks at the board from the player's chair. Bent over it, the board fills the window next to the HUD.
+    /// Sitting back, the camera moves so far away that the opponent fits into the picture as well.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public sealed class BoardCamera : MonoBehaviour
     {
         private const float ArrivalLength = 1.6f;
 
-        private const float LeanTime = 0.25f;
-        private const float LeanStep = 0.34f;
+        private const float LeanTime = 0.45f;
+        private const float LeanStep = 0.5f;
 
         [Tooltip("View from the chair. 90 looks straight down, smaller values show more depth.")]
         [SerializeField, Range(20f, 90f)] private float seatedTilt = 50f;
         [Tooltip("View while leaning over the board with the mouse wheel.")]
-        [SerializeField, Range(20f, 90f)] private float leaningTilt = 62f;
+        [SerializeField, Range(20f, 90f)] private float leaningTilt = 60f;
         [Tooltip("Part of the screen the scene may fill, from 0 to 1. The rest belongs to the HUD.")]
         [SerializeField] private Rect boardArea = new Rect(0.2f, 0.02f, 0.58f, 0.97f);
         private readonly Vector3[] points = new Vector3[5];
         private Camera view;
+        private Vector3 opponentTop;
+        private Vector3 farLeft;
+        private Vector3 farRight;
         private Vector3 seat;
         private float lastAspect;
         private float arrival = ArrivalLength;
@@ -31,20 +34,23 @@ namespace GambitDefense.Match
         private float leanTarget;
         private float leanVelocity;
 
+        /// <summary>True while the board fills the picture and the opponent is out of it.</summary>
+        public bool IsBentOver => lean > 0.55f;
+
         private float Tilt => Mathf.Lerp(seatedTilt, leaningTilt, lean);
 
         public Camera View => view != null ? view : view = GetComponent<Camera>();
 
         /// <summary>Fits the board and the top of the opponent into the picture.</summary>
-        public void Frame(BoardView boardView, Board board, Vector3 opponentTop)
+        public void Frame(BoardView boardView, Board board, Vector3 top)
         {
+            opponentTop = top;
             float right = board.Columns;
             float far = board.Rows;
             points[0] = boardView.transform.TransformPoint(new Vector3(-1.2f, 0f, -1.2f));
             points[1] = boardView.transform.TransformPoint(new Vector3(right + 0.2f, 0f, -1.2f));
-            points[2] = boardView.transform.TransformPoint(new Vector3(-1.2f, 0f, far));
-            points[3] = boardView.transform.TransformPoint(new Vector3(right + 0.2f, 0f, far));
-            points[4] = opponentTop;
+            farLeft = boardView.transform.TransformPoint(new Vector3(-1.2f, 0f, far));
+            farRight = boardView.transform.TransformPoint(new Vector3(right + 0.2f, 0f, far));
             Fit();
         }
 
@@ -53,6 +59,9 @@ namespace GambitDefense.Match
         {
             arrival = 0f;
         }
+
+        /// <summary>Bends over the board, or sits back to look at the opponent.</summary>
+        public void BendOver(bool isBent) => leanTarget = isBent ? 1f : 0f;
 
         /// <summary>1 leans further over the board, -1 sits back.</summary>
         public void Lean(float direction)
@@ -90,6 +99,12 @@ namespace GambitDefense.Match
             Quaternion rotation = Quaternion.Euler(Tilt, 0f, 0f);
             Quaternion toView = Quaternion.Inverse(rotation);
             float slope = Mathf.Tan(View.fieldOfView * 0.5f * Mathf.Deg2Rad) * 2f;
+            // Pieces on the last row stand higher than the edge of the board.
+            Vector3 headroom = Vector3.up * (1.5f * lean);
+            points[2] = farLeft + headroom;
+            points[3] = farRight + headroom;
+            // The opponent leaves the picture at its upper edge while the player bends over.
+            points[4] = Vector3.Lerp(opponentTop, (points[2] + points[3]) / 2f, lean);
             float left = (boardArea.xMin - 0.5f) * slope * View.aspect;
             float right = (boardArea.xMax - 0.5f) * slope * View.aspect;
             float bottom = (boardArea.yMin - 0.5f) * slope;

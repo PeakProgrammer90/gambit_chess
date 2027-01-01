@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using GambitDefense.Common;
 using GambitDefense.Core;
 using UnityEngine;
 
@@ -15,9 +17,23 @@ namespace GambitDefense.Hub
         [Tooltip("Nearest and furthest point the camera follows the player to, along the room.")]
         [SerializeField] private Vector2 cameraDepth = new Vector2(-3f, 1f);
 
+        private Light[] lights;
+        private float[] fullLights;
+
         public HubTable Table => table;
         public HubDoor Entry => entry;
         public HubDoor Exit => exit;
+
+        /// <summary>How bright the room is, from 0 to 1. Rooms come out of the dark when somebody walks in.</summary>
+        public void SetGlow(float glow)
+        {
+            table.Glow = glow;
+
+            for (int i = 0; i < lights.Length; i++)
+            {
+                lights[i].intensity = fullLights[i] * glow;
+            }
+        }
 
         public IEnumerable<HubPlace> Places
         {
@@ -32,6 +48,9 @@ namespace GambitDefense.Hub
         /// <param name="next">The opponent behind the exit, or null if it leads outside.</param>
         public void Setup(TableData data, TableData next, bool isBeaten)
         {
+            // The lamp and the fire change their brightness on their own.
+            lights = Array.FindAll(GetComponentsInChildren<Light>(true), light => light != table.Lamp && !light.TryGetComponent(out FlickeringLight _));
+            fullLights = Array.ConvertAll(lights, light => light.intensity);
             table.Setup(data, isBeaten);
             entry.Setup(false, string.Empty, false);
             exit.Setup(!isBeaten, next != null ? next.lines.locked : "Locked. There's snow on the floor in front of it.", true);

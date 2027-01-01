@@ -74,6 +74,8 @@ namespace GambitDefense.Common
         /// <summary>0 stands still, 1 walks at full speed.</summary>
         public float Walk { get; set; }
 
+        public Transform Head => head;
+
         /// <summary>Bends over the table, because it gets exciting.</summary>
         public bool LeansIn { get; set; }
 

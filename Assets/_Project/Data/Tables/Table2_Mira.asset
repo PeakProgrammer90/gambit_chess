@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
   m_Name: Table2_Mira
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
-  opponentName: Mira, the Tactician
+  opponentName: Odile, next door
   opponentPrefab: {fileID: 5322715837396793597, guid: 260741b85ea2e4faa9be51a02277e06f, type: 3}
   lines:
     locked: Locked. Somebody in there just stopped walking.
@@ -72,7 +72,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
   - {fileID: 11400000, guid: 33cda1647e65e479a9cfcc4aa31357bc, type: 2}
   waves:
-  - infoText: Mira loves knights. Place yours where they can stomp.
+  - infoText: Odile plays with knights. Place yours where they can stomp.
     toughness: 0.95
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}

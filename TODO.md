@@ -16,6 +16,15 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] Your own move every 4 seconds instead of DESIGN's 8 (`ownMoveCooldown` in `Data/Tables`), so there is more to do during a wave
 - [x] Difficulty: every opponent should be beaten after 2 to 3 attempts. Waves and bosses are set with simulated players who get about as far at Leo's table as the user did
 - [x] One room for each opponent instead of DESIGN's hub with four tables in one room. Beating an opponent unlocks the door to the next room
+- [x] The game is called "Your Move, Stranger" instead of DESIGN's working title "Gambit Defense". Shaders and menu entries in Unity keep the old name
+- [x] New names for the opponents. Files and code still use the old ones, and so do the notes below:
+
+  | Before | Now |
+  |---|---|
+  | Leo | Tobias, still nine |
+  | Mira | Odile, next door |
+  | Brandt | The Brandts |
+  | The Champion | The Landlord |
 
 ## Look
 - [x] Enemy pieces: solid black with a light outline, so they stand apart from yours at a glance
@@ -35,7 +44,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] Rook, bishop and queen as pieces to buy
 - [x] Waves easier after playing (stuck at wave 3 of Leo): 20% less enemy health in the first three waves of every table, about 13% in the rest, bosses unchanged
 - [ ] Playtest the easier waves and the king's strikes
-- [ ] Listen to the sounds and adjust their volume in `Assets/_Project/Data/Sounds`. They are made by `AudioSources/make_sounds.py` and nobody has heard them yet
+- [ ] Listen to the sounds and adjust their volume in `Assets/_Project/Data/Sounds`. They are cut by `AudioSources/make_sounds.py` and nobody has heard them yet
 - [x] A volume setting in the pause menu
 
 ## From playing (2026-12-31)
@@ -67,4 +76,10 @@ These replace the colour, piece and player points above.
 - [x] Quieter lines for the opponents (`Data/Tables`). All texts avoid the [signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 - [x] Darker sounds: whispering voices, a low hum in the house, and a creak, a knock or steps overhead after long breaks
 - [x] Menu: the cabin on a snowy mountain. Its door starts the game, the signpost leads to the settings (volume, fullscreen, start over)
+- [x] Real recordings instead of synthetic sounds, all CC0, listed in `AudioSources/CREDITS.md`
+- [x] Title screen: the camera climbs the steps to the door, and the hint about the door is gone
+- [x] Doors: the camera follows through the wall into the next room without a cut
+- [x] Closer view of the board. You look at the opponent first, then bend over the board. From then on a live picture in the corner shows them, with their lines below it. The mouse wheel looks up again
+- [x] New fonts (Pirata One and IM Fell DW Pica), torn damp paper and scratched boards for the UI
+- [ ] Credits in the game: FSD50K has to be named, the two fonts should be
 - [ ] Music: the sounds leave room for it, nothing is built in yet

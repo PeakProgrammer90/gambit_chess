@@ -1,40 +1,46 @@
-/* Printed paper: the same bone, black, red, gold and blue as the inks in WoodcutInk.hlsl. */
+/* Torn sheets and scratched boards: the same bone, black, red, gold and blue as the inks in WoodcutInk.hlsl.
+   Headings and numbers are set in Pirata One, text in IM Fell, and everything that is spoken in its italics. */
 :root {
-    --paper: rgb(190, 180, 156);
-    --paper-light: rgb(206, 197, 174);
-    --paper-dark: rgb(138, 129, 109);
+    --paper: rgb(172, 162, 140);
+    --paper-light: rgb(196, 187, 165);
+    --paper-dark: rgb(118, 109, 92);
     --ink: rgb(19, 16, 14);
-    --red: rgb(122, 36, 30);
-    --gold: rgb(160, 126, 70);
-    --blue: rgb(70, 94, 118);
+    --soot: rgb(38, 33, 30);
+    --red: rgb(112, 30, 25);
+    --gold: rgb(146, 114, 62);
+    --blue: rgb(58, 80, 103);
 }
 
-.screen { flex-grow: 1; color: var(--ink); font-size: 26px; -unity-font-definition: url("Fonts/GambitWoodcut.ttf"); -unity-font: url("Fonts/GambitWoodcut.ttf"); }
+.screen { flex-grow: 1; color: var(--ink); font-size: 26px; -unity-font-definition: url("Fonts/IMFellDWPica-Regular.ttf"); -unity-font: url("Fonts/IMFellDWPica-Regular.ttf"); }
 .hidden { display: none; }
 .cover { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .row { flex-direction: row; align-items: center; }
 .spacer { flex-grow: 1; }
 
-.paper { background-color: var(--paper); border-width: 4px; border-color: var(--ink); padding: 14px 18px; margin-bottom: 14px; }
-.heading { font-size: 28px; padding: 0; margin: 0; }
-.small { font-size: 21px; padding: 0; margin: 0; white-space: normal; }
+.paper { background-image: url("Pictures/paper.png"); -unity-slice-left: 46; -unity-slice-right: 46; -unity-slice-top: 46; -unity-slice-bottom: 46; padding: 20px 24px 28px 24px; margin-bottom: 6px; }
+.slab { background-image: url("Pictures/slab.png"); -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; }
+.carved { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); }
+.heading { font-size: 34px; padding: 0; margin: 0; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); }
+.small { font-size: 22px; padding: 0; margin: 0; white-space: normal; }
 
 .fade { background-color: var(--ink); transition-property: opacity; transition-duration: 0.4s; }
 .fade.clear { opacity: 0; }
 
-.main-button { margin: 0 0 12px 0; padding: 14px 16px; font-size: 32px; background-color: var(--red); color: var(--paper-light); border-width: 4px; border-color: var(--ink); border-radius: 0; transition-property: scale; transition-duration: 0.1s; }
-.main-button:hover { scale: 1.03; background-color: rgb(146, 46, 38); }
-.main-button:disabled { opacity: 1; background-color: var(--ink); color: var(--paper-dark); }
-.second-button { margin: 0; padding: 12px 16px; font-size: 26px; background-color: var(--paper-light); color: var(--ink); border-width: 4px; border-color: var(--ink); border-radius: 0; transition-property: scale; transition-duration: 0.1s; }
-.second-button:hover { scale: 1.03; }
+.main-button, .second-button { margin: 0 0 8px 0; padding: 14px 16px; background-color: rgba(0, 0, 0, 0); background-image: url("Pictures/slab.png"); -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); transition-property: translate; transition-duration: 0.08s; }
+.main-button { font-size: 40px; color: var(--paper-light); -unity-background-image-tint-color: var(--red); }
+.main-button:hover { translate: 5px 0; -unity-background-image-tint-color: rgb(140, 36, 29); }
+.main-button:active, .second-button:active { translate: 5px 3px; }
+.main-button:disabled { opacity: 1; -unity-background-image-tint-color: var(--soot); color: var(--paper-dark); }
+.second-button { font-size: 34px; color: var(--paper-light); -unity-background-image-tint-color: var(--soot); }
+.second-button:hover { translate: 5px 0; -unity-background-image-tint-color: rgb(66, 57, 51); }
 
-.speech { background-color: var(--paper-light); border-width: 4px; border-color: var(--ink); padding: 14px 22px; rotate: 1.2deg; transition-property: opacity, translate; transition-duration: 0.2s; }
-.speech.quiet { opacity: 0; translate: 0 12px; }
-.speech-text { font-size: 28px; white-space: normal; padding: 0; margin: 0; }
+.speech { background-image: url("Pictures/slab.png"); -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; -unity-background-image-tint-color: var(--soot); padding: 20px 28px; rotate: 0.7deg; transition-property: opacity; transition-duration: 0.35s; }
+.speech.quiet { opacity: 0; }
+.speech-text { font-size: 33px; white-space: normal; padding: 0; margin: 0; color: var(--paper-light); -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); }
 
 .volume-row { margin: 0 0 26px 0; }
-.volume-name { font-size: 32px; padding: 0; margin: 0 20px 0 0; }
+.volume-name { font-size: 36px; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); padding: 0; margin: 0 20px 0 0; }
 .volume { flex-grow: 1; height: 44px; margin: 0; }
-.volume .unity-base-slider__tracker { height: 14px; margin-top: -7px; background-color: var(--paper-dark); border-width: 3px; border-color: var(--ink); border-radius: 0; }
-.volume .unity-base-slider__dragger { width: 26px; height: 44px; margin-top: -22px; background-color: var(--gold); border-width: 4px; border-color: var(--ink); border-radius: 0; }
+.volume .unity-base-slider__tracker { height: 6px; margin-top: -3px; background-color: var(--ink); border-width: 0; border-color: var(--ink); border-radius: 0; }
+.volume .unity-base-slider__dragger { width: 14px; height: 46px; margin-top: -23px; rotate: 4deg; background-color: var(--red); border-width: 3px; border-color: var(--ink); border-radius: 0; }
 .volume .unity-base-slider__dragger-border { display: none; }

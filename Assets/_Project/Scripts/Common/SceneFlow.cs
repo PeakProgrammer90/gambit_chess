@@ -17,6 +17,8 @@ namespace GambitDefense.Common
         /// <summary>Counted from 0, or -1 before the first match.</summary>
         public static int SelectedIndex { get; private set; } = -1;
 
+        private static AsyncOperation prepared;
+
         public static void EnterMatch(TableData table, int index)
         {
             SelectedTable = table;
@@ -24,11 +26,31 @@ namespace GambitDefense.Common
             Load(MatchScene);
         }
 
+        /// <summary>Loads the cabin in the background, so that there is no pause at its door.</summary>
+        public static void PrepareCabin()
+        {
+#if UNITY_EDITOR
+            prepared = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(HubScene, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            prepared = SceneManager.LoadSceneAsync(HubScene);
+#endif
+            prepared.allowSceneActivation = false;
+        }
+
         /// <summary>Walks in from outside, to the last room that is open.</summary>
         public static void EnterCabin()
         {
-            ResetSelection();
-            Load(HubScene);
+            SelectedTable = null;
+            SelectedIndex = -1;
+
+            if (prepared == null)
+            {
+                Load(HubScene);
+                return;
+            }
+
+            prepared.allowSceneActivation = true;
+            prepared = null;
         }
 
         public static void GoOutside()
@@ -59,6 +81,7 @@ namespace GambitDefense.Common
         {
             SelectedTable = null;
             SelectedIndex = -1;
+            prepared = null;
         }
     }
 }

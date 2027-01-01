@@ -170,13 +170,6 @@ def surfaces():
         c.text(8 + n * 6, 2 + (0, 1, 0, 0, 1, 0, -1, 0, 1, 0, 0, 1, 0, 0, -1, 1)[n], letter, "#000000" if n else PALETTE["R"])
     yield "sign", c
 
-    # The boards of the signpost on the mountain.
-    for word in ("SETTINGS", "QUIT"):
-        c = Canvas(len(word) * 6 + 2, 12, "#CDBD9C", 12)
-        for n, letter in enumerate(word):
-            c.text(2 + n * 6, 2 + (0, 1, 0, 0, 1, 0, -1, 0)[n], letter, "#1B1817")
-        yield "sign_" + word.lower(), c
-
     c = Canvas(26, 34, PALETTE["t"], 13)
     for i in range(0, 26, 4):  # sun rays
         for j in range(22):

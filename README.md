@@ -1,4 +1,4 @@
-# ♟️ Gambit Defense
+# ♟️ Your Move, Stranger
 
 > In einem Schachturnier verteidigst du deinen König gegen die Figuren von vier immer stärkeren Gegnern, und jede deiner Figuren greift nur die Felder an, auf die sie auch ziehen dürfte.
 
@@ -68,7 +68,16 @@ My project/
 
 ## Assets und Lizenzen
 
-Alle Modelle, Texturen und Sprites sind **selbst erstellt** (Maya, Pixel-Art). Sounds und Musik entstehen mit jsfxr bzw. BeepBox. Einzige fremde Ressource: die Schrift *Press Start 2P* (SIL Open Font License).
+Alle Modelle, Texturen und Bilder sind **selbst erstellt**. Die Musik fehlt noch.
 
+Fremde Ressourcen, alle auch in einem verkauften Spiel erlaubt:
+
+| Was | Von | Lizenz | Nachweis |
+| --- | --- | --- | --- |
+| Schrift *Pirata One* (Überschriften, Zahlen) | Rodrigo Fuenzalida, Nicolas Massi | SIL Open Font License 1.1 | `Assets/_Project/UI/Fonts/OFL-PirataOne.txt` |
+| Schrift *IM Fell DW Pica* (Texte) | Igino Marini | SIL Open Font License 1.1 | `Assets/_Project/UI/Fonts/OFL-IMFell.txt` |
+| 56 Aufnahmen, aus denen alle Geräusche geschnitten sind | Autoren auf Freesound, über den Datensatz FSD50K | Aufnahmen CC0 1.0, Datensatz CC BY 4.0 | `AudioSources/CREDITS.md` |
+
+Im Abspann des Spiels müssen FSD50K und sollten die beiden Schriften genannt werden. Einen Abspann gibt es noch nicht.
 
 Details stehen im Game-Design-Dokument. KI (Claude) wurde für Analyse, Design-Dokument und Code-Vorlagen genutzt; was wir übernommen und geändert haben, steht im Entscheidungslog.

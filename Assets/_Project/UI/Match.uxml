@@ -8,6 +8,7 @@
             <ui:VisualElement class="paper">
                 <ui:Label name="opponent" class="opponent" />
                 <ui:VisualElement name="crowns" class="row" />
+                <ui:VisualElement name="tallies" class="tallies" />
                 <ui:VisualElement class="row stat">
                     <ui:VisualElement class="coin" />
                     <ui:Label name="material" class="number" />
@@ -51,7 +52,11 @@
                 <ui:VisualElement name="waveList" />
             </ui:VisualElement>
             <ui:Button name="startButton" class="main-button" focusable="false" />
-            <ui:Label text="Space: start    Wheel: lean over the board    Esc: pause" class="note" picking-mode="Ignore" />
+            <ui:Label text="Space: start    Wheel: look up    Esc: pause" class="note" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="portrait" class="portrait away" picking-mode="Ignore">
+            <ui:Image name="portraitPicture" class="portrait-picture" picking-mode="Ignore" />
+            <ui:VisualElement class="cover portrait-frame" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="speech" class="speech quiet" picking-mode="Ignore">
             <ui:Label name="speechText" class="speech-text" picking-mode="Ignore" />
@@ -68,7 +73,7 @@
                     <ui:Slider name="volume" class="volume" low-value="0" high-value="100" focusable="false" />
                 </ui:VisualElement>
                 <ui:Button name="overlayButton" class="main-button" focusable="false" />
-                <ui:Button name="leaveButton" text="Leave the table" class="second-button" focusable="false" />
+                <ui:Button name="leaveButton" text="Stand up" class="second-button" focusable="false" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />

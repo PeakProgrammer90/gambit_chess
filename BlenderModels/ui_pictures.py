@@ -5,7 +5,7 @@ import struct
 import sys
 import zlib
 
-INK, RED, GOLD, PAPER = (19, 16, 14), (122, 36, 30), (160, 126, 70), (190, 180, 156)
+INK, RED, GOLD, PAPER = (19, 16, 14), (122, 36, 30), (160, 126, 70), (172, 162, 140)
 
 
 def png(path, width, height, pixel, fine=3):
@@ -89,6 +89,76 @@ def hourglass(x, y):
     return PAPER
 
 
+def noise(x, y, seed=0):
+    """Smooth random values from 0 to 1."""
+    def at(i, j):
+        n = (i * 374761393 + j * 668265263 + seed * 974711) & 0xffffffff
+        n = ((n ^ (n >> 13)) * 1274126177) & 0xffffffff
+        return ((n ^ (n >> 16)) & 1023) / 1023
+    i, j = math.floor(x), math.floor(y)
+    u, v = x - i, y - j
+    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+    return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v
+
+
+def blend(a, b, t):
+    t = max(0, min(1, t))
+    return tuple(round(p + (q - p) * t) for p, q in zip(a, b))
+
+
+def torn(x, y, width, height, seed, deep):
+    """Distance to an edge that was torn and not cut. Negative outside."""
+    d = min(x, y, width - x, height - y)
+    along = x + y if min(x, width - x) > min(y, height - y) else x - y
+    return d - deep * (noise(along / 23, d / 40, seed) * .6 + noise(along / 6.5, d / 9, seed + 1) * .3 + noise(along / 2.4, d / 4, seed + 2) * .2)
+
+
+def paper(x, y, width=320, height=240):
+    """A sheet that has been in a damp drawer. Its middle stays plain, because it is stretched."""
+    d = torn(x, y, width, height, 3, 11)
+    if d < 0:
+        return None
+    if d < 2.2 + 2.2 * noise(x / 9, y / 9, 8):
+        return INK
+    damp = max(0, 1 - d / (20 + 26 * noise(x / 31, y / 31, 5)))
+    shade = max(0, 1 - min((width - x) * 1.2, height - y) / 34)
+    if shade > .12 and cuts(x, y, shade * .62, 7):
+        return blend(INK, PAPER, .12)
+    if d < 30 and cuts(y, x, damp * .34, 8.5, -.6):
+        return blend(PAPER, INK, .62)
+    return blend(PAPER, (96, 80, 58), damp * .7)
+
+
+def slab(x, y, width=240, height=96):
+    """Board for buttons and spoken words. Nearly white, the style sheet gives it its colour."""
+    d = torn(x, y, width, height, 21, 9)
+    if d < 0:
+        return None
+    if d < 2.6 + 1.6 * noise(x / 7, y / 7, 2):
+        return (10, 8, 7)
+    shade = max(0, 1 - min((width - x) * 1.1, height - y) / 24)
+    if shade > .1 and cuts(x, y, shade * .6, 6.5):
+        return (70, 64, 58)
+    return blend((238, 232, 222), (150, 140, 126), max(0, 1 - d / 20) * .8)
+
+
+def tally(x, y):
+    """One scratch of a knife."""
+    middle = 13 + math.sin(y * .07) * 1.3 + (y - 30) * .05
+    wide = 2.9 * (1 - ((y - 27) / 27) ** 2) ** .5 + noise(y / 3, 0, 4) * 1.3 if 1 < y < 53 else 0
+    return (236, 230, 220) if abs(x - middle) < wide else None
+
+
+def frame(x, y, width=292, height=300):
+    """The dark eats into the picture from all sides."""
+    d = torn(x, y, width, height, 40, 16)
+    if d < 5:
+        return INK
+    dark = max(0, 1 - d / 34)
+    return INK if dark > .1 and cuts(x, y, dark * .9, 7) else None
+
+
 if __name__ == "__main__":
-    for name, size, picture in (("crown", (120, 104), crown), ("crossed", (120, 104), crossed), ("coin", (96, 96), coin), ("hourglass", (116, 168), hourglass)):
+    for name, size, picture in (("crown", (120, 104), crown), ("crossed", (120, 104), crossed), ("coin", (96, 96), coin), ("hourglass", (116, 168), hourglass),
+                                ("paper", (320, 240), paper), ("slab", (240, 96), slab), ("tally", (26, 54), tally), ("frame", (292, 300), frame)):
         png(os.path.join(sys.argv[1], name + ".png"), *size, picture)

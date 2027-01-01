@@ -15,6 +15,7 @@ namespace GambitDefense.Hub
 
         public void Speak(HubTable table) => player.Speak(table.Line, table.Table.voice, sounds.voiceVolume);
         public void OpenDoor() => player.Play(sounds.doorOpen);
+        public void CloseDoor() => player.Play(sounds.doorClose);
         public void TryDoor() => player.Play(sounds.doorLocked);
         public void UnlockDoor() => player.Play(sounds.doorUnlocked);
         public void SitDown() => player.Play(sounds.place, 0.7f);

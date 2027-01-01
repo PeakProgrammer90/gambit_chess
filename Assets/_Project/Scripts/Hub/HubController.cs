@@ -9,7 +9,10 @@ namespace GambitDefense.Hub
     public sealed class HubController : MonoBehaviour
     {
         private const float SitLength = 1.7f;
-        private const float DoorLength = 0.75f;
+        /// <summary>How long the door swings before the player starts to walk.</summary>
+        private const float DoorLength = 0.45f;
+        private const float DoorPace = 0.62f;
+        private const float LightLength = 1.9f;
         private const float UnlockDelay = 1.3f;
 
         [SerializeField] private TournamentData tournament;
@@ -49,6 +52,7 @@ namespace GambitDefense.Hub
             {
                 // Back from a match: stand up next to the chair.
                 Enter(played, rooms[played].Table.Position + new Vector3(0.2f, 0f, -0.9f), 180f);
+                hud.ShowRoom(Room.Table.Speaker);
 
                 if (!Room.Exit.IsLocked)
                 {
@@ -58,7 +62,7 @@ namespace GambitDefense.Hub
             else
             {
                 current = Mathf.Min(PlayerProgress.BeatenTables, rooms.Length - 1);
-                Enter(current, rooms[current].Entry.Spot);
+                ComeIn(rooms[current].Entry);
             }
 
             hud.FadeIn();
@@ -136,29 +140,92 @@ namespace GambitDefense.Hub
         private async void GoThrough(HubDoor door)
         {
             bool goesOn = door == Room.Exit;
+            int next = current + (goesOn ? 1 : -1);
             BeBusy();
             player.enabled = false;
             door.Open();
             sounds.OpenDoor();
 
-            if (!await Wait(DoorLength))
+            try
             {
-                return;
+                await Awaitable.WaitForSecondsAsync(DoorLength, destroyCancellationToken);
+                await player.WalkTo(door.Spot.position, DoorPace, destroyCancellationToken);
+                hubCamera.IsPassing = true;
+
+                if (next < 0 || next >= rooms.Length)
+                {
+                    hud.FadeOut(SceneFlow.GoOutside);
+                    await player.WalkTo(door.Behind, DoorPace, destroyCancellationToken);
+                    return;
+                }
+
+                HubRoom left = Room;
+                HubDoor other = goesOn ? rooms[next].Entry : rooms[next].Exit;
+                rooms[next].gameObject.SetActive(true);
+                rooms[next].Table.Watch(player.transform);
+                other.StandOpen();
+                ChangeLight(left, rooms[next]);
+                await player.WalkTo(door.Behind, DoorPace, destroyCancellationToken);
+                door.Close();
+                current = next;
+                hubCamera.Follow(Room);
+                await player.WalkTo(other.Spot.position, DoorPace, destroyCancellationToken);
+                left.gameObject.SetActive(false);
+                Arrive(other);
             }
-
-            int next = current + (goesOn ? 1 : -1);
-
-            if (next < 0 || next >= rooms.Length)
+            catch (OperationCanceledException)
             {
-                hud.FadeOut(SceneFlow.GoOutside);
-                return;
+                // The scene was left in the meantime.
             }
+        }
 
-            hud.FadeOut(() =>
+        /// <summary>Walks in from outside.</summary>
+        private async void ComeIn(HubDoor door)
+        {
+            BeBusy();
+            hubCamera.IsPassing = true;
+            door.StandOpen();
+            Enter(current, door.Behind, door.Spot.eulerAngles.y);
+
+            try
             {
-                Enter(next, goesOn ? rooms[next].Entry.Spot : rooms[next].Exit.Spot);
-                hud.FadeIn();
-            });
+                await player.WalkTo(door.Spot.position, DoorPace, destroyCancellationToken);
+                Arrive(door);
+            }
+            catch (OperationCanceledException)
+            {
+                // The scene was left in the meantime.
+            }
+        }
+
+        private void Arrive(HubDoor door)
+        {
+            door.Close();
+            sounds.CloseDoor();
+            hubCamera.IsPassing = false;
+            hud.ShowRoom(Room.Table.Speaker);
+            player.Release();
+            isBusy = false;
+        }
+
+        /// <summary>One room goes dark while the other one comes out of the dark.</summary>
+        private async void ChangeLight(HubRoom from, HubRoom to)
+        {
+            try
+            {
+                for (float age = 0f; age < LightLength; age += Time.deltaTime)
+                {
+                    from.SetGlow(1f - Mathf.Clamp01(age / LightLength * 1.4f));
+                    to.SetGlow(Mathf.SmoothStep(0f, 1f, age / LightLength));
+                    await Awaitable.NextFrameAsync(destroyCancellationToken);
+                }
+
+                to.SetGlow(1f);
+            }
+            catch (OperationCanceledException)
+            {
+                // The scene was left in the meantime.
+            }
         }
 
         private void BeBusy()
@@ -168,19 +235,15 @@ namespace GambitDefense.Hub
             hud.HideTalk();
         }
 
-        private void Enter(int index, Transform spot) => Enter(index, spot.position, spot.eulerAngles.y);
-
         private void Enter(int index, Vector3 position, float turn)
         {
             Room.gameObject.SetActive(false);
             current = index;
             Room.gameObject.SetActive(true);
+            Room.SetGlow(1f);
             player.Place(position, turn);
-            player.enabled = true;
             hubCamera.Enter(Room);
             Room.Table.Watch(player.transform);
-            hud.ShowRoom(Room.Table.Speaker);
-            isBusy = false;
         }
 
         /// <summary>False if the scene was left in the meantime.</summary>

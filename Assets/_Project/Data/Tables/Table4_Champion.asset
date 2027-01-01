@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
   m_Name: Table4_Champion
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
-  opponentName: The World Champion
+  opponentName: The Landlord
   opponentPrefab: {fileID: 2434213852862563105, guid: 53b9036cef5514240b8a79f7706015a4, type: 3}
   lines:
     locked: Locked. You can't hear a thing in there.
@@ -53,7 +53,7 @@ MonoBehaviour:
     paper: {r: 0.8235294, g: 0.7058824, b: 0.6509804, a: 0.85}
     lampStrength: 0.8
     roomStrength: 0.45
-  victoryText: The trophy already has your name on it. The door outside is open.
+  victoryText: Your name is on the letterbox now. The door outside is open.
   columns: 8
   rows: 16
   buildRows: 8
@@ -296,7 +296,8 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 1.5
       columns: 
-  - infoText: The Champion King comes last. When he calls check, a row of yours freezes.
+  - infoText: The Landlord's king comes last. When he calls check, a row of yours
+      freezes.
     toughness: 1
     groups:
     - enemy: {fileID: 11400000, guid: 4c04a984a49ad46dea2e6f5cf3197ccb, type: 2}

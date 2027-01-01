@@ -2,8 +2,10 @@
     <ui:Style src="Common.uss" />
     <ui:Style src="Menu.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:Label name="title" text="Gambit Defense" class="title" picking-mode="Ignore" />
-        <ui:Label name="hint" text="Click the cabin door to go in" class="hint" picking-mode="Ignore" />
+        <ui:VisualElement name="title" class="title" picking-mode="Ignore">
+            <ui:Label text="Your Move," class="title-line" picking-mode="Ignore" />
+            <ui:Label text="Stranger" class="title-line second" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="settings" class="cover settings hidden">
             <ui:VisualElement class="paper sheet">
                 <ui:Label text="Settings" class="sheet-title" />

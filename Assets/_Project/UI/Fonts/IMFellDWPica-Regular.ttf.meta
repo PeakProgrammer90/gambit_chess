@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: aa3260f3e27da4ba582327e019f60d4e
+guid: 34026a4249aa84221b1f6588c4f7c220
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Gambit Woodcut
+  - IM FELL DW Pica
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

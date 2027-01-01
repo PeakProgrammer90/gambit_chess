@@ -8,7 +8,9 @@ namespace GambitDefense.Menu
     {
         private const float FarthestTarget = 200f;
         private const float Ajar = 0.45f;
-        private const float DoorOpensAt = 0.55f;
+        /// <summary>Counted in footprints before the last one, which lies behind the door.</summary>
+        private const float DoorOpensAt = 7.6f;
+        private const float DarkAt = 2.5f;
 
         [SerializeField] private MenuInput input;
         [SerializeField] private MenuHud hud;
@@ -23,11 +25,9 @@ namespace GambitDefense.Menu
         [SerializeField] private WindowWatcher watcher;
         [SerializeField] private SoundPlayer player;
         [SerializeField] private SoundSet sounds;
-        [SerializeField] private float stepGap = 0.52f;
 
         private MenuTarget hovered;
         private float fullDoorLight;
-        private float untilStep;
         private bool isWalking;
         private bool isInside;
 
@@ -42,6 +42,7 @@ namespace GambitDefense.Menu
             input.Selected += OnSelected;
             input.WentInside += GoInside;
             input.WentBack += OnBack;
+            walker.Stepped += OnStepped;
             hud.StartedOver += PlayerProgress.Reset;
         }
 
@@ -50,6 +51,7 @@ namespace GambitDefense.Menu
             input.Selected -= OnSelected;
             input.WentInside -= GoInside;
             input.WentBack -= OnBack;
+            walker.Stepped -= OnStepped;
             hud.StartedOver -= PlayerProgress.Reset;
         }
 
@@ -73,26 +75,28 @@ namespace GambitDefense.Menu
 
         private void Walk()
         {
-            untilStep -= Time.deltaTime;
-
-            if (untilStep <= 0f && walker.Progress < 0.92f)
-            {
-                untilStep = stepGap;
-                player.Play(sounds.snowStep);
-            }
-
-            if (door.Target < 1f && walker.Progress > DoorOpensAt)
+            if (door.Target < 1f && walker.FootprintsLeft < DoorOpensAt)
             {
                 door.Target = 1f;
                 player.Play(sounds.doorOpen);
             }
 
-            if (!isInside && walker.Progress >= 0.94f)
+            if (walker.FootprintsLeft < DarkAt)
+            {
+                Enter();
+            }
+        }
+
+        private void Enter()
+        {
+            if (!isInside)
             {
                 isInside = true;
                 hud.FadeOut(SceneFlow.EnterCabin);
             }
         }
+
+        private void OnStepped(bool isOnStairs) => player.Play(isOnStairs ? sounds.stairStep : sounds.snowStep);
 
         private MenuTarget FindTarget(Vector2 pointer)
         {
@@ -120,12 +124,19 @@ namespace GambitDefense.Menu
             }
 
             hovered.IsHovered = true;
-            player.Play(hovered == doorTarget ? sounds.doorUnlocked : sounds.move, 1f, 0.6f);
+            player.Play(hovered == doorTarget ? sounds.doorAjar : sounds.move, 1f, 0.6f);
         }
 
         private void OnSelected()
         {
-            if (isWalking || hovered == null)
+            if (isWalking)
+            {
+                // Whoever knows the way does not have to climb it every time.
+                Enter();
+                return;
+            }
+
+            if (hovered == null)
             {
                 return;
             }
@@ -156,6 +167,7 @@ namespace GambitDefense.Menu
             isWalking = true;
             hud.HideTitle();
             walker.WalkToDoor();
+            SceneFlow.PrepareCabin();
         }
 
         private void OnBack()

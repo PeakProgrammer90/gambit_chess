@@ -3,13 +3,16 @@
 The camera looks along +Y. The doorstep of the cabin is the origin, and everything is built where it stands.
 """
 import math
+import os
 import random
 
 import bmesh
+import bpy
 from mathutils import Vector, noise
 
 from carving import BLACK, GLOW, PLANK, SHADE, SNOW, WOOD, Carving, old_piece
-from shapes import group
+from shapes import TEX, group
+from textures import Canvas
 
 MOUNTAIN = []
 TOP = 4.0  # how far the summit is level around the middle of the cabin
@@ -213,6 +216,32 @@ def night_sky(root, rnd):
     s.finish("NightSky_Mesh", parent=root)
 
 
+def paint_word(texture, text, width, height):
+    """Paints a word in the font of the headings as a texture, 160 pixels per metre, and saves it with the others."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../Assets/_Project/UI/Fonts/PirataOne-Regular.ttf")
+    curve = bpy.data.curves.new(text, "FONT")
+    curve.body, curve.font, curve.resolution_u = text, bpy.data.fonts.load(path, check_existing=True), 4
+    word = bpy.data.objects.new(text, curve)
+    bpy.context.collection.objects.link(word)
+    mesh = word.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    mesh.calc_loop_triangles()
+    low, high = [Vector([pick(v.co[i] for v in mesh.vertices) for i in range(2)]) for pick in (min, max)]
+    canvas = Canvas(round(width * 160), round(height * 160), "#CDBD9C", 12)
+    scale = min(canvas.w * .92 / (high.x - low.x), canvas.h * .94 / (high.y - low.y))
+    middle = (low + high) / 2
+    spot = lambda v: (canvas.w / 2 + (v.co.x - middle.x) * scale, canvas.h / 2 - (v.co.y - middle.y) * scale)
+    for triangle in mesh.loop_triangles:
+        p = [spot(mesh.vertices[i]) for i in triangle.vertices]
+        for y in range(int(min(q[1] for q in p)), int(max(q[1] for q in p)) + 1):
+            for x in range(int(min(q[0] for q in p)), int(max(q[0] for q in p)) + 1):
+                sides = [(p[i - 2][0] - p[i][0]) * (y + .5 - p[i][1]) - (p[i - 2][1] - p[i][1]) * (x + .5 - p[i][0]) for i in range(3)]
+                if min(sides) >= 0 or max(sides) <= 0:
+                    canvas.dot(x, y, "#1B1817")
+    bpy.data.objects.remove(word)
+    bpy.data.curves.remove(curve)
+    canvas.save(os.path.join(TEX, texture + ".png"))
+
+
 @made
 def signpost(root, rnd):
     """Two boards on a crooked post next to the path. Each board is a part of its own."""
@@ -223,15 +252,16 @@ def signpost(root, rnd):
     s.ball((-.03, 0, 2.08), (.14, .13, .07), SNOW, seg=10)
     s.ball((0, -.05, .02), (.42, .36, .14), SNOW, seg=12)
     s.finish("Signpost_Post", parent=root, scale=size, shift=at, rough=.01)
-    for name, texture, z, long, lean in (("Settings", "sign_settings", 1.62, 1.50, -2.5), ("Quit", "sign_quit", 1.16, 1.02, 2.0)):
+    for name, z, long, lean in (("Settings", 1.62, 1.50, -2.5), ("Quit", 1.16, 1.02, 2.0)):
         b = Carving(.6)
         x = .22
         half = long / 2
         b.slab([(x - half, -.17), (x + half, -.17), (x + half + .17, 0), (x + half, .17), (x - half, .17)], .07, WOOD, (0, -.10, z), (0, lean, 0))
         b.slab([(x - half + .02, .165), (x + half - .02, .165), (x + half - .12, .215), (x, .20), (x - half + .1, .22)], .10, SNOW, (0, -.10, z), (0, lean, 0))
-        wide = (half - .05) * 2
-        tall = wide * 12 / (len(name) * 6 + 2)
         turn = math.radians(lean)
+        wide, tall = long - .06, .29
+        texture = "sign_" + name.lower()
+        paint_word(texture, name, wide, tall)
         place = lambda a, c: (a * math.cos(turn) + c * math.sin(turn), -.139, z + c * math.cos(turn) - a * math.sin(turn))
         b.card([place(x - wide / 2, -tall / 2 - .01), place(x + wide / 2, -tall / 2 - .01), place(x + wide / 2, tall / 2 - .01), place(x - wide / 2, tall / 2 - .01)], texture)
         b.finish("Signpost_" + name, (0, -.10, z), root, size, at, .003)

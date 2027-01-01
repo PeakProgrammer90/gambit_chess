@@ -1,9 +1,9 @@
-.room-name { position: absolute; left: 0; right: 0; top: 70px; font-size: 46px; color: var(--paper); -unity-text-align: upper-center; transition-property: opacity; transition-duration: 1.2s; }
+.room-name { position: absolute; left: 0; right: 0; top: 70px; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 60px; color: var(--paper); -unity-text-align: upper-center; transition-property: opacity; transition-duration: 1.2s; }
 .room-name.quiet { opacity: 0; }
 
 .keys { position: absolute; left: 28px; bottom: 24px; padding: 6px 14px; font-size: 24px; color: var(--paper); background-color: rgba(19, 16, 14, 0.85); }
-.talk { position: absolute; left: 29%; width: 42%; bottom: 44px; padding: 18px 28px; rotate: -0.6deg; }
-.speaker { font-size: 34px; padding: 0; margin: 0; color: var(--red); }
-.line { font-size: 32px; min-height: 76px; }
-.talk .hint { font-size: 28px; padding: 0; margin: 0; color: var(--blue); }
+.talk { position: absolute; left: 29%; width: 42%; bottom: 44px; padding: 24px 36px; rotate: -0.4deg; }
+.speaker { -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 38px; padding: 0; margin: 0; color: rgb(168, 62, 50); }
+.line { font-size: 36px; min-height: 76px; }
+.talk .hint { font-size: 28px; padding: 0; margin: 0; color: rgb(128, 152, 176); }
 .talk .empty { display: none; }
