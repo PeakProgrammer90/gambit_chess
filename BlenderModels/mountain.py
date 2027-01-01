@@ -205,23 +205,71 @@ def pines(root, rnd):
     s.finish("Pines_Mesh", parent=root, rough=.04, grain=1.5)
 
 
+RIDGES = (78, -46, 32, 9, SHADE), (112, -52, 52, 13, BLACK), (150, -60, 74, 17, SHADE)
+
+
+EYE = 20  # about how far in front of the door the camera stands
+
+
+def ridge_height(rnd, x, base, high, is_peak):
+    return base + high * (rnd.uniform(.72, 1.0) if is_peak else rnd.uniform(.40, .62)) * (1 - .22 * math.exp(-(x / 46) ** 2))
+
+
+def ridge_lines(rnd):
+    """The line of each ridge from left to right. It begins with a valley, and every second point is a peak."""
+    for y, base, high, step, ink in RIDGES:
+        x, line = -190.0, []
+        while x < 190:
+            line.append((x, ridge_height(rnd, x, base, high, len(line) % 2)))
+            x += rnd.uniform(.7, 1.3) * step
+        yield y, base, high, step, ink, line
+
+
+def cut_ridge(s, y, base, ink, line):
+    s.slab([(line[0][0], base - 60)] + line + [(line[-1][0], base - 60)], .5, ink, (0, y, 0))
+    cut_snow(s, y, line)
+
+
+def cut_snow(s, y, line):
+    for a, b in zip(line, line[1:]):
+        if b[1] > a[1]:  # the lit side of a peak
+            q = lambda t, drop: (b[0] + (a[0] - b[0]) * t, b[1] + (a[1] - b[1]) * t - drop)
+            tall = b[1] - a[1]
+            s.slab([q(0, 0), q(.80, 0), q(.62, tall * .10), q(.66, tall * .30), q(.40, tall * .22), q(.36, tall * .46), q(.14, tall * .30)], .3, SNOW, (0, y - .5, 0))
+
+
 @made
 def far_ridges(root, rnd):
     """Mountains that nobody has ever reached, drawn on three sheets. Snow lies on their left sides."""
     s = Carving(.1)
-    for y, base, high, step, ink in ((78, -46, 32, 9, SHADE), (112, -52, 52, 13, BLACK), (150, -60, 74, 17, SHADE)):
-        x, line = -190.0, []
-        while x < 190:
-            peak = len(line) % 2
-            line.append((x, base + high * (rnd.uniform(.72, 1.0) if peak else rnd.uniform(.40, .62)) * (1 - .22 * math.exp(-(x / 46) ** 2))))
-            x += rnd.uniform(.7, 1.3) * step
-        s.slab([(line[0][0], base - 60)] + line[:1] + line[1:] + [(line[-1][0], base - 60)], .5, ink, (0, y, 0))
-        for a, b in zip(line, line[1:]):
-            if b[1] > a[1]:  # the lit side of a peak
-                q = lambda t, drop: (b[0] + (a[0] - b[0]) * t, b[1] + (a[1] - b[1]) * t - drop)
-                tall = b[1] - a[1]
-                s.slab([q(0, 0), q(.80, 0), q(.62, tall * .10), q(.66, tall * .30), q(.40, tall * .22), q(.36, tall * .46), q(.14, tall * .30)], .3, SNOW, (0, y - .5, 0))
+    for y, base, _, _, ink, line in ridge_lines(rnd):
+        cut_ridge(s, y, base, ink, line)
     s.finish("FarRidges_Mesh", parent=root)
+
+
+@made
+def far_sides(root, rnd):
+    """What only very wide screens show: more ridges and stars to the left and right.
+
+    They stand a little in front of the old ridges, and the first slope covers the place where those end.
+    """
+    s = Carving(.1)
+    for y, base, high, step, ink, line in ridge_lines(random.Random("far_ridges")):
+        for side, start in ((-1, line[:1]), (1, line[-1 - (len(line) + 1) % 2:])):
+            more = list(start)
+            while abs(more[-1][0]) < 330:
+                x = more[-1][0] + side * rnd.uniform(.7, 1.3) * step
+                more.append((x, ridge_height(rnd, x, base, high, len(more) % 2)))
+            near = y - .9
+            more = [(x * (near + EYE) / (y + EYE), z * (near + EYE) / (y + EYE)) for x, z in more]
+            low = base - 60
+            (x, z), (peak_x, peak_z) = more[:2]
+            foot = (x - (peak_x - x) * (z - low) / (peak_z - z), low)
+            s.slab(([foot] + more + [(more[-1][0], low)])[::side], .5, ink, (0, near, 0))
+            cut_snow(s, near, more[::side])
+    for _ in range(100):
+        s.ball((rnd.choice((-1, 1)) * rnd.uniform(130, 260), 169, rnd.uniform(4, 88)), rnd.choice((.16, .20, .28)), GLOW, seg=6)
+    s.finish("FarSides_Mesh", parent=root)
 
 
 @made
