@@ -41,7 +41,7 @@ def cabin(s, rnd):
             s.block((x + wide / 2, (a + b) / 2, -.05 + rnd.uniform(-.006, .004)), (wide - .02, b - a - .02, .1), PLANK if rnd.random() < .72 else SHADE)
         x += wide
     s.block((0, 0, -.12), (w, d, .1), BLACK)
-    # Walls: crooked planks in front of the night. Some gaps let the moonlight in.
+    # Walls: crooked planks in front of the night. Some gaps are wide enough to see into the dark.
     for start, end, deep in ((Vector((-w / 2, d / 2)), Vector((w / 2, d / 2)), Vector((0, 1))), (Vector((-w / 2, -d / 2)), Vector((-w / 2, d / 2)), Vector((-1, 0))),
                              (Vector((w / 2, -d / 2)), Vector((w / 2, d / 2)), Vector((1, 0)))):
         long = (end - start).length
@@ -58,7 +58,7 @@ def cabin(s, rnd):
             s.block((p.x, p.y, tall / 2), (wide - gap, .06, tall), SHADE if rnd.random() < .45 else PLANK, (0, rnd.uniform(-.5, .5), turn))
             if gap > .03 and rnd.random() < .7:
                 q = start + along * (x + wide) + deep * .14
-                s.block((q.x, q.y, h * .62), (.05, .02, h * .7), GLOW, (0, 0, turn))
+                s.block((q.x, q.y, h * .62), (.05, .02, h * .7), BLACK, (0, 0, turn))
             x += wide
         # Beams hold the planks, with a pawn-shaped peg at every joint.
         for z, thick in ((.12, .2), (1.32, .13), (h - .15, .24)):

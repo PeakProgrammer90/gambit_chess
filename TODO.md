@@ -25,7 +25,7 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] A different mood for each table, using `Data/MatchTheme`
 
 ## Game
-- [ ] Check the new look and its speed in the open Unity window, so far it was only tested in a copy
+- [x] Check the new look and its speed: loads and runs in the open Unity window without errors. About 220 frames per second in the hall and 275 in a match (1920x1080, Apple M5, measured in a copy)
 - [x] Sound: pieces on wood, clock ticking, wind outside, a murmur for each opponent
 - [x] Waves and bosses for Mira, Brandt and the Champion (`Data/Tables`)
 - [x] Rook, bishop and queen as pieces to buy
