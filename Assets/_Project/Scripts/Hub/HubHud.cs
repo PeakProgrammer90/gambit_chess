@@ -13,8 +13,11 @@ namespace GambitDefense.Hub
         private const string Empty = "empty";
         private const long RoomNameDelay = 900;
         private const long RoomNameLength = 4200;
+        /// <summary>The height of the panel at 16:9. Narrower screens have a higher one with smaller writing.</summary>
+        private const float UsualHeight = 1080f;
 
         private ScreenFade fade;
+        private VisualElement talk;
         private Label roomName;
         private Label speaker;
         private Label line;
@@ -35,7 +38,17 @@ namespace GambitDefense.Hub
             hint = root.Q<Label>("hint");
             keys = root.Q<Label>("keys");
             usualKeys = keys.text;
-            speech = new TypedText(root.Q("talk"), line);
+            talk = root.Q("talk");
+            speech = new TypedText(talk, line);
+            root.RegisterCallback<GeometryChangedEvent>(change => FitTalk(change.newRect.height / UsualHeight));
+        }
+
+        /// <summary>Keeps the spoken lines as large as at 16:9, measured by the height of the screen.</summary>
+        private void FitTalk(float size)
+        {
+            bool isNarrow = size > 1.01f;
+            talk.style.scale = isNarrow ? new Scale(new Vector2(size, size)) : StyleKeyword.Null;
+            talk.style.transformOrigin = isNarrow ? new TransformOrigin(Length.Percent(50f), Length.Percent(100f)) : StyleKeyword.Null;
         }
 
         public void Tick(float deltaTime) => speech.Tick(deltaTime);
