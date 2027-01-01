@@ -34,6 +34,8 @@ namespace GambitDefense.Match
 
         public void Speak(string line, TableData speaker) => player.Speak(line, speaker, sounds.voiceVolume);
 
+        public void HoldSpeech(bool isHeld) => player.HoldSpeech(isHeld);
+
         private void Update()
         {
             untilTick -= Time.deltaTime;

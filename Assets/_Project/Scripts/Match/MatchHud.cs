@@ -12,17 +12,18 @@ namespace GambitDefense.Match
     {
         private const float MessageLength = 4f;
         private const string Hidden = "hidden";
+        private const string Quiet = "quiet";
 
         private VisualElement root;
         private Label clockText;
         private Label keys;
         private Label message;
         private VisualElement messageBox;
-        private VisualElement overlay;
+        private VisualElement game;
+        private VisualElement end;
         private VisualElement endCrowns;
-        private Label overlayTitle;
-        private Label overlayText;
-        private Button overlayButton;
+        private Label endTitle;
+        private Label endText;
         private TypedText lastWords;
         private TypedText speech;
         private VisualElement speechBox;
@@ -32,8 +33,11 @@ namespace GambitDefense.Match
         private ScreenFade fade;
         private float messageAge = MessageLength;
 
-        public event Action OverlayClicked;
+        /// <summary>At the end of a match.</summary>
+        public event Action AgainClicked;
         public event Action LeaveClicked;
+
+        public PauseMenu Pause { get; private set; }
 
         private void OnEnable()
         {
@@ -42,11 +46,11 @@ namespace GambitDefense.Match
             keys = root.Q<Label>("keys");
             message = root.Q<Label>("message");
             messageBox = root.Q("messageBox");
-            overlay = root.Q("overlay");
+            game = root.Q("game");
+            end = root.Q("end");
             endCrowns = root.Q("endCrowns");
-            overlayTitle = root.Q<Label>("overlayTitle");
-            overlayText = root.Q<Label>("overlayText");
-            overlayButton = root.Q<Button>("overlayButton");
+            endTitle = root.Q<Label>("endTitle");
+            endText = root.Q<Label>("endText");
             Label words = root.Q<Label>("lastWords");
             lastWords = new TypedText(words, words);
             mirror = root.Q("mirror");
@@ -55,8 +59,9 @@ namespace GambitDefense.Match
             floating = root.Q("floating");
             danger = root.Q("danger");
             fade = new ScreenFade(root.Q("fade"));
-            _ = new VolumeStrokes(root.Q("volume"));
-            overlayButton.clicked += () => OverlayClicked?.Invoke();
+            Pause = new PauseMenu(root, "Stand up");
+            Pause.Left += () => LeaveClicked?.Invoke();
+            root.Q<Button>("againButton").clicked += () => AgainClicked?.Invoke();
             root.Q<Button>("leaveButton").clicked += () => LeaveClicked?.Invoke();
         }
 
@@ -107,13 +112,14 @@ namespace GambitDefense.Match
         {
             clockText.PlaceAt(root, view, clock);
             clockText.text = match.Phase == MatchPhase.Build ? GetNextStep(match, hand, isFirstMatch) : match.CanMakeOwnMove ? "Your move" : "Wait";
-            clockText.EnableInClassList("quiet", match.IsOver);
+            clockText.EnableInClassList(Quiet, match.IsOver);
             clockText.EnableInClassList("waiting", match.Phase == MatchPhase.Wave && !match.CanMakeOwnMove);
-            keys.EnableInClassList("quiet", match.WaveIndex > 0 || match.Phase != MatchPhase.Build);
-            speech.Tick(Time.unscaledDeltaTime);
+            keys.EnableInClassList(Quiet, match.WaveIndex > 0 || match.Phase != MatchPhase.Build);
+            float passed = game.ClassListContains(Quiet) ? 0f : Time.unscaledDeltaTime;
+            speech.Tick(passed);
+            messageAge += passed;
             lastWords.Tick(Time.unscaledDeltaTime);
-            messageAge += Time.unscaledDeltaTime;
-            messageBox.EnableInClassList("quiet", messageAge >= MessageLength);
+            messageBox.EnableInClassList(Quiet, messageAge >= MessageLength);
         }
 
         /// <summary>Lets the opponent say a line.</summary>
@@ -125,7 +131,7 @@ namespace GambitDefense.Match
         /// <summary>The opponent in a mirror, for as long as the player cannot see them across the table.</summary>
         public void ShowMirror(bool isVisible)
         {
-            mirror.EnableInClassList("quiet", !isVisible);
+            mirror.EnableInClassList(Quiet, !isVisible);
             speechBox.EnableInClassList("below-mirror", isVisible);
         }
 
@@ -135,18 +141,20 @@ namespace GambitDefense.Match
             messageAge = 0f;
         }
 
-        public void ShowPause()
+        /// <summary>The words of the match make way for the pause, and go on afterwards.</summary>
+        public void ShowPause(bool isPaused)
         {
-            ShowOverlay("Paused", string.Empty, "Continue");
-            overlay.RemoveFromClassList("end");
+            Pause.Show(isPaused);
+            game.EnableInClassList(Quiet, isPaused);
         }
 
         /// <summary>The opponent's face in the dark, and what they had to say about the match.</summary>
         /// <param name="strikesLeft">How many of the crowns are still whole.</param>
-        public void ShowEnd(string title, string text, string button, string line, int strikesLeft, int strikes)
+        public void ShowEnd(string title, string text, string line, int strikesLeft, int strikes)
         {
-            ShowOverlay(title, text, button);
-            overlay.AddToClassList("end");
+            endTitle.text = title;
+            endText.text = text;
+            end.RemoveFromClassList(Hidden);
             lastWords.Show(line);
             endCrowns.Clear();
 
@@ -159,17 +167,13 @@ namespace GambitDefense.Match
             }
         }
 
-        public void HideOverlay() => overlay.AddToClassList(Hidden);
+        public void HideEnd() => end.AddToClassList(Hidden);
+        public bool IsFading => fade.IsMoving;
         public void FadeIn() => fade.In();
         public void FadeOut(Action finished) => fade.Out(finished);
 
         /// <summary>True for a point of the screen on the mirror with the opponent.</summary>
-        public bool IsMirrorAt(Vector2 screenPoint) => !mirror.ClassListContains("quiet") && mirror.worldBound.Contains(ToPanel(screenPoint));
-
-        public bool IsPointerOver(Vector2 screenPoint)
-        {
-            return root.panel.Pick(ToPanel(screenPoint)) != null;
-        }
+        public bool IsMirrorAt(Vector2 screenPoint) => !mirror.ClassListContains(Quiet) && mirror.worldBound.Contains(ToPanel(screenPoint));
 
         private Vector2 ToPanel(Vector2 screenPoint)
         {
@@ -187,14 +191,6 @@ namespace GambitDefense.Match
             }
 
             return hand.ShopPiece == null ? "Take a piece from the box" : "Put it on a square with a dot";
-        }
-
-        private void ShowOverlay(string title, string text, string button)
-        {
-            overlayTitle.text = title;
-            overlayText.text = text;
-            overlayButton.text = button;
-            overlay.RemoveFromClassList(Hidden);
         }
 
         private void OnPhaseChanged(MatchSimulation match, MatchPhase phase)

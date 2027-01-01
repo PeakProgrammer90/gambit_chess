@@ -1,54 +1,26 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Common.uss" />
+    <ui:Style src="Pages.uss" />
     <ui:Style src="Menu.uss" />
+    <ui:Template name="Settings" src="Settings.uxml" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement name="title" class="cover title" picking-mode="Ignore">
-            <ui:VisualElement class="shade wide-shade" picking-mode="Ignore" />
-            <ui:VisualElement class="shade title-shade" picking-mode="Ignore" />
             <ui:Label text="Your Move," class="carved title-line" picking-mode="Ignore" />
             <ui:Label text="Stranger" class="carved title-line second" picking-mode="Ignore" />
-            <ui:VisualElement class="rule title-rule" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="keys" text="Any key: skip" class="keys fading quiet" picking-mode="Ignore" />
-        <ui:VisualElement name="settings" class="cover settings away">
-            <ui:VisualElement class="row setting" picking-mode="Ignore">
-                <ui:Label text="Volume" class="carved setting-name" picking-mode="Ignore" />
-                <ui:VisualElement name="volume" class="strokes" />
-            </ui:VisualElement>
-            <ui:VisualElement class="row setting" picking-mode="Ignore">
-                <ui:Label text="Fullscreen" class="carved setting-name" picking-mode="Ignore" />
-                <ui:Button name="fullscreenOn" text="on" class="choice" focusable="false" />
-                <ui:Button name="fullscreenOff" text="off" class="choice" focusable="false" />
-            </ui:VisualElement>
-            <ui:VisualElement class="row setting" picking-mode="Ignore">
-                <ui:Label text="Frame rate" class="carved setting-name" picking-mode="Ignore" />
-                <ui:Button name="frames30" text="30" class="choice close" focusable="false" />
-                <ui:Button name="frames60" text="60" class="choice close" focusable="false" />
-                <ui:Button name="framesScreen" text="screen" class="choice close" focusable="false" />
-                <ui:Button name="framesUnlimited" text="unlimited" class="choice close" focusable="false" />
-            </ui:VisualElement>
-            <ui:VisualElement class="row setting tall" picking-mode="Ignore">
-                <ui:Label text="Sharpness" class="carved setting-name" picking-mode="Ignore" />
-                <ui:VisualElement picking-mode="Ignore">
-                    <ui:VisualElement class="row" picking-mode="Ignore">
-                        <ui:VisualElement name="sharpness" class="strokes" />
-                        <ui:Label name="sharpnessShare" class="spoken sharpness-share" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                    <ui:Label name="sharpnessNote" class="spoken note sharpness-note" picking-mode="Ignore" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement class="row setting" picking-mode="Ignore">
-                <ui:Button name="startOver" text="Start over" class="ink-button start-over" focusable="false" />
-                <ui:Label name="startOverNote" class="spoken note" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="rule" picking-mode="Ignore" />
-            <ui:Button name="close" text="Back" class="ink-button first back" focusable="false" />
+        <ui:VisualElement name="dark" class="dark" picking-mode="Ignore">
+            <ui:VisualElement class="dark-edge" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="notice" class="cover settings away" picking-mode="Ignore">
-            <ui:Label name="noticeTitle" class="carved notice-title" picking-mode="Ignore" />
-            <ui:Label name="noticeText" class="spoken notice-text" picking-mode="Ignore" />
-            <ui:Button name="noticeClose" text="Continue" class="ink-button first" focusable="false" />
+        <ui:VisualElement name="notice" class="page away" picking-mode="Ignore">
+            <ui:VisualElement class="sheet" picking-mode="Ignore">
+                <ui:Label name="noticeTitle" class="carved page-title" picking-mode="Ignore" />
+                <ui:VisualElement class="rule" picking-mode="Ignore" />
+                <ui:Label name="noticeText" class="spoken notice-text" picking-mode="Ignore" />
+                <ui:Button name="noticeClose" text="Continue" class="ink-button first" focusable="false" />
+            </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Instance template="Settings" class="cover" picking-mode="Ignore" />
         <ui:VisualElement name="fade" class="cover fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

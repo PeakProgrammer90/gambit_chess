@@ -86,13 +86,13 @@ def rule(x, y, width=620):
     return BONE if abs(y - middle) < wide * min(1, x / 9, (width - x) / 30) else None
 
 
-def shade(x, y, solid=420, end=1010):
-    """Darkness that closes in from the left with cuts instead of a gradient."""
-    dark = 1 - step(solid, end, x + (noise(x / 60, y / 60, 30) - .5) * 70)
+def shade(x, y, solid=20, end=280):
+    """The right edge of the darkness behind the menus. It ends in cuts instead of a gradient."""
+    dark = 1 - step(solid, end, x + (noise(x / 60, y / 60, 30) - .5) * 50)
     if dark > .93:
-        return (*SHADE, .996)
+        return SHADE
     wobble = (noise(x / 90, y / 38, 31) - .5) * 13 + (noise(x / 20, y / 9, 32) - .5) * 3
-    return (*SHADE, .996) if abs(((y + wobble) / 9) % 1 - .5) * 2 < dark * 1.25 - .1 else None
+    return SHADE if abs(((y + wobble) / 9) % 1 - .5) * 2 < dark * 1.25 - .1 else None
 
 
 def smoke(x, y, width=420, height=220):
@@ -205,7 +205,7 @@ def chalk(kind, width=132, height=200):
     return pixel
 
 
-PICTURES = {"slab": ((240, 96), slab), "tally": ((26, 54), tally), "rule": ((620, 12), rule), "shade": ((1060, 1080), shade, 2), "smoke": ((420, 220), smoke, 1),
+PICTURES = {"slab": ((240, 96), slab), "tally": ((26, 54), tally), "rule": ((620, 12), rule), "shade": ((300, 1080), shade, 2), "smoke": ((420, 220), smoke, 1),
             "danger": ((960, 540), danger, 2), "mirror": ((300, 402), mirror), "iron": ((120, 100), iron),
             "iron_broken": ((120, 100), lambda x, y: iron(x, y, True)), **{f"chalk_{kind}": ((132, 200), chalk(kind), 2) for kind in (*TURNED, "knight")}}
 

@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Common.uss" />
+    <ui:Style src="Pages.uss" />
+    <ui:VisualElement name="settings" class="page away" picking-mode="Ignore">
+        <ui:VisualElement class="sheet" picking-mode="Ignore">
+            <ui:Label text="Settings" class="carved page-title" picking-mode="Ignore" />
+            <ui:VisualElement class="rule" picking-mode="Ignore" />
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Label text="Volume" class="carved setting-name" picking-mode="Ignore" />
+                <ui:VisualElement name="volume" class="strokes" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Label text="Fullscreen" class="carved setting-name" picking-mode="Ignore" />
+                <ui:Button name="fullscreenOn" text="on" class="choice" focusable="false" />
+                <ui:Button name="fullscreenOff" text="off" class="choice" focusable="false" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row setting" picking-mode="Ignore">
+                <ui:Label text="Frame rate" class="carved setting-name" picking-mode="Ignore" />
+                <ui:Button name="frames30" text="30" class="choice" focusable="false" />
+                <ui:Button name="frames60" text="60" class="choice" focusable="false" />
+                <ui:Button name="framesScreen" text="screen" class="choice" focusable="false" />
+                <ui:Button name="framesUnlimited" text="unlimited" class="choice" focusable="false" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row setting tall" picking-mode="Ignore">
+                <ui:Label text="Sharpness" class="carved setting-name" picking-mode="Ignore" />
+                <ui:VisualElement picking-mode="Ignore">
+                    <ui:VisualElement class="row" picking-mode="Ignore">
+                        <ui:VisualElement name="sharpness" class="strokes" />
+                        <ui:Label name="sharpnessShare" class="spoken sharpness-share" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="sharpnessNote" class="spoken note small" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="startOverRow" class="row setting" picking-mode="Ignore">
+                <ui:Button name="startOver" text="Start over" class="ink-button start-over" focusable="false" />
+                <ui:Label name="startOverNote" class="spoken note" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="settingsClose" text="Back" class="ink-button first back" focusable="false" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

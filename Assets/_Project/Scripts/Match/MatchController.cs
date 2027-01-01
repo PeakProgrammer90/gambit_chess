@@ -42,7 +42,8 @@ namespace GambitDefense.Match
             opponent.Said += line => sounds.Speak(line, table);
             tableHud.Setup(table);
             hud.Setup(table, opponent.Portrait, faceStage.Picture);
-            hud.OverlayClicked += OnOverlayClicked;
+            hud.AgainClicked += PlayAgain;
+            hud.Pause.Continued += () => SetPaused(false);
             hud.LeaveClicked += () => hud.FadeOut(SceneFlow.ReturnToHub);
             NewMatch();
             boardCamera.Arrive();
@@ -56,7 +57,7 @@ namespace GambitDefense.Match
             input.Selected += OnSelected;
             input.SellPressed += OnSellPressed;
             input.WavePressed += StartWave;
-            input.PausePressed += TogglePause;
+            input.PausePressed += OnPausePressed;
             input.Leaned += OnLeaned;
         }
 
@@ -65,7 +66,7 @@ namespace GambitDefense.Match
             input.Selected -= OnSelected;
             input.SellPressed -= OnSellPressed;
             input.WavePressed -= StartWave;
-            input.PausePressed -= TogglePause;
+            input.PausePressed -= OnPausePressed;
             input.Leaned -= OnLeaned;
         }
 
@@ -112,6 +113,7 @@ namespace GambitDefense.Match
             sounds.Bind(Match, Hand);
             // The views come last: they forget a removed piece whose position the others still want to know.
             units.Bind(Match);
+            hud.HideEnd();
             SetPaused(false);
         }
 
@@ -123,39 +125,34 @@ namespace GambitDefense.Match
             }
         }
 
-        private void TogglePause()
+        private void OnPausePressed()
         {
-            if (!Match.IsOver)
+            if (hud.IsFading || Match.IsOver)
             {
-                SetPaused(!paused);
+                return;
+            }
+
+            if (paused)
+            {
+                hud.Pause.GoBack();
+            }
+            else
+            {
+                SetPaused(true);
             }
         }
 
         private void SetPaused(bool value)
         {
             paused = value;
-
-            if (paused)
-            {
-                hud.ShowPause();
-            }
-            else
-            {
-                hud.HideOverlay();
-            }
+            sounds.HoldSpeech(paused);
+            hud.ShowPause(paused);
         }
 
-        private void OnOverlayClicked()
+        private void PlayAgain()
         {
-            if (Match.IsOver)
-            {
-                NewMatch();
-                BendOver();
-            }
-            else
-            {
-                SetPaused(false);
-            }
+            NewMatch();
+            BendOver();
         }
 
         private void OnSelected()
@@ -191,7 +188,7 @@ namespace GambitDefense.Match
         }
 
         /// <summary>False while the pause or the end of the match lies over the table.</summary>
-        private bool CanPoint => !paused && !Match.IsOver && !hud.IsPointerOver(input.Pointer);
+        private bool CanPoint => !paused && !Match.IsOver;
 
         private Ray PointerRay => boardCamera.View.ScreenPointToRay(input.Pointer);
 
@@ -244,7 +241,6 @@ namespace GambitDefense.Match
             hud.ShowEnd(
                 isWon ? "You won" : "Checkmate",
                 isWon ? table.victoryText : $"Your king fell in wave {Match.WaveIndex + 1}.",
-                "Play again",
                 opponent.LastLine,
                 Match.KingStrikes,
                 table.kingStrikes);

@@ -24,20 +24,9 @@
 
 .fade { background-color: var(--black); }
 
-/* Darkness that closes in from the left. */
-.shade { position: absolute; left: 0; top: 0; bottom: 0; width: 1060px; background-image: url("Pictures/shade.png"); -unity-background-scale-mode: stretch-to-fill; }
-
 /* Words that can be clicked. The one under the mouse gets a red line. */
 .ink-button { align-self: flex-start; margin: 0; padding: 0 12px 10px 0; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 64px; color: var(--faded); -unity-text-align: upper-left; background-image: url("Pictures/rule.png"); background-size: 100% 12px; background-position: left bottom; background-repeat: no-repeat; -unity-background-image-tint-color: rgba(172, 60, 48, 0); transition-property: color, translate; transition-duration: 0.1s; }
 .ink-button.first { font-size: 84px; color: var(--bright); -unity-background-image-tint-color: var(--red); }
 .ink-button:hover { background-color: rgba(0, 0, 0, 0); color: var(--bright); translate: 8px 0; -unity-background-image-tint-color: var(--red); }
 .ink-button:active { background-color: rgba(0, 0, 0, 0); translate: 8px 3px; }
 .ink-button:disabled { opacity: 1; color: var(--off); translate: 0 0; -unity-background-image-tint-color: rgba(172, 60, 48, 0); }
-
-.setting { height: 110px; }
-.setting-name { font-size: 62px; width: 290px; }
-.strokes { width: 340px; height: 76px; }
-.stroke { position: absolute; top: 6px; width: 26px; height: 64px; translate: -50% 0; background-image: url("Pictures/tally.png"); -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: var(--bright); rotate: -3deg; }
-.stroke.odd { rotate: 5deg; }
-.stroke.off { -unity-background-image-tint-color: var(--off); }
-.stroke.handle { top: -3px; width: 32px; height: 82px; rotate: -12deg; -unity-background-image-tint-color: var(--red); }

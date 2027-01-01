@@ -22,21 +22,13 @@
 .floating-text { position: absolute; -unity-font-definition: url("Fonts/PirataOne-Regular.ttf"); -unity-font: url("Fonts/PirataOne-Regular.ttf"); font-size: 46px; color: var(--gold); -unity-text-outline-width: 3px; -unity-text-outline-color: var(--ink); transition-property: translate, opacity; transition-duration: 0.8s; }
 .floating-text.rising { translate: 0 -70px; opacity: 0; }
 
-/* The pause keeps the board in sight, the end of a match is black. */
-.page { position: absolute; left: 100px; top: 0; bottom: 0; width: 860px; justify-content: center; }
-.overlay-title { font-size: 170px; color: var(--bright); margin: 0 0 20px -4px; }
-.overlay-text { font-size: 50px; width: 700px; margin: 0 0 26px 0; }
-.face, .last-words, .end-crowns, .overlay-text { display: none; }
-
-/* The black around the face, which ends before the left edge of very wide screens. */
+/* The end of a match. The black around the face ends before the left edge of very wide screens. */
 .end { background-color: rgb(5, 4, 3); }
-.end .face, .end .last-words, .end .overlay-text { display: flex; }
-.end .end-crowns { display: flex; flex-direction: row; position: absolute; top: 96px; left: 8px; }
-.end .shade, .end .volume-row { display: none; }
-.end .page { justify-content: flex-start; padding-top: 195px; padding-bottom: 34px; }
-.end .overlay-title { font-size: 270px; white-space: nowrap; margin-bottom: -18px; }
-.end .overlay-text { font-size: 46px; margin-bottom: 20px; }
-.end .rule { margin-bottom: 20px; }
+.end-page { position: absolute; left: 100px; top: 0; bottom: 0; width: 860px; padding-top: 195px; padding-bottom: 34px; }
+.end-title { font-size: 270px; white-space: nowrap; color: var(--bright); margin: 0 0 -18px -4px; }
+.end-text { font-size: 46px; width: 700px; margin: 0 0 20px 0; }
+.end-rule { margin-bottom: 20px; }
+.end-crowns { flex-direction: row; position: absolute; top: 96px; left: 8px; }
 /* Larger than the screen, so that its edges are never seen. FaceStage puts the face on the right. */
 .face { position: absolute; right: 0; top: 50%; width: 2560px; height: 1600px; translate: 0 -50%; }
 .last-words { width: 690px; margin: auto 0 0 4px; flex-shrink: 0; font-size: 42px; }

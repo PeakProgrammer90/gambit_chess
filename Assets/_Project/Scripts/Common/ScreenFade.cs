@@ -35,6 +35,9 @@ namespace GambitDefense.Common
         /// <summary>True until the first part of the scene can be seen.</summary>
         public bool IsDark => shown >= 1f;
 
+        /// <summary>True from the start of a fade until it has done its work.</summary>
+        public bool IsMoving => finished != null || !Mathf.Approximately(shown, target);
+
         /// <summary>Waits until the scene runs smoothly, then uncovers it.</summary>
         public void In(float seconds = UsualLength)
         {

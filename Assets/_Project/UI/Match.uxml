@@ -1,39 +1,38 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Common.uss" />
     <ui:Style src="Match.uss" />
+    <ui:Template name="Pause" src="Pause.uxml" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:VisualElement name="floating" class="cover" picking-mode="Ignore" />
-        <ui:VisualElement name="danger" class="cover danger clear" picking-mode="Ignore" />
-        <ui:VisualElement name="mirror" class="mirror fading quiet" picking-mode="Ignore">
-            <ui:VisualElement class="mirror-glass" picking-mode="Ignore">
-                <ui:Image name="portrait" class="portrait" scale-mode="ScaleAndCrop" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="cover mirror-frame" picking-mode="Ignore" />
-            <ui:VisualElement class="name-plate" picking-mode="Ignore">
-                <ui:Label name="opponent" class="carved opponent" picking-mode="Ignore" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="speech" class="speech fading quiet" picking-mode="Ignore">
-            <ui:Label name="speechText" class="spoken speech-text" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:Label name="clockText" class="spoken clock-text fading" picking-mode="Ignore" />
-        <ui:Label name="keys" text="Mouse wheel: look up    Esc: pause" class="keys fading" picking-mode="Ignore" />
-        <ui:VisualElement name="messageBox" class="message-area fading quiet" picking-mode="Ignore">
-            <ui:Label name="message" class="message" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement name="overlay" class="cover overlay hidden">
-            <ui:Image name="face" class="face" picking-mode="Ignore" />
-            <ui:VisualElement class="shade" picking-mode="Ignore" />
-            <ui:VisualElement class="page" picking-mode="Ignore">
-                <ui:VisualElement name="endCrowns" class="end-crowns" picking-mode="Ignore" />
-                <ui:Label name="overlayTitle" class="carved overlay-title" picking-mode="Ignore" />
-                <ui:Label name="overlayText" class="spoken overlay-text" picking-mode="Ignore" />
-                <ui:VisualElement class="rule" picking-mode="Ignore" />
-                <ui:VisualElement class="row setting volume-row" picking-mode="Ignore">
-                    <ui:Label text="Volume" class="carved setting-name" picking-mode="Ignore" />
-                    <ui:VisualElement name="volume" class="strokes" />
+        <ui:VisualElement name="game" class="cover fading" picking-mode="Ignore">
+            <ui:VisualElement name="floating" class="cover" picking-mode="Ignore" />
+            <ui:VisualElement name="danger" class="cover danger clear" picking-mode="Ignore" />
+            <ui:VisualElement name="mirror" class="mirror fading quiet" picking-mode="Ignore">
+                <ui:VisualElement class="mirror-glass" picking-mode="Ignore">
+                    <ui:Image name="portrait" class="portrait" scale-mode="ScaleAndCrop" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:Button name="overlayButton" class="ink-button first" focusable="false" />
+                <ui:VisualElement class="cover mirror-frame" picking-mode="Ignore" />
+                <ui:VisualElement class="name-plate" picking-mode="Ignore">
+                    <ui:Label name="opponent" class="carved opponent" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="speech" class="speech fading quiet" picking-mode="Ignore">
+                <ui:Label name="speechText" class="spoken speech-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="clockText" class="spoken clock-text fading" picking-mode="Ignore" />
+            <ui:Label name="keys" text="Mouse wheel: look up    Esc: pause" class="keys fading" picking-mode="Ignore" />
+            <ui:VisualElement name="messageBox" class="message-area fading quiet" picking-mode="Ignore">
+                <ui:Label name="message" class="message" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Instance template="Pause" class="cover" picking-mode="Ignore" />
+        <ui:VisualElement name="end" class="cover end hidden">
+            <ui:Image name="face" class="face" picking-mode="Ignore" />
+            <ui:VisualElement class="end-page" picking-mode="Ignore">
+                <ui:VisualElement name="endCrowns" class="end-crowns" picking-mode="Ignore" />
+                <ui:Label name="endTitle" class="carved end-title" picking-mode="Ignore" />
+                <ui:Label name="endText" class="spoken end-text" picking-mode="Ignore" />
+                <ui:VisualElement class="rule end-rule" picking-mode="Ignore" />
+                <ui:Button name="againButton" text="Play again" class="ink-button first" focusable="false" />
                 <ui:Button name="leaveButton" text="Stand up" class="ink-button" focusable="false" />
                 <ui:Label name="lastWords" class="spoken last-words" picking-mode="Ignore" />
             </ui:VisualElement>

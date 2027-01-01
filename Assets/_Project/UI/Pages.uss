@@ -1,0 +1,33 @@
+/* The pause, the settings and the notice on the first start. They all start at the same place on the same darkness,
+   which is as wide as the open page and ends in cuts. */
+/* Waits to the left of the screen. MenuPages moves it in, as far as the page is wide. */
+.dark { position: absolute; right: 100%; top: 0; bottom: 0; width: 100%; background-color: var(--black); translate: -320px 0; transition-property: translate; transition-duration: 0.25s; transition-timing-function: ease-out; }
+.dark-edge { position: absolute; left: 100%; top: 0; bottom: 0; width: 300px; margin-left: -1px; background-image: url("Pictures/shade.png"); -unity-background-scale-mode: stretch-to-fill; }
+
+/* As wide as its widest line. The words come once the darkness is there. */
+.page { position: absolute; left: 0; top: 0; bottom: 0; max-width: 100%; padding: 0 70px 0 96px; justify-content: center; transition-property: opacity; transition-duration: 0.15s; transition-delay: 0.22s; }
+.page.away { opacity: 0; transition-duration: 0.1s; transition-delay: 0s; }
+/* As high for a short page as for a long one, so that the headings do not jump. */
+.sheet { height: 860px; }
+.page-title { font-size: 130px; color: var(--bright); margin: 0 0 6px -4px; }
+.page .rule { width: auto; margin-bottom: 24px; }
+
+.setting { height: 88px; }
+.setting.tall { height: 112px; }
+.setting-name { font-size: 62px; width: 290px; }
+.choice { margin: 0 24px 0 0; padding: 0 4px 6px 4px; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; -unity-font-definition: url("Fonts/IMFellDWPica-Italic.ttf"); -unity-font: url("Fonts/IMFellDWPica-Italic.ttf"); font-size: 46px; color: var(--faded); }
+.choice:hover { background-color: rgba(0, 0, 0, 0); color: var(--bone); }
+.choice.chosen { color: var(--bright); background-image: url("Pictures/rule.png"); background-size: 100% 12px; background-position: left bottom; background-repeat: no-repeat; -unity-background-image-tint-color: var(--red); }
+.sharpness-share { font-size: 46px; min-width: 110px; padding-left: 4px; color: var(--bright); }
+.note { font-size: 32px; width: 340px; color: var(--faded); }
+.note.small { font-size: 32px; width: 460px; padding-left: 4px; }
+.start-over { font-size: 62px; width: 290px; align-self: center; background-size: 210px 12px; color: var(--bone); }
+.page .back { margin-top: 20px; }
+
+.notice-text { font-size: 40px; width: 720px; min-height: 120px; margin-bottom: 24px; }
+
+.strokes { width: 340px; height: 76px; margin-right: 20px; }
+.stroke { position: absolute; top: 6px; width: 26px; height: 64px; translate: -50% 0; background-image: url("Pictures/tally.png"); -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: var(--bright); rotate: -3deg; }
+.stroke.odd { rotate: 5deg; }
+.stroke.off { -unity-background-image-tint-color: var(--off); }
+.stroke.handle { top: -3px; width: 32px; height: 82px; rotate: -12deg; -unity-background-image-tint-color: var(--red); }

@@ -44,7 +44,6 @@ namespace GambitDefense.Menu
             input.WentBack += OnBack;
             input.Pressed += Skip;
             walker.Stepped += OnStepped;
-            hud.StartedOver += PlayerProgress.Reset;
         }
 
         private void OnDisable()
@@ -54,7 +53,6 @@ namespace GambitDefense.Menu
             input.WentBack -= OnBack;
             input.Pressed -= Skip;
             walker.Stepped -= OnStepped;
-            hud.StartedOver -= PlayerProgress.Reset;
         }
 
         private void Start()

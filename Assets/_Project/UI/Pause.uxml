@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Common.uss" />
+    <ui:Style src="Pages.uss" />
+    <ui:Template name="Settings" src="Settings.uxml" />
+    <ui:VisualElement name="dark" class="dark" picking-mode="Ignore">
+        <ui:VisualElement class="dark-edge" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="pause" class="page away" picking-mode="Ignore">
+        <ui:VisualElement class="sheet" picking-mode="Ignore">
+            <ui:Label text="Paused" class="carved page-title" picking-mode="Ignore" />
+            <ui:VisualElement class="rule" picking-mode="Ignore" />
+            <ui:Button name="pauseContinue" text="Continue" class="ink-button first" focusable="false" />
+            <ui:Button name="pauseSettings" text="Settings" class="ink-button" focusable="false" />
+            <ui:Button name="pauseLeave" class="ink-button" focusable="false" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Instance template="Settings" class="cover" picking-mode="Ignore" />
+</ui:UXML>

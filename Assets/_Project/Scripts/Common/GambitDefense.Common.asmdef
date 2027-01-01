@@ -1,6 +1,6 @@
 {
     "name": "GambitDefense.Common",
     "rootNamespace": "GambitDefense.Common",
-    "references": ["GambitDefense.Core"],
+    "references": ["GambitDefense.Core", "GambitDefense.Rendering"],
     "autoReferenced": true
 }
