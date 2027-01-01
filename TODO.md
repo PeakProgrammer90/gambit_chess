@@ -116,4 +116,5 @@ These replace the colour, piece and player points above.
 - [x] Larger and clearer writing on the slates and the paper tag. Sizes in `UI/TableTexts.uss`
 - [x] Rest the mouse on the slates, crowns, clock, mirror, marked squares or taken pieces, and the tag explains them (`HintTexts`). In the first match the words next to the clock lead through the first steps
 - [x] Checked from 4:3 to 32:9: the match fills every screen
-- [ ] On very wide screens (32:9) the cabin's side walls end inside the picture, and one mountain on the title screen has a straight edge
+- [x] On screens wider than 16:9 the rooms of the cabin go on towards the camera (`RoomFront`), and the ridges and stars on the title screen go on to both sides (`far_sides` in `BlenderModels/mountain.py`). At 16:9 nothing changed
+- [x] Spoken lines in the cabin are as large on narrow screens as on 16:9, measured by the height of the screen
