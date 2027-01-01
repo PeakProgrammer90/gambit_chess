@@ -19,8 +19,6 @@ MonoBehaviour:
   scale: 2.1
   turn: 0
   leapHeight: 0
-  accent: {r: 0.72156864, g: 0.4862745, b: 0.9411765, a: 1}
-  accentFrom: 0.5
   description: Throws bombs over other pieces, up to 5 squares diagonally.
   cost: 30
   attackMode: 2

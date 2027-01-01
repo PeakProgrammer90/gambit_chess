@@ -47,6 +47,7 @@ Material:
     - _CutAngle: 90
     - _CutSize: 9
     - _Cuts: 1
+    - _Fine: 0
     - _Glow: 0
     - _Halo: 0
     - _Ink: 5

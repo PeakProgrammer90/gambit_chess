@@ -19,8 +19,6 @@ MonoBehaviour:
   scale: 2.9
   turn: 0
   leapHeight: 0
-  accent: {r: 0.531451, g: 0.43262747, b: 0.13396078, a: 1}
-  accentFrom: 0.5
   maxHealth: 3000
   armor: 0
   reward: 0

@@ -6,10 +6,9 @@ Shader "Gambit Defense/Woodcut"
     {
         [MainTexture] _BaseMap ("Picture", 2D) = "white" {}
         [MainColor] _BaseColor ("Color", Color) = (1, 1, 1, 1)
-        _Accent ("Paint On The Upper Part (Alpha: Amount)", Color) = (1, 1, 1, 0)
-        _AccentFrom ("Height In The Model Where The Paint Starts", Float) = 0
         [Toggle] _Solid ("Light Outline Instead Of Black", Float) = 0
         [Toggle] _Halo ("Light Line Around It", Float) = 0
+        [Toggle] _Fine ("Thin Lines For Small Things", Float) = 0
         [Toggle] _Parts ("Texture Coordinates Number The Parts", Float) = 0
         _Glow ("Glow", Range(0, 1)) = 0
         _Cuts ("Cuts In The Shadows", Range(0, 1)) = 1
@@ -27,10 +26,9 @@ Shader "Gambit Defense/Woodcut"
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;
-            half4 _Accent;
-            float _AccentFrom;
             float _Solid;
             float _Halo;
+            float _Fine;
             float _Parts;
             half _Glow;
             half _Cuts;
@@ -72,7 +70,6 @@ Shader "Gambit Defense/Woodcut"
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
                 float2 uv : TEXCOORD2;
-                float height : TEXCOORD3;
             };
 
             Varyings Vert(Attributes input)
@@ -82,7 +79,6 @@ Shader "Gambit Defense/Woodcut"
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
-                output.height = input.positionOS.y;
                 return output;
             }
 
@@ -133,20 +129,26 @@ Shader "Gambit Defense/Woodcut"
                 random = _Parts > 0.5 ? frac(random + input.uv.x) : random;
 
                 half3 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
-                color = lerp(color, _Accent.rgb, input.height > _AccentFrom ? _Accent.a : 0.0);
 
                 half3 light = Lighting(input.positionWS, normalWS, input.positionCS);
                 half brightness = max(dot(light, half3(0.3, 0.59, 0.11)), 0.0001);
-                half3 hue = lerp(light / brightness, 1.0, _Glow);
+                // Lamps warm the paper, but do not paint it.
+                half3 hue = lerp(light / brightness, 1.0, max(_Glow, 0.5));
                 half tone = Printed(saturate(lerp(sqrt(brightness), 1.0, _Glow)));
-                half3 lit = Tinted(color * hue) * (tone * tone);
+                // Paper stays fairly even. The shape of things is drawn with ink, which also hides plain models.
+                half paper = lerp(0.5, 1.0, tone);
+                half3 lit = Washed(Tinted(color * hue)) * (paper * paper * lerp(tone, 1.0, 0.45));
 
-                half dark = saturate((1.0 - tone) * 1.2 - 0.12) * CUT_WIDTH * _Cuts;
-                float cuts = dark < 0.05 ? 0.0 : Cuts(CutPlace(input.positionWS - origin, normalWS, random), dark, _CutSize);
-                lit *= 1.0 - cuts * CUT_STRENGTH;
+                half dark = saturate((1.0 - tone) * 1.5 - 0.18) * CUT_WIDTH * _Cuts;
+                float3 place = input.positionWS - origin;
+                float cuts = dark < 0.05 ? 0.0 : Cuts(CutPlace(place, normalWS, random), dark, _CutSize);
+                // The deepest shadows are hatched a second time, across the first cuts.
+                half deep = saturate(dark - 0.72) * 0.8;
+                float2 across = CutPlace(place, normalWS, random).yx * float2(1.0, -1.0);
+                cuts = max(cuts, deep < 0.05 ? 0.0 : Cuts(across + place.y * 0.35, deep, _CutSize * 1.3));
+                lit = lerp(lit, BLACK, cuts * CUT_STRENGTH);
 
-                // Alpha tells the outline pass where one object ends and the next begins.
-                half id = _Solid > 0.5 ? 1.0 : _Halo > 0.5 ? 0.80 : 0.05 + random * 0.40;
+                half id = _Solid > 0.5 ? 1.0 : _Halo > 0.5 ? 0.80 : _Fine > 0.5 ? 0.60 + random * 0.10 : 0.05 + random * 0.40;
                 return half4(lit, id);
             }
             ENDHLSL

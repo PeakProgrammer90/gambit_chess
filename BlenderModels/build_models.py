@@ -3,7 +3,7 @@
 /Applications/Blender.app/Contents/MacOS/Blender -b -P BlenderModels/build_models.py
 
 Writes textures and FBX files into Assets/_Project/Art and all models into BlenderModels/models.blend.
-people.py builds the player after the sprite in sprites.py, opponents.py the carved opponents,
+people.py builds the player, opponents.py the carved opponents,
 props.py the things on the tables and cabin.py the room. carving.py and shapes.py are the tools.
 Characters look along -Y.
 """

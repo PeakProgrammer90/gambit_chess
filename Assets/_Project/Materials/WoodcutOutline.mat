@@ -26,9 +26,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _NormalEdge: 0.55
-    - _PaperGrain: 0.05
+    - _PaperGrain: 0.09
+    - _Slip: 1.7
+    - _Vignette: 0.5
     - _Wear: 0.3
-    - _Width: 1.5
+    - _Width: 2.1
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -5,7 +5,7 @@ import struct
 import sys
 import zlib
 
-INK, RED, GOLD, PAPER = (19, 16, 14), (178, 33, 26), (219, 153, 46), (222, 204, 168)
+INK, RED, GOLD, PAPER = (19, 16, 14), (122, 36, 30), (160, 126, 70), (190, 180, 156)
 
 
 def png(path, width, height, pixel, fine=3):

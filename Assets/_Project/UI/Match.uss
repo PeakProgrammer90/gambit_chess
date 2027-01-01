@@ -54,8 +54,7 @@
 #waveList { flex-direction: row; flex-wrap: wrap; }
 .wave-row { width: 50%; }
 
-/* Every kind of piece has its colour: a strip under the picture and paint on the piece itself. */
-.piece-icon { background-color: rgb(92, 62, 44); border-width: 3px; border-bottom-width: 9px; border-color: var(--ink); border-bottom-color: var(--paper-dark); }
+.piece-icon { background-color: rgb(116, 107, 91); border-width: 3px; border-color: var(--ink); }
 
 .info { margin-top: 0; border-color: var(--blue); }
 .info.enemy { border-color: var(--red); }

@@ -1,12 +1,12 @@
 /* Printed paper: the same bone, black, red, gold and blue as the inks in WoodcutInk.hlsl. */
 :root {
-    --paper: rgb(222, 204, 168);
-    --paper-light: rgb(236, 222, 190);
-    --paper-dark: rgb(176, 158, 124);
+    --paper: rgb(190, 180, 156);
+    --paper-light: rgb(206, 197, 174);
+    --paper-dark: rgb(138, 129, 109);
     --ink: rgb(19, 16, 14);
-    --red: rgb(178, 33, 26);
-    --gold: rgb(219, 153, 46);
-    --blue: rgb(64, 115, 184);
+    --red: rgb(122, 36, 30);
+    --gold: rgb(160, 126, 70);
+    --blue: rgb(70, 94, 118);
 }
 
 .screen { flex-grow: 1; color: var(--ink); font-size: 26px; -unity-font-definition: url("Fonts/GambitWoodcut.ttf"); -unity-font: url("Fonts/GambitWoodcut.ttf"); }
@@ -23,7 +23,7 @@
 .fade.clear { opacity: 0; }
 
 .main-button { margin: 0 0 12px 0; padding: 14px 16px; font-size: 32px; background-color: var(--red); color: var(--paper-light); border-width: 4px; border-color: var(--ink); border-radius: 0; transition-property: scale; transition-duration: 0.1s; }
-.main-button:hover { scale: 1.03; background-color: rgb(204, 44, 34); }
+.main-button:hover { scale: 1.03; background-color: rgb(146, 46, 38); }
 .main-button:disabled { opacity: 1; background-color: var(--ink); color: var(--paper-dark); }
 .second-button { margin: 0; padding: 12px 16px; font-size: 26px; background-color: var(--paper-light); color: var(--ink); border-width: 4px; border-color: var(--ink); border-radius: 0; transition-property: scale; transition-duration: 0.1s; }
 .second-button:hover { scale: 1.03; }

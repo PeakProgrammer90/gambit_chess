@@ -15,33 +15,33 @@ MonoBehaviour:
   opponentName: Professor Brandt
   opponentPrefab: {fileID: 3909962780554878068, guid: 313c6098ecf9343a19ba4eb1c572ae8a, type: 3}
   lines:
-    locked: Young human, you are standing in my light.
-    open: Ah, at last! Have you read my book? All nine volumes?
-    beaten: Unbelievable. That is in none of my books.
+    locked: You are standing in my light. We all need the light.
+    open: Come closer. We have been watching you from every window.
+    beaten: We have no book about this.
     unfinished: One moment, I still have to set up my pieces. Come back later!
     greeting:
-    - 'Volume one, page one: do not lose.'
-    - I have been sitting here since the last ice age.
+    - 'Volume one, page one: nobody leaves.'
+    - We sat down before the snow began.
     waveStart:
-    - Open lines, open minds!
-    - See volume four, chapter seven.
-    - A straight line is the shortest lecture.
-    - Please take notes.
+    - Open the gate.
+    - See volume four. The pages are stuck together.
+    - A straight line is the shortest way down.
+    - Take notes. Somebody has to remember you.
     tookPiece:
-    - A textbook example. My textbook.
-    - That will be on the exam.
-    - 'Footnote: ouch.'
+    - There is still room in the cellar.
+    - We will bury it in a footnote.
+    - One more for the walls.
     gaveCheck:
-    - Check! Any questions?
-    - Your king should have read chapter two.
+    - Check. Any last questions?
+    - Your king should have stayed outside.
     gotStomped:
-    - Objection!
-    - This contradicts all of my sources.
-    - I shall write a stern letter.
+    - A stone fell. We have more stones.
+    - Somebody in here is crying now.
+    - This was not in the books.
     won:
-    - Class dismissed.
+    - The lesson is over. The gate is closed.
     lost:
-    - I will have to write a tenth volume.
+    - Then who will feed them?
   voicePitch: 0.78
   things: {fileID: 919132149155446097, guid: 1650d677c4b5b42888950b93957bfaf9, type: 3}
   mood:

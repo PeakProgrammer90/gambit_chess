@@ -321,17 +321,12 @@ namespace GambitDefense.Match
             return text + (enemy.promotesTo != null ? $" Becomes a {enemy.promotesTo.displayName.ToLowerInvariant()} on row {enemy.promotionRow + 1}." : string.Empty);
         }
 
-        /// <summary>The picture of a piece on the colour of its kind.</summary>
+        /// <summary>The picture of a piece.</summary>
         private static Image CreateIcon(PieceData piece, string style)
         {
             Image icon = new Image { image = piece.icon, pickingMode = PickingMode.Ignore };
             icon.AddToClassList("piece-icon");
             icon.AddToClassList(style);
-
-            if (piece.accent.a > 0f)
-            {
-                icon.style.borderBottomColor = piece.accent;
-            }
 
             return icon;
         }

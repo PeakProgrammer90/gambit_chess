@@ -7,8 +7,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: person_player
-    second: {fileID: 2100000, guid: 8c53258e33d1a4855898e2c614e51348, type: 2}
+      name: person_coat
+    second: {fileID: 2100000, guid: 15054a2fc85e14fdb9a6968b1cc93d32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: person_dark
+    second: {fileID: 2100000, guid: 345bc917dd166468e81bbfeba2f76a9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: person_eyes
+    second: {fileID: 2100000, guid: b7dee7abfd06446b18dcd16c3f887290, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: person_hair
+    second: {fileID: 2100000, guid: c85de3ab58de045b2a6f4ed714c8af2b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: person_skin
+    second: {fileID: 2100000, guid: 975521df79f074cb0b093b0c0b1fa938, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

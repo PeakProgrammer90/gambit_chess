@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: ink_glow
+    second: {fileID: 2100000, guid: 542d2cbdf7798404bb82e4e16dfaec79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: ink_gold
     second: {fileID: 2100000, guid: 561cdf358ecef4d82add5045baf60e32, type: 2}
   - first:

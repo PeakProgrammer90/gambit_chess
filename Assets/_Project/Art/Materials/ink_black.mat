@@ -35,6 +35,7 @@ Material:
     - _CutAngle: 90
     - _CutSize: 9
     - _Cuts: 1
+    - _Fine: 0
     - _Glow: 0
     - _Halo: 0
     - _Ink: 0
@@ -42,6 +43,6 @@ Material:
     - _Solid: 0
     m_Colors:
     - _Accent: {r: 1, g: 1, b: 1, a: 0}
-    - _BaseColor: {r: 0.14117648, g: 0.10980392, b: 0.13333334, a: 1}
+    - _BaseColor: {r: 0.105882354, g: 0.09411765, b: 0.09019608, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

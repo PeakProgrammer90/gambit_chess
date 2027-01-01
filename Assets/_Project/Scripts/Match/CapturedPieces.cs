@@ -36,7 +36,6 @@ namespace GambitDefense.Match
                 Destroy(part);
             }
 
-            PieceLook.Paint(piece, data);
             pieces.Add(piece);
         }
 

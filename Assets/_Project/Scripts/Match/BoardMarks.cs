@@ -7,6 +7,9 @@ namespace GambitDefense.Match
     /// <summary>Decides which squares are marked: where the player can build and move, and what the enemies will do next.</summary>
     public sealed class BoardMarks : MonoBehaviour
     {
+        private const float BuildDot = 0.16f;
+        private const float MoveDot = 0.34f;
+
         [SerializeField] private HighlightView view;
         [SerializeField] private MatchTheme theme;
 
@@ -78,7 +81,7 @@ namespace GambitDefense.Match
 
                     if (match.CanBuyAt(hand.ShopPiece, cell))
                     {
-                        view.Mark(cell, theme.build, MarkShape.Frame);
+                        view.Mark(cell, theme.build, MarkShape.Dot, BuildDot);
                     }
                 }
             }
@@ -104,7 +107,7 @@ namespace GambitDefense.Match
 
             foreach (Vector2Int target in cells)
             {
-                view.Mark(target, theme.attack);
+                view.Mark(target, theme.attack, MarkShape.Frame, 0.8f);
             }
         }
 
@@ -116,7 +119,9 @@ namespace GambitDefense.Match
 
             foreach (Vector2Int cell in cells)
             {
-                view.Mark(cell, color);
+                // A dot would vanish under the piece that can be captured.
+                bool isCapture = match.Board[cell] != null;
+                view.Mark(cell, color, isCapture ? MarkShape.Frame : MarkShape.Dot, isCapture ? 0.94f : MoveDot);
             }
         }
 

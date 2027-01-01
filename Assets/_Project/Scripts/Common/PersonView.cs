@@ -13,8 +13,9 @@ namespace GambitDefense.Common
         private const float GestureLength = 0.9f;
         private const float BlinkLength = 0.12f;
         private const float LeanAngle = 11f;
+        private const float StepAngle = 28f;
         private const float LongestLookAside = 38f;
-        /// <summary>People move in single pictures, like the sprite they are made after.</summary>
+        /// <summary>People move in single pictures, like in an old hand-drawn film.</summary>
         private const float PicturesPerSecond = 12f;
 
         private enum Gesture
@@ -113,10 +114,10 @@ namespace GambitDefense.Common
 
             nextPicture = Time.time + 1f / PicturesPerSecond;
             float time = Time.time + phase;
-            float swing = Mathf.Sin(stride) * 40f * Walk;
-            // A slight forward lean and a waddle from foot to foot.
-            float waddle = Mathf.Cos(stride) * 6f * Walk;
-            float bob = Mathf.Sin(time * 2.2f) * 0.006f + Mathf.Abs(Mathf.Cos(stride)) * 0.05f * Walk;
+            float swing = Mathf.Sin(stride) * StepAngle * Walk;
+            // A slight forward lean and a little weight from foot to foot.
+            float waddle = Mathf.Cos(stride) * 1.6f * Walk;
+            float bob = Mathf.Sin(time * 2.2f) * 0.006f + Mathf.Abs(Mathf.Cos(stride)) * 0.03f * Walk;
             body.localPosition = bodyPosition + Vector3.up * bob;
             body.localRotation = bodyRotation * Quaternion.Euler(5f * Walk + LeanAngle * lean, 0f, waddle);
 

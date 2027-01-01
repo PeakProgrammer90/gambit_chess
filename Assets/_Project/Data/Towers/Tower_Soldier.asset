@@ -19,8 +19,6 @@ MonoBehaviour:
   scale: 1.45
   turn: 0
   leapHeight: 0
-  accent: {r: 0, g: 0, b: 0, a: 0}
-  accentFrom: 0.5
   description: 
   cost: 0
   attackMode: 0

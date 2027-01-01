@@ -15,33 +15,33 @@ MonoBehaviour:
   opponentName: Mira, the Tactician
   opponentPrefab: {fileID: 5322715837396793597, guid: 260741b85ea2e4faa9be51a02277e06f, type: 3}
   lines:
-    locked: Leo first. I don't waste my knights on just anyone.
-    open: Sit down. I already know your next move.
-    beaten: Interesting. That was luck. Again.
+    locked: Leo first. I can wait. I have waited since the barn burned.
+    open: Sit down. I already know your last move.
+    beaten: You were supposed to stop breathing at move forty.
     unfinished: One moment, I still have to set up my pieces. Come back later!
     greeting:
-    - I counted your breaths. You are nervous.
-    - Two hops to the left and you are done.
+    - I counted your breaths. There are not many left.
+    - Two hops to the left and it is over.
     waveStart:
-    - Hop, hop, hop.
+    - Listen. Hooves.
     - You will not see this one coming.
-    - Fork. Then knife.
+    - They run because something is behind them.
     - Over your heads, as always.
     tookPiece:
     - As calculated.
     - You left the stable door open.
-    - Neigh. That means thank you.
+    - It did not even scream.
     gaveCheck:
-    - Check. I said two hops.
-    - Your king smells of fear and pine.
+    - Check. I told you. Two hops.
+    - Your king smells of fear and wet pine.
     gotStomped:
-    - Hm. That was not in the plan.
-    - I had a different plan anyway.
-    - Rude. Effective, but rude.
+    - I have lost worse than that.
+    - Look at my face. Do you think that hurt?
+    - Put it back.
     won:
-    - Exactly forty moves. You owe me a carrot.
+    - Exactly forty moves. Lie down now.
     lost:
-    - Impossible. Let me count again.
+    - Impossible. Let me count again. And again.
   voicePitch: 1.15
   things: {fileID: 919132149155446097, guid: 6da907ebf3cbe4ef0aae9ca6f7de252f, type: 3}
   mood:

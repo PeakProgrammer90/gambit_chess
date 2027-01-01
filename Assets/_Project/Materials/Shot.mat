@@ -30,7 +30,7 @@ Material:
     m_Ints: []
     m_Floats: []
     m_Colors:
-    - _BaseColor: {r: 0.2509804, g: 0.4509804, b: 0.72156864, a: 1}
+    - _BaseColor: {r: 0.36862746, g: 0.4862745, b: 0.6, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &8474793037803631644

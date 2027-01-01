@@ -8,7 +8,7 @@ import math
 from mathutils import Vector
 
 from shapes import Shape, group
-from sprites import PALETTE
+from textures import PALETTE
 
 PROPS = []
 KEYS = list(PALETTE)
@@ -212,7 +212,7 @@ def mug(s):
 
 @simple("LeoThings")
 def leo_things(s):
-    """The rules, open at page one, and grandmother's biscuits."""
+    """The rules, open at page one, and a plate with teeth. They are not all his."""
     for side in (-1, 1):
         s.paint((side * .085, 0, .012), (.17, .23, .012), "R", turn=(0, side * -5, 0))
         s.paint((side * .080, 0, .024), (.155, .21, .016), "s", turn=(0, side * -7, 0))
@@ -220,11 +220,10 @@ def leo_things(s):
             s.paint((side * .082, .07 - k * .032, .035 + .001 * side), (.11 if k % 3 else .07, .008, .003), "f", turn=(0, side * -7, 0))
     s.relief(["#"], .30, .001, 0, .001, "k", .001)
     x, y = .02, -.30
-    s.turned(x, y, [(0, .05), (.008, .06), (.02, .115), (.026, .115)], None, 8, "b")
-    for dx, dy, z, t in ((-.04, .02, .034, 0), (.045, .03, .034, 20), (.0, -.045, .034, 50), (.01, .01, .052, 30)):
-        s.turned(x + dx, y + dy, [(z - .008, .034), (z + .008, .036)], None, 6, "t")
-        for a in (t, t + 130, t + 250):
-            s.paint((x + dx + math.cos(math.radians(a)) * .018, y + dy + math.sin(math.radians(a)) * .018, z + .009), (.010, .010, .006), "H")
+    s.turned(x, y, [(0, .05), (.008, .06), (.02, .115), (.026, .115)], None, 8, "r")
+    for i in range(11):
+        a, r = i * 2.4, .018 + .0065 * i
+        s.paint((x + math.cos(a) * r, y + math.sin(a) * r, .036 + .004 * (i % 3)), (.017, .030, .016), "s", turn=(i * 31 % 50 - 25, i * 17 % 30 - 15, i * 67), taper=.55)
 
 
 @simple("MiraThings")

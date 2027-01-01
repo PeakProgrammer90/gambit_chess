@@ -6,15 +6,24 @@
 #define BLACK half3(0.0070, 0.0050, 0.0044)
 
 // How strongly the cuts darken a surface, and how much of it they may cover at most.
-#define CUT_STRENGTH 0.42
-#define CUT_WIDTH 0.55
+#define CUT_STRENGTH 0.88
+#define CUT_WIDTH 1.45
 
 // Each table may tint its print through this global colour, see TableMood.
+// How much colour is washed out of the world, from 0 to 1.
+#define WASH 0.72
+
 half4 _PaperTint;
 
 half3 Tinted(half3 color)
 {
     return color * lerp(half3(1, 1, 1), _PaperTint.rgb / PAPER, _PaperTint.a * 0.5);
+}
+
+// Old, cold paper shows through every colour.
+half3 Washed(half3 color)
+{
+    return lerp(color, dot(color, half3(0.3, 0.59, 0.11)) * half3(1.10, 1.0, 0.79), WASH);
 }
 
 float Hash(float2 p)

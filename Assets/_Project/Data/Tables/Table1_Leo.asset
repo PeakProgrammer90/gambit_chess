@@ -16,32 +16,32 @@ MonoBehaviour:
   opponentPrefab: {fileID: 484730548803524333, guid: ccd44630b07754cd6840a1dcd467a327, type: 3}
   lines:
     locked: 
-    open: Want to play? I already set up the pieces. I think.
-    beaten: You again! I practised this time. Ten whole minutes.
+    open: Sit. The last one left the chair warm.
+    beaten: You came back. They never come back.
     unfinished: 
     greeting:
-    - Hi! I read the rules last night. Almost all of them.
-    - Which colour am I? Oh. The dark one.
+    - I know the rules now. I had a long time to read.
+    - Which colour am I? It is so dark in here.
     waveStart:
-    - Go, my little pawns!
-    - I call this one the Leo Attack.
-    - Just send everyone forward, right?
-    - When I get across, I'll be a queen.
+    - Walk, little ones. Do not look back.
+    - They do not want to go. I make them.
+    - Forward. There is only forward.
+    - When I get across, she will take the nails out.
     tookPiece:
-    - Ha! That one was in the way.
-    - Can I keep it?
-    - Aaand off you go!
+    - Can I keep this one?
+    - It stopped moving.
+    - I will put it with the others.
     gaveCheck:
-    - Check! That's what you say, isn't it?
-    - Your king looks a bit nervous.
+    - Check. That is what you say when it hurts.
+    - Your king is shaking. Or is that you?
     gotStomped:
-    - Hey! That one had a name!
-    - The horse is allowed to do WHAT?
-    - Okay, that was mean.
+    - That one had a name.
+    - I heard it crack.
+    - Do that again. Slowly.
     won:
-    - I won? I WON!
+    - I won. Now you have to stay.
     lost:
-    - Aw, splinters. Again? Please?
+    - Please do not tell her I lost.
   voicePitch: 1.5
   things: {fileID: 919132149155446097, guid: 77be1ef493440466bbf25cd3995e5a26, type: 3}
   mood:

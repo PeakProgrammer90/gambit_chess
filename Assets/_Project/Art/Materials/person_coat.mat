@@ -1,18 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-4391723923195766974
-MonoBehaviour:
-  m_ObjectHideFlags: 11
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -20,13 +7,14 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: person_player
+  m_Name: person_coat
   m_Shader: {fileID: 4800000, guid: b8251a0bdee344e0ba26d61a63a8e242, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
   - _HALO_ON
+  - _PARTS_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -38,23 +26,21 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 97fd5bf0f4d134504bd9cc8bc2fcba4d, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AccentFrom: 0
-    - _AngleSpread: 30
+    - _AngleSpread: 60
     - _CutAngle: 90
-    - _CutSize: 6
-    - _Cuts: 0.5
-    - _Glow: 0.05
+    - _CutSize: 7
+    - _Cuts: 0.85
+    - _Fine: 0
+    - _Glow: 0.16
     - _Halo: 1
-    - _Ink: 4
-    - _Parts: 0
+    - _Parts: 1
     - _Solid: 0
     m_Colors:
-    - _Accent: {r: 1, g: 1, b: 1, a: 0}
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.23137255, g: 0.45490196, b: 0.69803923, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

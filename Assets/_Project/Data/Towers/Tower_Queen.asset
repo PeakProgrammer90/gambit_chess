@@ -19,8 +19,6 @@ MonoBehaviour:
   scale: 2.1
   turn: 0
   leapHeight: 0
-  accent: {r: 1, g: 0.47058824, b: 0.72156864, a: 1}
-  accentFrom: 0.5
   description: Sends out up to 4 soldiers who hold up enemies.
   cost: 90
   attackMode: 3

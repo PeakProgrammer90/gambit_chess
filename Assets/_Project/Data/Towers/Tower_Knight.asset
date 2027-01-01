@@ -19,8 +19,6 @@ MonoBehaviour:
   scale: 1.7
   turn: 240
   leapHeight: 0.9
-  accent: {r: 0.49019608, g: 0.72156864, b: 0.22745098, a: 1}
-  accentFrom: 0.52
   description: Stomps all 8 knight squares at once, even over other pieces.
   cost: 30
   attackMode: 1

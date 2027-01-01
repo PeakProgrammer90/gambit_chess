@@ -6,7 +6,7 @@ namespace GambitDefense.Hub
     public sealed class HubCamera : MonoBehaviour
     {
         [SerializeField] private Transform player;
-        [SerializeField] private Vector3 offset = new Vector3(0f, 2.75f, -5.7f);
+        [SerializeField] private Vector3 offset = new Vector3(0f, 2.95f, -5.9f);
         [Tooltip("How far the camera may follow to each side and into the hall.")]
         [SerializeField] private Vector2 limit = new Vector2(5.2f, 1f);
         [SerializeField] private float settleTime = 0.45f;

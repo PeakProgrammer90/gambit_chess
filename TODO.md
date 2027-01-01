@@ -49,3 +49,11 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] The player can no longer walk through barrels, barriers, chairs, the stove and the shelves
 - [x] Rounder player character
 - [x] Weaker light on the player
+
+## From playing (2027-01-01)
+These replace the colour, piece and player points above.
+- [x] Bleaker and more drawn: shapes are drawn with ink cuts again, lines waver like a hand, colours are washed out. To adjust: `WASH`, `CUT_STRENGTH` and `CUT_WIDTH` in `WoodcutInk.hlsl`, line width, slip and dark corners in `Materials/WoodcutOutline`
+- [x] Plain chess pieces: white on dark felt, black on light felt, no colours per kind
+- [x] Possible moves are small muted dots, a thin frame marks a piece that can be captured
+- [x] The player is a tired human in a long blue coat instead of the sprite's figure, and walks without waddling
+- [x] Opponents are disturbing instead of comical, and so is what they say

@@ -11,7 +11,8 @@ TEX = os.path.join(ART, "Textures")
 WORLD = {}
 # Plain colours without a texture, only a preview of the inks in the game.
 INKS = {"ink_wood": (.73, .60, .39), "ink_plank": (.42, .34, .22), "ink_shade": (.20, .16, .11), "ink_black": (.008, .006, .005), "ink_red": (.45, .016, .007),
-        "ink_gold": (.71, .32, .03), "ink_glow": (.9, .5, .1)}
+        "ink_gold": (.71, .32, .03), "ink_glow": (.9, .5, .1),
+        "person_coat": (.085, .125, .17), "person_skin": (.62, .55, .46), "person_hair": (.15, .04, .025), "person_dark": (.015, .013, .013), "person_eyes": (.8, .78, .7)}
 UPRIGHT = ("plaster", "carpet")  # patterns with an up and a down
 
 
