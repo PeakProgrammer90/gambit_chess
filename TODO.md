@@ -144,11 +144,15 @@ These replace the colour, piece and player points above.
 - [x] "Frame rate" in the settings: 30, 60, the screen's own rate or unlimited (`FrameRate`)
 - [x] On the first start the game times the title screen, lowers the sharpness to 60% at the least if matches would stay under 45 frames per second, and tells the player what it did. The editor skips this, and so does a window with 720 lines or fewer. A wave is taken to be twice as heavy as the title. To adjust: the numbers at the top of `SharpnessTrial`
 
-- Fix the pole on the title screen not standing on mountain
+- [x] Fix the pole on the title screen not standing on mountain
+  The pole was placed by the formula of the mountain, not by its finished surface. Everything outside now stands on `surface` in `BlenderModels/mountain.py`
 - Change the game name in all its files everywhere
-- The house on the mountain seems to have a gap between the mountain and its floor. Check the project for other model inconsitencies and possible clipping scenarios too. Those are the kind of things, that make it look polished Those are the kind of things, that make it look polished.
-- The unlitmited fps mode seems to feel laggier than the screen option. I have like 30 fps.
-- The background of the grandmaster in a match does not match the room of the cabin when walking around. Make sure it matches for every opponent.
+- [x] The house on the mountain seems to have a gap between the mountain and its floor. Check the project for other model inconsitencies and possible clipping scenarios too. Those are the kind of things, that make it look polished Those are the kind of things, that make it look polished.
+  The ground is level around the house now, and the walls stand on beams with snow against them. Every model in all scenes was checked for gaps and clipping: the Grandmaster's masks and antlers hung 11 to 14 cm in front of the wall, and the wood basket at the Arbiters' stove stuck in it
+- [x] The unlitmited fps mode seems to feel laggier than the screen option. I have like 30 fps.
+  Measured on the M5: without a limit the game draws 200 frames in a second, but macOS shows only about 50 of them, unevenly. With "screen" it shows all 120. So "unlimited" is not offered on Macs any more (`CanBeUnlimited` in `FrameRate`). Windows keeps it, not tested there
+- [x] The background of the grandmaster in a match does not match the room of the cabin when walking around. Make sure it matches for every opponent.
+  All four matches used the same large room. Now the cabin and the match share one prefab for each room (`Prefabs/Rooms`), so a change to a room shows up in both. The stove only crackles in the Arbiters' room
 
 ## Later
 
