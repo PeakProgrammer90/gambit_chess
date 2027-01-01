@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
   m_Name: Table4_Champion
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
-  opponentName: The Landlord
+  opponentName: The Grandmaster
   opponentPrefab: {fileID: 2434213852862563105, guid: 53b9036cef5514240b8a79f7706015a4, type: 3}
   lines:
     locked: Locked. You can't hear a thing in there.
@@ -38,10 +38,18 @@ MonoBehaviour:
     - ...
     - Once more.
     - I had forgotten that.
+    playerMoved:
+    - I played that once.
+    waiting: []
     won:
     - Mate. Stay.
     lost:
     - Then it is your chair now.
+  habits:
+    turnSpeed: 20
+    boredAfter: 0
+    commentChance: 0.08
+    approvesOfLosses: 0
   voice:
   - {fileID: 8300000, guid: fc57b5854af0f4a71bfcfc6087bd3574, type: 3}
   - {fileID: 8300000, guid: c55167dc1da3b4ade90a61a352249767, type: 3}
@@ -53,7 +61,7 @@ MonoBehaviour:
     paper: {r: 0.8235294, g: 0.7058824, b: 0.6509804, a: 0.85}
     lampStrength: 0.8
     roomStrength: 0.45
-  victoryText: Your name is on the letterbox now. The door outside is open.
+  victoryText: The chair on the other side is empty now. The door outside is open.
   columns: 8
   rows: 16
   buildRows: 8
@@ -296,7 +304,7 @@ MonoBehaviour:
       startDelay: 3
       spawnInterval: 1.5
       columns: 
-  - infoText: The Landlord's king comes last. When he calls check, a row of yours
+  - infoText: The Grandmaster's king comes last. When he calls check, a row of yours
       freezes.
     toughness: 1
     groups:

@@ -18,8 +18,6 @@ namespace GambitDefense.Common
         private const float StepAngle = 28f;
         private const float LongestLookAside = 38f;
         private const float LongestStillLookAside = 74f;
-        /// <summary>Degrees per second. Slow enough to miss the moment when it starts.</summary>
-        private const float StillTurnSpeed = 26f;
         private const float StillTilt = 9f;
         /// <summary>People move in single pictures, like in an old hand-drawn film.</summary>
         private const float PicturesPerSecond = 12f;
@@ -78,6 +76,9 @@ namespace GambitDefense.Common
 
         /// <summary>Bends over the table, because it gets exciting.</summary>
         public bool LeansIn { get; set; }
+
+        /// <summary>How fast the head of a still person turns, in degrees per second. The default is slow enough to miss the moment when it starts.</summary>
+        public float TurnSpeed { get; set; } = 26f;
 
         /// <summary>Turns the head to a point for a while.</summary>
         public void LookAt(Vector3 point, float seconds)
@@ -228,8 +229,8 @@ namespace GambitDefense.Common
                 wantedTilt = Random.value < 0.4f ? 0f : Random.Range(-StillTilt, StillTilt);
             }
 
-            stillPitch = Mathf.MoveTowards(stillPitch, Mathf.Clamp(pitch * 0.6f, -22f, 26f), StillTurnSpeed * Step);
-            stillYaw = Mathf.MoveTowards(stillYaw, Mathf.Clamp(yaw, -LongestStillLookAside, LongestStillLookAside), StillTurnSpeed * Step);
+            stillPitch = Mathf.MoveTowards(stillPitch, Mathf.Clamp(pitch * 0.6f, -22f, 26f), TurnSpeed * Step);
+            stillYaw = Mathf.MoveTowards(stillYaw, Mathf.Clamp(yaw, -LongestStillLookAside, LongestStillLookAside), TurnSpeed * Step);
             tilt = Mathf.MoveTowards(tilt, wantedTilt, StillTilt * 0.5f * Step);
             float extraPitch = 0f;
             float extraTilt = 0f;

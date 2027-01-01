@@ -71,6 +71,8 @@ namespace GambitDefense.Core
         public event Action<Tower> TowerPlaced;
         public event Action<Tower, bool> TowerRemoved;
         public event Action<Tower> TowerMoved;
+        /// <summary>The player has made their own move. Comes after the piece has moved.</summary>
+        public event Action<Tower> OwnMoveMade;
         /// <summary>The first enemy is the one the piece aimed at.</summary>
         public event Action<Tower, IReadOnlyList<Enemy>> TowerFired;
         /// <summary>An enemy tried to capture a tough piece, which still stands.</summary>
@@ -172,6 +174,7 @@ namespace GambitDefense.Core
             Board.Move(tower, target);
             OwnMoveCooldown = Table.ownMoveCooldown;
             TowerMoved?.Invoke(tower);
+            OwnMoveMade?.Invoke(tower);
             UpdatePlans();
             return true;
         }

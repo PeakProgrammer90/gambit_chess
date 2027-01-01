@@ -44,8 +44,26 @@ namespace GambitDefense.Core
         public string[] tookPiece = new string[0];
         public string[] gaveCheck = new string[0];
         public string[] gotStomped = new string[0];
+        [Tooltip("Now and then after the player's own move.")]
+        public string[] playerMoved = new string[0];
+        [Tooltip("Once, when the player has not done anything for a while. Needs Bored After.")]
+        public string[] waiting = new string[0];
         public string[] won = new string[0];
         public string[] lost = new string[0];
+    }
+
+    /// <summary>How the opponent behaves at the table.</summary>
+    [Serializable]
+    public sealed class OpponentHabits
+    {
+        [Tooltip("How fast the head turns, in degrees per second. 26 is slow enough to miss the moment when it starts.")]
+        [Min(1f)] public float turnSpeed = 26f;
+        [Tooltip("Seconds without a move of the player until the opponent looks away. 0 means never.")]
+        [Min(0f)] public float boredAfter;
+        [Tooltip("How often the player's own move gets a comment.")]
+        [Range(0f, 1f)] public float commentChance = 0.25f;
+        [Tooltip("Nods when the player takes a piece, instead of tilting the head.")]
+        public bool approvesOfLosses;
     }
 
     /// <summary>How the room feels during a match.</summary>
@@ -66,6 +84,7 @@ namespace GambitDefense.Core
         [Tooltip("The person sitting on the other side of the board. Swap this prefab for a finished model later.")]
         public GameObject opponentPrefab;
         public OpponentLines lines = new OpponentLines();
+        public OpponentHabits habits = new OpponentHabits();
         [Tooltip("Short pieces of whispering, strung together while the opponent talks.")]
         public AudioClip[] voice = new AudioClip[0];
         [Tooltip("What lies next to the board on this opponent's side.")]

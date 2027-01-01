@@ -12,36 +12,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2acc889c45b674b70882626ba0324a39, type: 3}
   m_Name: Table2_Mira
   m_EditorClassIdentifier: GambitDefense.Core::GambitDefense.Core.TableData
-  opponentName: Odile, next door
+  opponentName: The Kibitzer
   opponentPrefab: {fileID: 5322715837396793597, guid: 260741b85ea2e4faa9be51a02277e06f, type: 3}
   lines:
-    locked: Locked. Somebody in there just stopped walking.
-    open: Leave your coat on, it doesn't get warm in here.
-    beaten: I heard you packing. Go on, then.
+    locked: Locked. Somebody in there is whispering moves.
+    open: I watched you next door. Sit down, nobody ever asks me to play.
+    beaten: Go on, then. I'll listen through the wall.
     unfinished: I'm still setting up. Come back later.
     greeting:
-    - You came in on your left foot.
+    - I saw your last game. You kept touching the king.
     - I thought you'd be taller, from the sound of you.
     waveStart:
-    - Left, then right.
+    - I wouldn't have put that one there.
     - You always hesitate there.
-    - Take your time, I can hear you thinking.
-    - You blinked.
+    - Don't look at me, look at the left side.
+    - They all start like that.
     tookPiece:
     - You were looking at the other side.
-    - I waited for that.
+    - I saw that from the doorway.
     - It was already gone two moves ago.
     gaveCheck:
-    - Check. Your hands must be cold.
+    - Check. I nearly said something.
     - Check. You knew that.
     gotStomped:
     - Good, I'd have picked that one too.
     - I'll remember that square.
     - Mhm.
+    playerMoved:
+    - There was a better one.
+    - Are you sure?
+    - The last one moved like that too.
+    - Your hand went somewhere else first.
+    waiting: []
     won:
-    - It's late. You can sleep here if you like.
+    - It's late. I can show you where it went wrong, if you stay.
     lost:
-    - So it's you, then. Go on through.
+    - So that's how it ends. They never let me see one through.
+  habits:
+    turnSpeed: 32
+    boredAfter: 0
+    commentChance: 0.4
+    approvesOfLosses: 1
   voice:
   - {fileID: 8300000, guid: 2cabf7ae02ee94b50afec97bc99bf077, type: 3}
   - {fileID: 8300000, guid: 371cea537231d44de8c8946f65a7f258, type: 3}
@@ -72,7 +83,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a677a3b5cb7f442f883e1f7d96b52897, type: 2}
   - {fileID: 11400000, guid: 33cda1647e65e479a9cfcc4aa31357bc, type: 2}
   waves:
-  - infoText: Odile plays with knights. Place yours where they can stomp.
+  - infoText: Knights come first here. Place yours where they can stomp.
     toughness: 0.95
     groups:
     - enemy: {fileID: 11400000, guid: 04067a423e4b24935836fc610637a57b, type: 2}

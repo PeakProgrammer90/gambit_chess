@@ -19,15 +19,13 @@ Ideas and open ends, most useful first. Tick things off as they get done.
 - [x] The game is called "Your Move, Stranger" instead of DESIGN's working title "Gambit Defense". Shaders and menu entries in Unity keep the old name
 - [x] New names for the opponents. Files and code still use the old ones, and so do the notes below:
 
-  | Before | Now |
+  | In the files | In the game |
   |---|---|
-  | Leo | Tobias, still nine |
-  | Mira | Odile, next door |
-  | Brandt | The Brandts |
-  | The Champion | The Landlord |
-- [ ] Rename Tobias to "The Child Prodigy" and make him behave like one: his lines, and how he sits and reacts
-- [ ] Rename The Landlord to "The Grandmaster", also in his boss "The Landlord's King" and in the other texts that mention him
-- [ ] Find new names for Odile and The Brandts (the user is still thinking about them)
+  | Leo | The Child Prodigy |
+  | Mira | The Kibitzer |
+  | Brandt | The Arbiters |
+  | Champion | The Grandmaster |
+- [x] The Child Prodigy behaves like one: turns his head quickly, looks away when you take longer than 12 seconds, says he knew your move, and nods when you take one of his pieces. The Kibitzer comments on your moves. To adjust: `habits` and `lines` in `Data/Tables`
 
 ## Look
 - [x] Enemy pieces: solid black with a light outline, so they stand apart from yours at a glance

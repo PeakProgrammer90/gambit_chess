@@ -79,6 +79,7 @@ namespace GambitDefense.Match
             hud.Refresh(Match, Hand);
             hud.ShowPortrait(boardCamera.IsBentOver);
             opponent.IsPortraitVisible = boardCamera.IsBentOver;
+            opponent.IsWaiting = !paused && !Match.IsOver;
         }
 
         private void BendOver() => boardCamera.BendOver(!Match.IsOver);

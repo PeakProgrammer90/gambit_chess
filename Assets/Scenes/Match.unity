@@ -17432,6 +17432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 116d7f171a8334b3aa68164a15ad7ee7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GambitDefense.Match::GambitDefense.Match.OpponentSeat
+  boredLook: {x: 8, y: 3.4, z: -2.5}
   portrait: {fileID: 1417892982}
   portraitDirection: {x: 0.09, y: 0.06, z: -1}
   portraitMargin: 1.3

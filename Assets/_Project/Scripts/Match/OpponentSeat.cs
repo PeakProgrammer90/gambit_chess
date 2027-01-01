@@ -13,7 +13,11 @@ namespace GambitDefense.Match
         private const float PicturesPerSecond = 12f;
         /// <summary>Counted from 0. An enemy this close to the king makes the opponent lean in.</summary>
         private const int ExcitingRow = 3;
+        /// <summary>Seconds after a line before the opponent talks about a move or the waiting.</summary>
+        private const float QuietTime = 7f;
 
+        [Tooltip("Where a bored opponent looks, seen from the seat.")]
+        [SerializeField] private Vector3 boredLook = new Vector3(8f, 3.4f, -2.5f);
         [Tooltip("Looks only at the opponent. Its picture is shown while the player is bent over the board.")]
         [SerializeField] private Camera portrait;
         [Tooltip("From where the portrait is taken. The distance depends on the size of the head.")]
@@ -29,6 +33,10 @@ namespace GambitDefense.Match
         private float nextPicture;
         private PersonView person;
         private OpponentLines lines;
+        private OpponentHabits habits;
+        private float idleTime;
+        private float lastLine;
+        private bool isBored;
 
         public event Action<string> Said;
 
@@ -36,6 +44,9 @@ namespace GambitDefense.Match
 
         /// <summary>The picture only moves while somebody can see it.</summary>
         public bool IsPortraitVisible { get; set; }
+
+        /// <summary>The player could do something. Only this time makes a bored opponent look away.</summary>
+        public bool IsWaiting { get; set; }
 
         /// <summary>The highest point of the opponent, so the camera can keep all of them in view.</summary>
         public Vector3 Top { get; private set; }
@@ -46,6 +57,8 @@ namespace GambitDefense.Match
             person = Instantiate(table.opponentPrefab, transform).GetComponent<PersonView>();
             person.Watch(player);
             lines = table.lines;
+            habits = table.habits;
+            person.TurnSpeed = habits.turnSpeed;
             Bounds bounds = new Bounds(transform.position, Vector3.zero);
 
             foreach (Renderer part in person.GetComponentsInChildren<Renderer>())
@@ -69,6 +82,7 @@ namespace GambitDefense.Match
 
         private void Update()
         {
+            GetBored();
             // People move in single pictures, so more of them would only cost time.
             bool isDue = IsPortraitVisible && Time.unscaledTime >= nextPicture;
             portrait.enabled = isDue;
@@ -89,11 +103,18 @@ namespace GambitDefense.Match
         public void Bind(MatchSimulation match, BoardView board)
         {
             person.LeansIn = false;
+            EndBoredom();
+            match.OwnMoveMade += tower => OnOwnMove(board.GetPosition(tower.Cell));
+            match.TowerPlaced += tower => EndBoredomUnlessSummoned(match, tower);
             match.EnemyMoved += _ => person.LeansIn = IsExciting(match);
             match.EnemyDamaged += enemy => person.LookAt(board.GetPosition(enemy.Cell), GlanceLength);
             match.TowerRemoved += (tower, captured) =>
             {
-                if (captured)
+                if (!captured)
+                {
+                    EndBoredomUnlessSummoned(match, tower);
+                }
+                else
                 {
                     person.LookAt(board.GetPosition(tower.Cell), GlanceLength);
                     React(person.Nod, lines.tookPiece);
@@ -101,6 +122,61 @@ namespace GambitDefense.Match
             };
             match.EnemyRemoved += OnEnemyRemoved;
             match.PhaseChanged += OnPhaseChanged;
+        }
+
+        private void GetBored()
+        {
+            if (habits.boredAfter <= 0f || !IsWaiting)
+            {
+                return;
+            }
+
+            idleTime += Time.deltaTime;
+
+            if (idleTime < habits.boredAfter)
+            {
+                return;
+            }
+
+            // Keeps looking away, whatever happens on the board, until the player does something.
+            person.LookAt(transform.TransformPoint(boredLook), 0.5f);
+
+            if (!isBored)
+            {
+                isBored = true;
+                SayIfQuiet(lines.waiting);
+            }
+        }
+
+        private void EndBoredom()
+        {
+            if (isBored)
+            {
+                person.LookAt(transform.position, 0f);
+            }
+
+            idleTime = 0f;
+            isBored = false;
+        }
+
+        /// <summary>Soldiers come and go by themselves, everything else is the player's doing.</summary>
+        private void EndBoredomUnlessSummoned(MatchSimulation match, Tower tower)
+        {
+            if (match.Table.shop.Contains(tower.Data))
+            {
+                EndBoredom();
+            }
+        }
+
+        private void OnOwnMove(Vector3 square)
+        {
+            EndBoredom();
+            person.LookAt(square, GlanceLength);
+
+            if (Random.value < habits.commentChance)
+            {
+                SayIfQuiet(lines.playerMoved);
+            }
         }
 
         private static bool IsExciting(MatchSimulation match)
@@ -126,12 +202,14 @@ namespace GambitDefense.Match
             }
             else if (exit == EnemyExit.CapturedByPlayer || enemy.Data.isBoss)
             {
-                React(person.ShakeHead, lines.gotStomped);
+                React(habits.approvesOfLosses ? person.Nod : person.ShakeHead, lines.gotStomped);
             }
         }
 
         private void OnPhaseChanged(MatchPhase phase)
         {
+            EndBoredom();
+
             switch (phase)
             {
                 case MatchPhase.Wave:
@@ -157,10 +235,19 @@ namespace GambitDefense.Match
             Say(options);
         }
 
+        private void SayIfQuiet(string[] options)
+        {
+            if (Time.time >= lastLine + QuietTime)
+            {
+                Say(options);
+            }
+        }
+
         private void Say(string[] options)
         {
             if (options.Length > 0)
             {
+                lastLine = Time.time;
                 Said?.Invoke(options[Random.Range(0, options.Length)]);
             }
         }
